@@ -1,124 +1,34 @@
-# JOJO-OS
+# Twili Portfolio (v2)
 
-```
-   __   __   ____   ___    ___     ____    ____
-  / /  / /  / __ \ / _ \  / _ \   / __ \  / __/
- / /__/ /__/ /_/ //  __/ / ___/  / /_/ / / _/  
-/____/____/\____/ \___/ /_/      \____/ /_/    
-------------------------------------------------
-SYSTEM: JOJO-OS v1.0 | STATUS: ONLINE
-```
+Portafolio personal de **Joel Josafat Hernández Saucedo** en HTML, CSS y JavaScript puro (sin bundler ni dependencias), inspirado en **Twili** (dotfiles propios de Arch Linux / Hyprland).
 
-ES
-Resumen
-- Portafolio personal con estetica de sistema operativo retro-futurista.
-- Construido en vanilla JS con componentes custom, terminal interactiva y i18n.
-- Enfoque en UI inmersiva: CRT, glitches, logros, temas y navegacion por comandos.
+> La versión anterior (`JojoOS v1`) está respaldada en la rama `legacy`.
 
-EN
-Summary
-- Personal portfolio with retro-futuristic OS aesthetics.
-- Built with vanilla JS, custom components, interactive terminal and i18n.
-- Focused on immersive UI: CRT, glitches, achievements, themes, and CLI navigation.
+## Qué incluye
+- **Chasis perimetral de 6px + tríptico superior** (`lNotch`, `cNotch`, `rNotch`) con Liquid Glass selectivo.
+- **5 Workspaces extensibles** (`1..5` o clic en las píldoras):
+  1. `Perfil`: Zen Browser (perfil estilo social + trayectoria), `nvim stack.ts` (Liquid Glass) y resumen rápido con CV y links.
+  2. `Proyectos`: mosaico con **Floating Windows** estilo Hyprland (`<dialog>` nativo).
+  3. `Biblioteca & Certs`: libros dev y certificaciones en ventanas flotantes.
+  4. `Lutris & Logros`: micro-RPG por turnos y sistema de logros en `localStorage`.
+  5. `Twili Desktop`: vista limpia del wallpaper con widgets Linux.
+- **Motor de temas Matugen + Wallpapers**: 6 fondos `.webp` con paletas propias + `Clásico Oscuro`, `Clásico Claro` y `Sistema`.
+- **Launcher rápido (`Ctrl+K`)** con filtrado por teclado.
 
-ES
-Funciones
-- Terminal interactiva con comandos reales del sistema.
-- Seccion About con modo publico y modo secreto.
-- Sistema de logros y Easter eggs.
-- Temas dinamicos y efectos CRT.
-- i18n completo (ES/EN) con persistencia.
+## Uso local y verificación
+Puedes abrir `index.html` directo en el navegador o servirlo en local:
 
-EN
-Features
-- Interactive terminal with real system commands.
-- About section with public and secret modes.
-- Achievements system and Easter eggs.
-- Dynamic themes and CRT effects.
-- Full i18n (ES/EN) with persistence.
-
-ES
-Tech Stack
-- Frontend: HTML, CSS, JavaScript (Vanilla)
-- UI: Web Components
-- I18n: Custom locale system
-- Tooling: Vite, pnpm
-
-EN
-Tech Stack
-- Frontend: HTML, CSS, JavaScript (Vanilla)
-- UI: Web Components
-- I18n: Custom locale system
-- Tooling: Vite, pnpm
-
-ES
-Comandos de terminal
-- `help`
-- `cd about`
-- `cd projects`
-- `cd contact`
-- `cat about.txt`
-- `cat .about.secret`
-- `ls` / `ls -a`
-- `clear` / `cls`
-- `coffee`
-- `themes`
-
-EN
-Terminal commands
-- `help`
-- `cd about`
-- `cd projects`
-- `cd contact`
-- `cat about.txt`
-- `cat .about.secret`
-- `ls` / `ls -a`
-- `clear` / `cls`
-- `coffee`
-- `themes`
-
-ES
-Estructura
-- `src/core`: sistema, terminal y eventos
-- `src/ui`: componentes UI
-- `src/data`: data profesional y contenidos
-- `src/locales`: traducciones ES/EN
-- `src/styles`: estilos y efectos
-
-EN
-Structure
-- `src/core`: system, terminal, and events
-- `src/ui`: UI components
-- `src/data`: professional data and content
-- `src/locales`: ES/EN translations
-- `src/styles`: styles and effects
-
-ES
-Instalacion
 ```bash
-pnpm install
-pnpm start
+python3 -m http.server 8080
 ```
 
-EN
-Install
+Verificar datos, assets y lógica antes de hacer push:
+
 ```bash
-pnpm install
-pnpm start
+node test.mjs
 ```
 
-ES
-Build
-No hay build configurado. Usa `pnpm start` para el entorno local.
-
-EN
-Build
-No build script configured. Use `pnpm start` for local development.
-
-ES
-Licencia
-MIT
-
-EN
-License
-MIT
+## Cómo actualizar contenido
+- **Bio, experiencia, stack, proyectos, libros, certificaciones y wallpapers:** `js/data.js`
+- **Paletas Matugen:** `css/themes.css`
+- **Assets:** `assets/docs/` (CV), `assets/img/` (avatar), `assets/wallpapers/` (`.webp`)

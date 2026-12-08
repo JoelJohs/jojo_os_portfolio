@@ -60,3 +60,4 @@ yarn.lock
 
 # Temporary files
 temp-docs/
+.agents/

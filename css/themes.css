@@ -1,0 +1,290 @@
+/* === Clásico Oscuro (grafito suave + textura científica sutil, sin negro puro) === */
+:root,
+[data-theme="classic-dark"] {
+  --surface-lowest: #16181f;
+  --surface: #1b1e27;
+  --surface-low: #212530;
+  --surface-container: #272c38;
+  --surface-high: #2f3544;
+  --surface-highest: #384052;
+
+  --on-surface: #e6e8ee;
+  --on-surface-variant: #a6adbb;
+  --primary: #8ab4f8;
+  --on-primary: #0f1b30;
+  --secondary: #b4c5e4;
+  --tertiary: #d4b8e8;
+  --outline: #6c7382;
+  --outline-variant: #444a57;
+  --error: #f28b82;
+  --scrim: #0b0d12;
+
+  --crystal-border: rgba(255, 255, 255, 0.2);
+  --card-border: rgba(255, 255, 255, 0.13);
+  --item-hover: rgba(255, 255, 255, 0.07);
+  --input-bg: rgba(255, 255, 255, 0.06);
+  --card-bg: color-mix(in srgb, var(--surface-high) 95%, transparent);
+  --wallpaper:
+    radial-gradient(circle at 78% 24%, rgba(138, 180, 248, 0.08) 0%, transparent 42%),
+    radial-gradient(rgba(230, 232, 238, 0.09) 1px, transparent 1px),
+    linear-gradient(rgba(138, 180, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(138, 180, 248, 0.045) 1px, transparent 1px);
+  --wallpaper-size: 100% 100%, 24px 24px, 96px 96px, 96px 96px;
+}
+
+/* Follow OS light preference when no explicit data-theme is pinned */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]):not(:has(> head > meta[name="color-scheme"][content="dark"])) {
+    --surface-lowest: #ece8e1;
+    --surface: #f4f1ec;
+    --surface-low: #e9e5de;
+    --surface-container: #e0dbd2;
+    --surface-high: #d6d0c6;
+    --surface-highest: #cac3b8;
+
+    --on-surface: #1e2128;
+    --on-surface-variant: #525866;
+    --primary: #2563eb;
+    --on-primary: #f8fafc;
+    --secondary: #475569;
+    --tertiary: #7c3aed;
+    --outline: #7c8496;
+    --outline-variant: #b8b2a6;
+    --error: #dc2626;
+    --scrim: #12141a;
+
+    --crystal-border: rgba(30, 33, 40, 0.18);
+    --card-border: rgba(30, 33, 40, 0.11);
+    --item-hover: rgba(30, 33, 40, 0.05);
+    --input-bg: rgba(30, 33, 40, 0.05);
+    --card-bg: color-mix(in srgb, var(--surface-high) 98%, transparent);
+    --wallpaper:
+      radial-gradient(circle at 78% 24%, rgba(37, 99, 235, 0.07) 0%, transparent 42%),
+      radial-gradient(rgba(30, 33, 40, 0.1) 1px, transparent 1px),
+      linear-gradient(rgba(30, 33, 40, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30, 33, 40, 0.045) 1px, transparent 1px);
+    --wallpaper-size: 100% 100%, 24px 24px, 96px 96px, 96px 96px;
+  }
+}
+
+/* === Clásico Claro (papel cálido + textura científica sutil, sin blanco puro) === */
+:root:not([data-theme]):has(> head > meta[name="color-scheme"][content="light"]),
+[data-theme="classic-light"] {
+  --surface-lowest: #ece8e1;
+  --surface: #f4f1ec;
+  --surface-low: #e9e5de;
+  --surface-container: #e0dbd2;
+  --surface-high: #d6d0c6;
+  --surface-highest: #cac3b8;
+
+  --on-surface: #1e2128;
+  --on-surface-variant: #525866;
+  --primary: #2563eb;
+  --on-primary: #f8fafc;
+  --secondary: #475569;
+  --tertiary: #7c3aed;
+  --outline: #7c8496;
+  --outline-variant: #b8b2a6;
+  --error: #dc2626;
+  --scrim: #12141a;
+
+  --crystal-border: rgba(30, 33, 40, 0.18);
+  --card-border: rgba(30, 33, 40, 0.11);
+  --item-hover: rgba(30, 33, 40, 0.05);
+  --input-bg: rgba(30, 33, 40, 0.05);
+  --card-bg: color-mix(in srgb, var(--surface-high) 98%, transparent);
+  --wallpaper:
+    radial-gradient(circle at 78% 24%, rgba(37, 99, 235, 0.07) 0%, transparent 42%),
+    radial-gradient(rgba(30, 33, 40, 0.1) 1px, transparent 1px),
+    linear-gradient(rgba(30, 33, 40, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 33, 40, 0.045) 1px, transparent 1px);
+  --wallpaper-size: 100% 100%, 24px 24px, 96px 96px, 96px 96px;
+}
+
+/* === Matugen Wallpapers (6 temas reales de Twili) === */
+[data-theme^="wall-"] {
+  --wallpaper-size: cover;
+}
+
+[data-theme="wall-frieren-fanart"] {
+  color-scheme: dark;
+  --surface-lowest: #0e121c;
+  --surface: #141926;
+  --surface-low: #1b2233;
+  --surface-container: #222b40;
+  --surface-high: #2b3650;
+  --surface-highest: #364363;
+  --on-surface: #e8eefc;
+  --on-surface-variant: #a8b7d9;
+  --primary: #9fb8f5;
+  --on-primary: #0d1a36;
+  --secondary: #c8dafc;
+  --tertiary: #c4b5fd;
+  --outline: #6c7ea6;
+  --outline-variant: #3f4d70;
+  --error: #fca5a5;
+  --scrim: #050810;
+  --crystal-border: rgba(255, 255, 255, 0.22);
+  --card-border: rgba(255, 255, 255, 0.143);
+  --item-hover: rgba(255, 255, 255, 0.07);
+  --input-bg: rgba(255, 255, 255, 0.06);
+  --card-bg: color-mix(in srgb, var(--surface-high) 95%, transparent);
+  --wallpaper: url('../assets/wallpapers/frieren-fanart.webp');
+}
+
+[data-theme="wall-frieren-flowers"] {
+  color-scheme: dark;
+  --surface-lowest: #121016;
+  --surface: #19161f;
+  --surface-low: #211d29;
+  --surface-container: #2a2534;
+  --surface-high: #352f42;
+  --surface-highest: #423b52;
+  --on-surface: #f0ebf5;
+  --on-surface-variant: #bfb5cc;
+  --primary: #d8c2f0;
+  --on-primary: #211430;
+  --secondary: #e2d6e8;
+  --tertiary: #b4c5e4;
+  --outline: #837794;
+  --outline-variant: #4f465c;
+  --error: #fda4af;
+  --scrim: #08060b;
+  --crystal-border: rgba(255, 255, 255, 0.22);
+  --card-border: rgba(255, 255, 255, 0.143);
+  --item-hover: rgba(255, 255, 255, 0.07);
+  --input-bg: rgba(255, 255, 255, 0.06);
+  --card-bg: color-mix(in srgb, var(--surface-high) 95%, transparent);
+  --wallpaper: url('../assets/wallpapers/frieren-flowers.webp');
+}
+
+[data-theme="wall-bocchi"] {
+  color-scheme: dark;
+  --surface-lowest: #141014;
+  --surface: #1c161c;
+  --surface-low: #251e25;
+  --surface-container: #2f262f;
+  --surface-high: #3b303b;
+  --surface-highest: #4a3c4a;
+  --on-surface: #f7ecf0;
+  --on-surface-variant: #cbb6be;
+  --primary: #f4b8c8;
+  --on-primary: #33121c;
+  --secondary: #f2d0c1;
+  --tertiary: #c4b5fd;
+  --outline: #8c747e;
+  --outline-variant: #57454d;
+  --error: #fca5a5;
+  --scrim: #090609;
+  --crystal-border: rgba(255, 255, 255, 0.22);
+  --card-border: rgba(255, 255, 255, 0.143);
+  --item-hover: rgba(255, 255, 255, 0.07);
+  --input-bg: rgba(255, 255, 255, 0.06);
+  --card-bg: color-mix(in srgb, var(--surface-high) 95%, transparent);
+  --wallpaper: url('../assets/wallpapers/bocchi.webp');
+}
+
+[data-theme="wall-kitasa"] {
+  color-scheme: dark;
+  --surface-lowest: #121013;
+  --surface: #19161a;
+  --surface-low: #221d21;
+  --surface-container: #2c2529;
+  --surface-high: #382e33;
+  --surface-highest: #473a40;
+  --on-surface: #f2e8e8;
+  --on-surface-variant: #c2b0b0;
+  --primary: #e58e8b;
+  --on-primary: #330f0e;
+  --secondary: #d4b2ad;
+  --tertiary: #f0c2a8;
+  --outline: #876e70;
+  --outline-variant: #544143;
+  --error: #f87171;
+  --scrim: #080607;
+  --crystal-border: rgba(255, 255, 255, 0.22);
+  --card-border: rgba(255, 255, 255, 0.143);
+  --item-hover: rgba(255, 255, 255, 0.07);
+  --input-bg: rgba(255, 255, 255, 0.06);
+  --card-bg: color-mix(in srgb, var(--surface-high) 95%, transparent);
+  --wallpaper: url('../assets/wallpapers/kitasa-black.webp');
+}
+
+[data-theme="wall-oguri"] {
+  color-scheme: dark;
+  --surface-lowest: #11100f;
+  --surface: #181614;
+  --surface-low: #211e1b;
+  --surface-container: #2b2723;
+  --surface-high: #37312c;
+  --surface-highest: #453d37;
+  --on-surface: #f2ece4;
+  --on-surface-variant: #c4b8a8;
+  --primary: #e2cba2;
+  --on-primary: #2b200d;
+  --secondary: #cbb89d;
+  --tertiary: #d4a373;
+  --outline: #877a6b;
+  --outline-variant: #544b41;
+  --error: #fca5a5;
+  --scrim: #080706;
+  --crystal-border: rgba(255, 255, 255, 0.22);
+  --card-border: rgba(255, 255, 255, 0.143);
+  --item-hover: rgba(255, 255, 255, 0.07);
+  --input-bg: rgba(255, 255, 255, 0.06);
+  --card-bg: color-mix(in srgb, var(--surface-high) 95%, transparent);
+  --wallpaper: url('../assets/wallpapers/oguri-cap.webp');
+}
+
+[data-theme="wall-cyberpunk"] {
+  color-scheme: dark;
+  --surface-lowest: #0c0811;
+  --surface: #130d1b;
+  --surface-low: #1b1326;
+  --surface-container: #241933;
+  --surface-high: #2f2142;
+  --surface-highest: #3d2b54;
+  --on-surface: #f2e8ff;
+  --on-surface-variant: #bea8d9;
+  --primary: #e879f9;
+  --on-primary: #290730;
+  --secondary: #67e8f9;
+  --tertiary: #c084fc;
+  --outline: #8067a3;
+  --outline-variant: #4f3c69;
+  --error: #fb7185;
+  --scrim: #050208;
+  --crystal-border: rgba(255, 255, 255, 0.22);
+  --card-border: rgba(255, 255, 255, 0.143);
+  --item-hover: rgba(255, 255, 255, 0.07);
+  --input-bg: rgba(255, 255, 255, 0.06);
+  --card-bg: color-mix(in srgb, var(--surface-high) 95%, transparent);
+  --wallpaper: url('../assets/wallpapers/cyberpunk.webp');
+}
+
+/* Theme toggle icon visibility driven by CSS cascade (no JS needed to stay in sync) */
+.theme-opt {
+  display: inline-flex;
+  align-items: center;
+}
+.theme-opt-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]):not(:has(> head > meta[name="color-scheme"][content="dark"])) .theme-opt-light {
+    display: none;
+  }
+  :root:not([data-theme]):not(:has(> head > meta[name="color-scheme"][content="dark"])) .theme-opt-dark {
+    display: inline-flex;
+  }
+}
+
+:root:not([data-theme]):has(> head > meta[name="color-scheme"][content="light"]) .theme-opt-light,
+[data-theme="classic-light"] .theme-opt-light {
+  display: none;
+}
+:root:not([data-theme]):has(> head > meta[name="color-scheme"][content="light"]) .theme-opt-dark,
+[data-theme="classic-light"] .theme-opt-dark {
+  display: inline-flex;
+}

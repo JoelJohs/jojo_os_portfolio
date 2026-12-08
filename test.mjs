@@ -1,0 +1,176 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+function makeNode(tag = 'div') {
+  const node = {
+    tagName: tag.toUpperCase(),
+    className: '',
+    textContent: '',
+    innerHTML: '',
+    value: '',
+    attrs: {},
+    children: [],
+    classList: { add() {}, remove() {}, toggle() {} },
+    setAttribute(k, v) { this.attrs[k] = v; },
+    getAttribute(k) { return this.attrs[k] ?? null; },
+    removeAttribute(k) { delete this.attrs[k]; },
+    addEventListener(ev, fn) { (this._listeners ??= {})[ev] = fn; },
+    append(...items) { this.children.push(...items); },
+    appendChild(item) { this.children.push(item); return item; },
+    replaceChildren(...items) { this.children = [...items]; },
+    querySelectorAll() { return []; },
+    querySelector() { return null; },
+    scrollIntoView() {},
+    close() { this.open = false; },
+    showModal() { this.open = true; },
+  };
+  return node;
+}
+
+const els = {
+  'ws-nav': makeNode('nav'),
+  'workspace-stage': makeNode('main'),
+  'island-title': makeNode('span'),
+  'wall-strips': makeNode('div'),
+  'wall-count': makeNode('span'),
+  'launcher-dialog': makeNode('dialog'),
+  'launcher-input': makeNode('input'),
+  'launcher-list': makeNode('ul'),
+  'notif-list': makeNode('div'),
+  'notif-count': makeNode('span'),
+  'notif-badge': makeNode('span'),
+  'notif-btn': makeNode('button'),
+  'clock': makeNode('time'),
+  'toast': makeNode('div'),
+};
+
+const pills = ['home', 'projects', 'library', 'arcade', 'desktop'].map((id) => {
+  const n = makeNode('button');
+  n.dataset = { ws: id };
+  return n;
+});
+
+const storage = new Map([['twili-theme', 'wall-obsolete']]);
+const document = {
+  title: '',
+  documentElement: { dataset: { theme: 'wall-obsolete' } },
+  getElementById: (id) => els[id] || null,
+  createElement: (tag) => makeNode(tag),
+  querySelector: () => null,
+  querySelectorAll: (sel) => (sel === '.ws-pill' ? pills : []),
+  addEventListener() {},
+};
+const window = {
+  addEventListener() {},
+  matchMedia: () => ({ matches: true, addEventListener() {} }),
+};
+const localStorage = {
+  getItem: (k) => (storage.has(k) ? storage.get(k) : null),
+  setItem: (k, v) => storage.set(k, v),
+  removeItem: (k) => storage.delete(k),
+};
+
+class MutationObserver { observe() {} }
+class HTMLButtonElement {}
+class HTMLDialogElement {}
+HTMLButtonElement.prototype.commandForElement = null;
+HTMLDialogElement.prototype.closedBy = 'any';
+
+const ctx = vm.createContext({
+  globalThis: {},
+  document,
+  window,
+  localStorage,
+  MutationObserver,
+  HTMLButtonElement,
+  HTMLDialogElement,
+  setInterval: () => 0,
+  setTimeout: () => 0,
+  clearTimeout: () => {},
+  Math,
+  Date,
+  Set,
+  Array,
+  String,
+  Number,
+  JSON,
+});
+ctx.globalThis = ctx;
+
+for (const file of ['js/data.js', 'js/theme.js', 'js/workspaces.js', 'js/launcher.js', 'js/main.js']) {
+  vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file });
+}
+
+const T = ctx.Twili;
+
+// 1. Assets and theme blocks exist
+assert.ok(fs.existsSync(T.PROFILE.avatar), 'Missing avatar');
+assert.ok(fs.existsSync(T.PROFILE.cv), 'Missing CV');
+const themesCss = fs.readFileSync('css/themes.css', 'utf8');
+for (const w of T.WALLPAPERS) {
+  assert.ok(fs.existsSync(w.image), `Missing wallpaper: ${w.image}`);
+  assert.ok(themesCss.includes(`[data-theme="${w.id}"]`), `Missing CSS block: ${w.id}`);
+}
+
+// 2. Stale theme cleanup & two-state dark-mode toggle
+assert.equal(document.documentElement.dataset.theme, undefined);
+assert.equal(storage.has('twili-theme'), false);
+assert.equal(T.resolveQuickToggle(null, 'light'), 'dark');
+assert.equal(T.resolveQuickToggle('dark', 'light'), null);
+assert.equal(T.resolveQuickToggle(null, 'dark'), 'light');
+
+// 3. All 5 workspaces switch cleanly and update title + active pill
+for (const ws of T.WORKSPACES) {
+  T.setWorkspace(ws.id);
+  assert.ok(els['workspace-stage'].innerHTML.length > 100);
+  assert.equal(els['island-title'].textContent, `${ws.num} · ${ws.label}`);
+  assert.ok(document.title.startsWith(ws.label));
+  assert.equal(pills.filter((p) => p.attrs['aria-current'] === 'page').length, 1);
+}
+
+// 4. Launcher & Notifications rendered by launcher.js + main.js
+assert.ok(els['launcher-list'].children.length >= 10);
+assert.equal(els['launcher-list'].children[0].attrs.role, 'presentation');
+assert.ok(els['notif-list'].children.length >= 4);
+
+// 5. Key UI assertions across workspaces
+T.setWorkspace('home');
+assert.ok(els['workspace-stage'].innerHTML.includes('data-toggle-page-theme'));
+assert.ok(els['workspace-stage'].innerHTML.includes('data-open-avatar'));
+assert.ok(els['workspace-stage'].innerHTML.includes('zen-toolbar'));
+assert.ok(els['workspace-stage'].innerHTML.includes('zen-sidebar'));
+assert.ok(els['workspace-stage'].innerHTML.includes('zen-tab'));
+assert.ok(!els['workspace-stage'].innerHTML.includes('data-jump-ws='), 'Zen Browser should not jump between system workspaces');
+assert.ok(!els['workspace-stage'].innerHTML.includes('zen-workspace'));
+assert.ok(els['workspace-stage'].innerHTML.includes('nvim-tabline'));
+assert.ok(els['workspace-stage'].innerHTML.includes('yazi-preview'));
+
+T.setWorkspace('projects');
+assert.equal(T.PROJECTS.length, 2);
+assert.ok(els['workspace-stage'].innerHTML.includes('Obsidian Vault'));
+assert.ok(els['workspace-stage'].innerHTML.includes('https://youtu.be/n2SL2EVgVLw'));
+assert.ok(els['workspace-stage'].innerHTML.includes('nvim — ~/wip/README.md'));
+
+T.setWorkspace('library');
+assert.ok(els['workspace-stage'].innerHTML.includes('dolphin — ~/certificados'));
+assert.ok(els['workspace-stage'].innerHTML.includes('foliate — biblioteca'));
+assert.ok(els['workspace-stage'].innerHTML.includes('Think Like a Programmer'));
+assert.ok(els['workspace-stage'].innerHTML.includes('Dive Into Design Patterns'));
+assert.ok(els['workspace-stage'].innerHTML.includes('app-bar'));
+assert.ok(els['workspace-stage'].innerHTML.includes('app-side'));
+assert.ok(els['workspace-stage'].innerHTML.includes('app-foot'));
+assert.ok(els['workspace-stage'].innerHTML.includes('foliate-grid'));
+assert.ok(els['workspace-stage'].innerHTML.includes('data-dolphin-filter'));
+assert.ok(els['workspace-stage'].innerHTML.includes('data-foliate-filter'));
+assert.ok(els['workspace-stage'].innerHTML.includes('cover-think'));
+assert.ok(fs.existsSync('assets/certs/.gitkeep'));
+
+T.setWorkspace('arcade');
+assert.ok(els['workspace-stage'].innerHTML.includes('Bajo construcción'));
+
+T.setWorkspace('desktop');
+assert.ok(!els['workspace-stage'].innerHTML.includes('Cambiar Wallpaper'));
+assert.ok(!themesCss.includes('#ffffff'), 'Classic light should avoid pure #ffffff');
+
+console.log('ALL TESTS PASSED');

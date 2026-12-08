@@ -1,0 +1,366 @@
+/* === Chasis Perimetral continuo de 6px (una sola pieza con esquinas interiores curvas) === */
+.twili-chassis {
+  position: fixed;
+  inset: var(--chassis-border);
+  border-radius: 0 0 var(--radius-window) var(--radius-window);
+  box-shadow: 0 0 0 32px var(--island-surface);
+  pointer-events: none;
+  z-index: 30;
+  transition: box-shadow var(--dur-color) var(--ease-standard);
+}
+
+/* === Tríptico Superior integrado al borde de 6px (sin solapamiento de alpha) === */
+.twili-topbar {
+  position: fixed;
+  top: var(--chassis-border);
+  left: var(--chassis-border);
+  right: var(--chassis-border);
+  height: calc(var(--notch-height) - var(--chassis-border));
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.notch {
+  position: relative;
+  height: calc(var(--notch-height) - var(--chassis-border));
+  padding: 0 var(--notch-padding);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--island-surface);
+  border: none;
+  color: var(--on-surface);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  pointer-events: auto;
+  border-radius: 0 0 var(--radius-notch) var(--radius-notch);
+  transition: background var(--dur-color) var(--ease-standard);
+}
+
+/* Curvas cóncavas de unión (flares) con el borde perimetral de 6px */
+.notch::before,
+.notch::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: var(--radius-notch);
+  height: var(--radius-notch);
+  pointer-events: none;
+}
+
+.notch::before {
+  left: calc(var(--radius-notch) * -1);
+  background: radial-gradient(circle at 0 100%, transparent var(--radius-notch), var(--island-surface) calc(var(--radius-notch) + 0.5px));
+}
+
+.notch::after {
+  right: calc(var(--radius-notch) * -1);
+  background: radial-gradient(circle at 100% 100%, transparent var(--radius-notch), var(--island-surface) calc(var(--radius-notch) + 0.5px));
+}
+
+.l-notch {
+  justify-self: start;
+  border-bottom-left-radius: 0;
+}
+/* Curva cóncava inferior que funde lNotch con el riel izquierdo de 6px */
+.l-notch::before {
+  top: auto;
+  left: 0;
+  bottom: calc(var(--radius-notch) * -1);
+  background: radial-gradient(circle at 100% 100%, transparent var(--radius-notch), var(--island-surface) calc(var(--radius-notch) + 0.5px));
+}
+
+.c-notch {
+  justify-self: center;
+  min-width: 240px;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.r-notch {
+  justify-self: end;
+  border-bottom-right-radius: 0;
+}
+/* Curva cóncava inferior que funde rNotch con el riel derecho de 6px */
+.r-notch::after {
+  top: auto;
+  right: 0;
+  bottom: calc(var(--radius-notch) * -1);
+  background: radial-gradient(circle at 0 100%, transparent var(--radius-notch), var(--island-surface) calc(var(--radius-notch) + 0.5px));
+}
+
+/* === Controles internos del tríptico === */
+.arch-btn {
+  color: var(--primary);
+}
+
+.bell-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--dur-fast);
+}
+.bell-btn:hover {
+  background: var(--item-hover);
+}
+.bell-btn.has-unread {
+  position: relative;
+  color: var(--primary);
+}
+.bell-btn.has-unread svg {
+  transform-origin: top center;
+  animation: bell-arrive 650ms var(--ease-out-cubic) 1;
+}
+.bell-btn.has-unread::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--primary);
+}
+@keyframes bell-arrive {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(10deg); }
+  55% { transform: rotate(-8deg); }
+  80% { transform: rotate(4deg); }
+}
+
+/* Workspace Pills: >=24x24px hit target (WCAG 2.5.8), 9px->26px visual pill inside */
+.ws-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ws-pill {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  padding: 0 3px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  cursor: pointer;
+}
+
+.ws-pill::before {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-pill);
+  background: var(--on-surface-variant);
+  opacity: 0.55;
+  transition:
+    width var(--dur-spatial) var(--ease-out-back),
+    background var(--dur-color) var(--ease-standard),
+    opacity var(--dur-color);
+}
+.ws-pill:hover::before {
+  opacity: 0.9;
+}
+.ws-pill[aria-current="page"]::before {
+  width: 26px;
+  background: var(--primary);
+  opacity: 1;
+}
+
+@media (pointer: coarse) {
+  .ws-pill,
+  .icon-btn {
+    min-inline-size: 36px;
+    min-block-size: 36px;
+  }
+}
+
+/* Dynamic Island crossfade (180ms) */
+.island-default,
+.island-hover {
+  grid-area: 1 / 1;
+  transition: opacity 180ms var(--ease-standard), transform 180ms var(--ease-decel);
+  white-space: nowrap;
+}
+.c-notch {
+  display: inline-grid;
+  place-items: center;
+}
+.island-hover {
+  opacity: 0;
+  transform: translateY(4px);
+  color: var(--on-surface-variant);
+  font-size: 0.8rem;
+}
+.c-notch:hover .island-default,
+.c-notch:focus-visible .island-default {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+.c-notch:hover .island-hover,
+.c-notch:focus-visible .island-hover {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-standard), color var(--dur-fast);
+}
+.icon-btn:hover {
+  background: var(--item-hover);
+  color: var(--primary);
+}
+
+.notch-clock {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--on-surface);
+  min-width: 44px;
+  text-align: right;
+}
+
+/* === Workspace Stage Container === */
+.workspace-stage {
+  height: 100dvh;
+  padding:
+    calc(var(--notch-height) + var(--gap-out))
+    calc(var(--chassis-border) + var(--gap-out))
+    calc(var(--chassis-border) + var(--gap-out));
+  overflow: hidden;
+}
+
+.workspace-grid {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 65fr 35fr;
+  gap: var(--gap-in);
+  animation: ws-enter var(--dur-spatial) var(--ease-decel);
+}
+
+.workspace-single {
+  grid-template-columns: 1fr;
+}
+
+@keyframes ws-enter {
+  from { opacity: 0; transform: translateX(14px) scale(0.992); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.stack-col {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: var(--gap-in);
+  min-height: 0;
+}
+
+/* === Responsive móvil (<= 900px) === */
+@media (max-width: 900px) {
+  :root {
+    --chassis-border: 0px;
+    --notch-height: 48px;
+  }
+  .twili-chassis {
+    display: none;
+  }
+
+  .twili-topbar {
+    left: 0;
+    right: 0;
+    grid-template-columns: auto 1fr auto;
+    background: var(--island-surface);
+    backdrop-filter: var(--blur-shell);
+    -webkit-backdrop-filter: var(--blur-shell);
+    border-bottom: 1px solid var(--card-border);
+    pointer-events: auto;
+  }
+
+  .notch {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0 10px;
+  }
+  .notch::before,
+  .notch::after {
+    display: none;
+  }
+
+  .c-notch {
+    min-width: 0;
+    font-size: 0.78rem;
+  }
+
+  .workspace-stage {
+    height: auto;
+    min-height: 100dvh;
+    padding: calc(var(--notch-height) + 8px) 8px 16px;
+    overflow: visible;
+  }
+
+  .workspace-grid {
+    height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .stack-col {
+    grid-template-rows: auto auto;
+  }
+}
+
+/* Narrow phones: keep the topbar from colliding with the dynamic island */
+@media (max-width: 520px) {
+  .twili-topbar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .l-notch,
+  .r-notch {
+    gap: 6px;
+    padding: 0 8px;
+  }
+
+  .r-notch .notch-clock,
+  .r-notch .icon-btn[commandfor="wallpaper-dialog"] {
+    display: none;
+  }
+
+  .c-notch {
+    padding: 0 8px;
+  }
+
+  .island-default,
+  .island-hover {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

@@ -1,41 +1,212 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Joel // DevSystem</title>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem('color-scheme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+      const t = localStorage.getItem('twili-theme');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
+  <title>Joel Hernández — Twili Portfolio</title>
+  <meta name="description" content="Portafolio de Joel Josafat Hernández Saucedo, desarrollador backend y full-stack. Interfaz inspirada en Twili y Hyprland.">
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Orbitron:wght@700;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/chassis.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="twili-chassis" aria-hidden="true"></div>
 
-    <link rel="icon" href="assets/favicon.ico" />
+  <!-- Real Twili Shell Topbar -->
+  <header class="twili-topbar">
+    <!-- lNotch: Arch mark + Dynamic Workspace Pills + Overview Grid -->
+    <div class="notch l-notch">
+      <button type="button" class="icon-btn arch-btn" data-jump-ws="home" aria-label="Volver al inicio (WS 01)" title="Twili · Inicio">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+          <path d="M12 2c-.9 2.2-1.5 3.7-2.6 5.8.7.7 1.5 1.5 2.8 2.4-1.4-.6-2.4-1.2-3.1-1.8C7.7 11.3 5.5 15.4 2 22c3.2-1.8 5.7-3 8-3.4-.1-.4-.1-.9-.1-1.4 0-1.9 1-3.4 2.1-3.4s2.1 1.5 2.1 3.4c0 .5 0 1-.1 1.4 2.3.4 4.8 1.6 8 3.4-1.1-2-2.1-3.9-3-5.6-1.5-1.1-3-2.6-6.2-4.2 2.2.6 3.7 1.2 4.9 1.9C15.5 9.2 14.3 6.2 12 2z"/>
+        </svg>
+      </button>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&display=swap"
-      rel="stylesheet"
-    />
-    <meta
-      name="description"
-      content="Portafolio de Joel Hernández. Desarrollador Fullstack especializado en Backend, Clean Architecture y sistemas JojoOS."
-    />
+      <nav class="ws-nav" id="ws-nav" aria-label="Workspaces">
+        <button type="button" class="ws-pill" data-ws="home" aria-current="page" title="01: Perfil"><span class="sr-only">01: Perfil</span></button>
+        <button type="button" class="ws-pill" data-ws="projects" title="02: Proyectos"><span class="sr-only">02: Proyectos</span></button>
+        <button type="button" class="ws-pill" data-ws="library" title="03: Biblioteca"><span class="sr-only">03: Biblioteca</span></button>
+        <button type="button" class="ws-pill" data-ws="arcade" title="04: Arcade"><span class="sr-only">04: Arcade</span></button>
+        <button type="button" class="ws-pill" data-ws="desktop" title="05: Escritorio"><span class="sr-only">05: Escritorio</span></button>
+      </nav>
+    </div>
 
-    <link rel="stylesheet" href="src/styles/bundle.css" />
-  </head>
-  <body>
-    <div class="scanlines"></div>
+    <!-- cNotch: Dynamic Island -> Launcher -->
+    <button type="button" class="notch c-notch" commandfor="launcher-dialog" command="show-modal" aria-label="Abrir launcher (Ctrl+K)">
+      <span class="island-default" id="island-title">01 · Perfil</span>
+      <span class="island-hover" aria-hidden="true">Disponible · Morelia, MX · <kbd>Ctrl+K</kbd></span>
+    </button>
 
-    <main id="app">
-      <x-console-nav></x-console-nav>
-      <section id="viewport">
-        <div id="content-stage">
-          <h1 class="glitch-text">JOJO SYSTEM ONLINE</h1>
+    <!-- rNotch: Theme toggle, Clock, Wallpaper Modal (+), Achievements Bell -->
+    <div class="notch r-notch">
+      <button type="button" class="icon-btn theme-toggle" id="theme-toggle" title="Cambiar tema claro/oscuro">
+        <span class="theme-opt theme-opt-light">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+          </svg>
+          <span class="sr-only">Cambiar a tema claro</span>
+        </span>
+        <span class="theme-opt theme-opt-dark">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span class="sr-only">Cambiar a tema oscuro</span>
+        </span>
+      </button>
+
+      <time class="notch-clock" id="clock" datetime="">--:--</time>
+
+      <button type="button" class="icon-btn" commandfor="wallpaper-dialog" command="show-modal" aria-label="Selector de wallpapers y temas" title="Wallpapers y temas">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+        </svg>
+      </button>
+
+      <button type="button" class="bell-btn" id="notif-btn" commandfor="notif-dialog" command="show-modal" aria-label="Abrir notificaciones de Twili" title="Notificaciones">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+          <path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9zm-4.27 13a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span id="notif-count">4</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Dynamic Workspace Stage (initial WS 01 shell visible before JS mounts) -->
+  <main class="workspace-stage" id="workspace-stage" aria-live="polite">
+    <div class="workspace-grid">
+      <section class="tile tile-master tile-zen is-focused" data-tile="master" aria-label="Zen Browser — Perfil">
+        <div class="tile-head">
+          <span class="tile-title">zen — twili.dev/@joeljohs</span>
+          <span class="tile-badge">WS 01 · ZEN</span>
+        </div>
+        <div class="zen-toolbar">
+          <div class="zen-nav"></div>
+          <div class="zen-urlbar"><span class="zen-urlbar-text">twili.dev/@joeljohs</span></div>
+          <div class="zen-actions"></div>
+        </div>
+        <div class="zen-body">
+          <div class="tile-body zen-viewport"></div>
         </div>
       </section>
+      <div class="stack-col">
+        <section class="tile tile-nvim" data-tile="nvim" aria-label="Stack técnico en Neovim">
+          <div class="tile-head">
+            <span class="tile-title">nvim — ~/twili/stack.ts</span>
+            <span class="tile-badge">GLASS · NVIM</span>
+          </div>
+          <div class="nvim-tabline" aria-hidden="true">
+            <span class="nvim-buf is-active">stack.ts</span>
+          </div>
+          <div class="tile-body nvim-body"></div>
+          <div class="nvim-statusline" aria-hidden="true">
+            <span class="nvim-mode">NORMAL</span>
+            <span class="nvim-file">stack.ts</span>
+            <span class="nvim-meta">utf-8 · ts</span>
+          </div>
+        </section>
+        <aside class="tile tile-yazi" data-tile="summary" aria-label="Yazi — CV y enlaces rápidos">
+          <div class="tile-head">
+            <span class="tile-title">yazi — ~/links</span>
+            <span class="tile-badge">TUI</span>
+          </div>
+          <div class="tile-body yazi-body"></div>
+          <div class="nvim-statusline" aria-hidden="true">
+            <span class="nvim-mode">YAZI</span>
+            <span class="nvim-file">~/links</span>
+            <span class="nvim-meta">5 items</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
 
-      <section id="terminal-dock">
-        <x-terminal></x-terminal>
-      </section>
-    </main>
+  <!-- Native Modal Dialog: Twili Launcher (Ctrl+K) -->
+  <dialog id="launcher-dialog" class="twili-launcher" closedby="any" aria-labelledby="launcher-title">
+    <div class="launcher-head">
+      <h1 id="launcher-title" class="launcher-title">Twili Launcher</h1>
+      <button type="button" class="launcher-close" commandfor="launcher-dialog" command="close" aria-label="Cerrar launcher">Esc</button>
+    </div>
+    <input type="search" id="launcher-input" class="launcher-input" placeholder="Buscar workspace, proyecto, libro, tema..." autofocus aria-label="Filtrar comandos">
+    <ul class="launcher-list" id="launcher-list" role="listbox" aria-label="Comandos disponibles"></ul>
+  </dialog>
 
-    <script type="module" src="./src/main.js"></script>
-  </body>
+  <!-- Native Modal Dialog: Twili Wallpaper Picker (skewed strips like real Twili) -->
+  <dialog id="wallpaper-dialog" class="twili-wall-modal" closedby="any" aria-labelledby="wall-modal-title">
+    <div class="wall-modal-head">
+      <div class="wall-modal-title-wrap">
+        <h1 id="wall-modal-title" class="wall-modal-title">Wallpapers</h1>
+        <span class="tile-badge" id="wall-count">5 temas</span>
+      </div>
+      <button type="button" class="icon-btn" commandfor="wallpaper-dialog" command="close" aria-label="Cerrar selector de wallpapers">✕</button>
+    </div>
+
+    <div class="wall-strips" id="wall-strips" aria-label="Fondos y temas Matugen"></div>
+
+    <div class="wall-modal-foot">
+      <div class="wall-classics">
+        <button type="button" class="theme-chip" data-set-theme="classic-dark">Oscuro</button>
+        <button type="button" class="theme-chip" data-set-theme="classic-light">Claro</button>
+        <button type="button" class="theme-chip" data-set-theme="system">Sistema</button>
+      </div>
+      <div class="wall-foot-right">
+        <div class="matugen-dots" aria-hidden="true">
+          <span style="background:var(--primary)"></span>
+          <span style="background:var(--secondary)"></span>
+          <span style="background:var(--tertiary)"></span>
+        </div>
+        <button type="button" class="btn btn-primary" commandfor="wallpaper-dialog" command="close">✓ Aplicar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog: Hyprland Floating Window (Inspector for projects, books, certs) -->
+  <dialog id="float-dialog" class="twili-float" closedby="any" aria-labelledby="float-title" tabindex="-1">
+    <div class="tile-head">
+      <span class="tile-title" id="float-path">~/float</span>
+      <div class="float-head-right">
+        <span class="tile-badge">FLOAT</span>
+        <button type="button" class="icon-btn" commandfor="float-dialog" command="close" aria-label="Cerrar ventana flotante">✕</button>
+      </div>
+    </div>
+    <div class="float-body" id="float-body"></div>
+  </dialog>
+
+  <!-- Native Modal Dialog: Twili Notifications Panel (top-right) -->
+  <dialog id="notif-dialog" class="twili-notif-panel" closedby="any" aria-labelledby="notif-title">
+    <div class="notif-head">
+      <div class="notif-head-left">
+        <h1 id="notif-title" class="notif-title">Notificaciones</h1>
+        <span class="tile-badge" id="notif-badge">4</span>
+      </div>
+      <div class="notif-head-left">
+        <button type="button" class="icon-btn" commandfor="notif-dialog" command="close" aria-label="Cerrar notificaciones">✕</button>
+      </div>
+    </div>
+    <div class="notif-list" id="notif-list"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/theme.js"></script>
+  <script defer src="js/workspaces.js"></script>
+  <script defer src="js/launcher.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
 </html>

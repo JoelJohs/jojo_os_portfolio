@@ -1,0 +1,1250 @@
+(() => {
+  const Twili = (globalThis.Twili = globalThis.Twili || {});
+
+  let currentWs = 'home';
+  let socialFeedTab = 'posts';
+  let activeProjectId = 'finguardian';
+  let zenPageTheme = 'dark';
+  let zenSidebarOpen = false;
+  let unlockFn = () => {};
+  let getUnlockedFn = () => new Set();
+  const visitedWs = new Set(['home']);
+
+  const esc = (str) =>
+    String(str)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+
+  const ICON = {
+    verified: '<svg class="verified-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-label="Perfil verificado"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>',
+    map: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+    briefcase: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>',
+    edu: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+    sun: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
+    file: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>',
+    image: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>',
+    docLg: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
+    play: '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+    ext: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>',
+  };
+
+  /* App chrome icons (Breeze / Adwaita style, currentColor) */
+  const APP_ICON = {
+    back: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg>',
+    forward: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>',
+    up: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3m0 0L4 7m4-4 4 4"/></svg>',
+    home: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5 8 2.5l5.5 5v6h-4v-4h-3v4h-4z"/></svg>',
+    grid: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.2" y="2.2" width="4.8" height="4.8" rx=".8"/><rect x="9" y="2.2" width="4.8" height="4.8" rx=".8"/><rect x="2.2" y="9" width="4.8" height="4.8" rx=".8"/><rect x="9" y="9" width="4.8" height="4.8" rx=".8"/></svg>',
+    details: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 3.5h11M2.5 6.5h11M2.5 9.5h11M2.5 12.5h11"/></svg>',
+    split: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.8" y="3" width="12.4" height="10" rx="1.2"/><path d="M8 3v10"/></svg>',
+    search: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4"/><path d="m10.2 10.2 3.4 3.4"/></svg>',
+    menu: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5h10M3 8h10M3 11.5h10"/></svg>',
+    trash: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 4.2h10.4M6.2 4.2V2.6h3.6v1.6M4.4 4.2l.5 9h6.2l.5-9M6.6 6.5v4.4M9.4 6.5v4.4"/></svg>',
+    docs: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.8h5.2L12.4 5v9.2H4z"/><path d="M9.2 1.8V5h3.2M5.8 8h4.4M5.8 10.4h4.4"/></svg>',
+    pictures: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.2"/><circle cx="5.6" cy="6.3" r="1.1"/><path d="m3.2 11 3-3 2.3 2.3 1.9-1.9 2.4 2.6"/></svg>',
+    network: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.4 8h11.2M8 2.2c1.7 1.6 2.5 3.5 2.5 5.8S9.7 12.2 8 13.8C6.3 12.2 5.5 10.3 5.5 8S6.3 3.8 8 2.2Z"/></svg>',
+    clock: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="M8 4.8V8l2.2 1.3"/></svg>',
+    drive: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.8" y="4.4" width="12.4" height="7.2" rx="1.4"/><path d="M4 8h5.4"/><circle cx="11.7" cy="8" r=".7" fill="currentColor" stroke="none"/></svg>',
+    star: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="m8 2.2 1.7 3.5 3.9.5-2.8 2.7.7 3.9L8 11l-3.5 1.8.7-3.9-2.8-2.7 3.9-.5z"/></svg>',
+    book: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 3.2h4c.9 0 1.6.7 1.6 1.6v8.6c0-.7-.6-1.3-1.3-1.3H2.4zM13.6 3.2h-4C8.7 3.2 8 3.9 8 4.8v8.6c0-.7.6-1.3 1.3-1.3h4.3z"/></svg>',
+    panel: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M6.2 3v10"/></svg>',
+    reload: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6"/><path d="M13 2.8V5.2h-2.4"/></svg>',
+    globe: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="M2.4 8h11.2M8 2.4c1.6 1.5 2.4 3.4 2.4 5.6S9.6 12.1 8 13.6C6.4 12.1 5.6 10.2 5.6 8S6.4 3.9 8 2.4Z"/></svg>',
+    extensions: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><path d="M11.5 9v5M9 11.5h5"/></svg>',
+    download: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7M5 6.7 8 9.7l3-3M2.8 12.8h10.4"/></svg>',
+    plus: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg>',
+  };
+
+  const BOOK_COVER_META = {
+    'think-like-a-programmer': {
+      variant: 'cover-think',
+      eyebrow: 'A pragmatic guide',
+      title: 'Think<br>Like a<br>Programmer',
+      author: 'V. Anton Spraul',
+    },
+    'dive-into-design-patterns': {
+      variant: 'cover-patterns',
+      eyebrow: 'Refactoring.Guru',
+      title: 'Dive Into<br>Design<br>Patterns',
+      author: 'Alexander Shvets',
+    },
+    'dive-into-refactoring': {
+      variant: 'cover-refactor',
+      eyebrow: 'Refactoring.Guru',
+      title: 'Dive Into<br>Refactoring',
+      author: 'Alexander Shvets',
+    },
+  };
+
+  function renderBookCover(book, extraClass = '') {
+    const meta = BOOK_COVER_META[book.id] ?? BOOK_COVER_META['think-like-a-programmer'];
+    return `
+      <span class="foliate-cover ${meta.variant} ${extraClass}" aria-hidden="true">
+        <span class="cover-eyebrow">${esc(meta.eyebrow)}</span>
+        <span class="cover-title">${meta.title}</span>
+        <span class="cover-author">${esc(meta.author)}</span>
+      </span>`;
+  }
+
+  function dolphinPdfIcon() {
+    return `<svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M12 3h17l9 9v31.2a1.8 1.8 0 0 1-1.8 1.8H12a1.8 1.8 0 0 1-1.8-1.8V4.8A1.8 1.8 0 0 1 12 3Z" fill="#f5f6f7" stroke="#c6cbd0"/>
+      <path d="M29 3v9h9" fill="#dfe3e6" stroke="#c6cbd0"/>
+      <path d="M9.5 27h29v13.6h-29z" fill="#d95450"/>
+      <text x="24" y="36.7" text-anchor="middle" font-family="Outfit, sans-serif" font-size="8.4" font-weight="700" fill="#fff" letter-spacing=".4">PDF</text>
+      <path d="M16 13h13M16 18h9" stroke="#aeb6bd" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  function dolphinImageIcon() {
+    return `<svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M12 3h17l9 9v31.2a1.8 1.8 0 0 1-1.8 1.8H12a1.8 1.8 0 0 1-1.8-1.8V4.8A1.8 1.8 0 0 1 12 3Z" fill="#f5f6f7" stroke="#c6cbd0"/>
+      <path d="M29 3v9h9" fill="#dfe3e6" stroke="#c6cbd0"/>
+      <rect x="10.5" y="17" width="27" height="17" rx="1.6" fill="#a9d3ee" stroke="#6e9fbe"/>
+      <circle cx="18" cy="22.4" r="2.1" fill="#f3c64f"/>
+      <path d="m12 33 7.4-7 5.5 4.6 3.5-3.3 7.1 5.7z" fill="#4e9b63"/>
+      <path d="M16 39h16" stroke="#aeb6bd" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  function openFloatWindow({ path, title, html, bare = false }) {
+    const dlg = document.getElementById('float-dialog');
+    document.getElementById('float-path').textContent = path;
+    document.getElementById('float-body').innerHTML = `${
+      bare ? '' : `<h1 id="float-title" class="hero-name" style="margin-bottom:10px">${esc(title)}</h1>`
+    }${html}`;
+    unlockFn('float-inspector');
+    if (!dlg.open) {
+      dlg.showModal();
+      dlg.focus({ preventScroll: true });
+    }
+  }
+
+  function inspectProject(id) {
+    const p = Twili.PROJECTS.find((item) => item.id === id);
+    if (!p) return;
+    openFloatWindow({
+      path: `~/vault/proyectos/${p.id}.md`,
+      title: p.title,
+      html: `
+        ${p.image ? `<img class="project-cover" src="${esc(p.image)}" alt="Vista previa de ${esc(p.title)}" loading="lazy">` : ''}
+        <p class="hero-role">${esc(p.tagline)}</p>
+        <div class="tag-row">${p.stack.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+        <p class="hero-summary">${esc(p.description)}</p>
+        <div class="btn-row">
+          ${p.videoUrl ? `<a class="btn btn-primary" href="${esc(p.videoUrl)}" target="_blank" rel="noopener">${ICON.play}<span>Ver demo en YouTube</span></a>` : ''}
+          ${p.links.map((l, i) => `<a class="btn ${!p.videoUrl && i === 0 ? 'btn-primary' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ${ICON.ext}</a>`).join('')}
+        </div>
+      `,
+    });
+  }
+
+  function inspectBook(id) {
+    const b = Twili.BOOKS.find((item) => item.id === id);
+    if (!b) return;
+    openFloatWindow({
+      path: `foliate — ${b.id}.epub`,
+      title: b.title,
+      bare: true,
+      html: `
+        <div class="foliate-sheet">
+          ${renderBookCover(b, 'foliate-sheet-cover')}
+          <div class="foliate-sheet-body">
+            <p class="foliate-sheet-kicker">${esc(b.tag)}</p>
+            <h2 id="float-title" class="hero-name">${esc(b.title)}</h2>
+            <p class="foliate-sheet-author">${esc(b.author)}</p>
+            <div class="foliate-sheet-meta">
+              <span>EPUB</span>
+              <span>${esc(b.status)}</span>
+              <span>${Number(b.progress) || 0}% leído</span>
+            </div>
+            <div class="foliate-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Number(b.progress) || 0}">
+              <span style="width:${Number(b.progress) || 0}%"></span>
+            </div>
+            <p class="foliate-sheet-notes">${esc(b.notes)}</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" data-demo-toast="Foliate: archivo EPUB no incluido">Continuar lectura</button>
+              <button type="button" class="btn" data-demo-toast="Foliate: marcador guardado en ~/.local/share/foliate">Añadir marcador</button>
+            </div>
+          </div>
+        </div>
+      `,
+    });
+  }
+
+  function inspectCert(id) {
+    const c = Twili.CERTIFICATIONS.find((item) => item.id === id);
+    if (!c) return;
+    const viewer = c.type === 'pdf' ? 'zathura' : 'loupe';
+    const mediaHtml = c.file
+      ? c.type === 'pdf'
+        ? `<div class="btn-row" style="margin:12px 0"><a class="btn btn-primary" href="${esc(c.file)}" target="_blank" rel="noopener">Abrir PDF (${esc(c.filename)}) ${ICON.ext}</a></div>`
+        : `<img class="project-cover" src="${esc(c.file)}" alt="Certificado ${esc(c.title)}">`
+      : `<div class="cert-placeholder">Archivo aún no subido (assets/certs/${esc(c.filename)}). Puedes ver la credencial en LinkedIn.</div>`;
+
+    openFloatWindow({
+      path: `${viewer} — ${c.filename}`,
+      title: c.title,
+      html: `
+        <p class="hero-role">${esc(c.issuer)} · ${esc(c.date)}</p>
+        ${mediaHtml}
+        <p class="hero-summary">${esc(c.notes)}</p>
+        ${c.url ? `<div class="btn-row"><a class="btn btn-primary" href="${esc(c.url)}" target="_blank" rel="noopener">Ver en LinkedIn ${ICON.ext}</a></div>` : ''}
+      `,
+    });
+  }
+
+  function openAvatarLightbox() {
+    const { PROFILE } = Twili;
+    openFloatWindow({
+      path: '~/media/yo.webp',
+      title: PROFILE.name,
+      html: `<img class="avatar-lightbox-img" src="${esc(PROFILE.avatar)}" alt="${esc(PROFILE.name)}">`,
+    });
+  }
+
+  function renderProfileFeed() {
+    const { PROFILE, EXPERIENCE, PROJECTS } = Twili;
+    if (socialFeedTab === 'experience') {
+      return `
+        <div class="zen-pad">
+          <div class="timeline">
+            ${EXPERIENCE.map(
+              (e) => `
+              <article class="timeline-item">
+                <div class="timeline-head">
+                  <span class="timeline-role">${esc(e.role)}</span>
+                  <span class="timeline-period">${esc(e.period)}</span>
+                </div>
+                <div class="timeline-company">${esc(e.company)}</div>
+                <p class="timeline-desc">${esc(e.desc)}</p>
+              </article>`
+            ).join('')}
+            <article class="timeline-item">
+              <div class="timeline-head">
+                <span class="timeline-role">${esc(PROFILE.education.degree)}</span>
+                <span class="timeline-period">${esc(PROFILE.education.period)}</span>
+              </div>
+              <div class="timeline-company">${esc(PROFILE.education.school)}</div>
+            </article>
+          </div>
+        </div>`;
+    }
+
+    const currentJob = EXPERIENCE[0];
+    const secondJob = EXPERIENCE[1];
+    const flagship = PROJECTS[0];
+    return `
+      <article class="post-card">
+        <img class="post-avatar" src="${esc(PROFILE.avatar)}" alt="" width="40" height="40">
+        <div class="post-body">
+          <div class="post-pinned-row">${ICON.pin}<span>Publicación fijada</span></div>
+          <div class="post-head">
+            <strong>Joel Hernández</strong>
+            <span>@JoelJohs · ${esc(currentJob.period)}</span>
+          </div>
+          <p class="post-lead">${esc(currentJob.role)} en ${esc(currentJob.company)}</p>
+          <p class="post-text">${esc(currentJob.desc)}</p>
+          <div class="post-actions">
+            <button type="button" class="post-action-btn" data-social-tab="experience">Ver trayectoria completa</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="post-card">
+        <img class="post-avatar" src="${esc(PROFILE.avatar)}" alt="" width="40" height="40">
+        <div class="post-body">
+          <div class="post-head">
+            <strong>Joel Hernández</strong>
+            <span>@JoelJohs · ${esc(secondJob.period)}</span>
+          </div>
+          <p class="post-lead">${esc(secondJob.role)} en ${esc(secondJob.company)}</p>
+          <p class="post-text">${esc(secondJob.desc)}</p>
+        </div>
+      </article>
+
+      <article class="post-card">
+        <img class="post-avatar" src="${esc(PROFILE.avatar)}" alt="" width="40" height="40">
+        <div class="post-body">
+          <div class="post-head">
+            <strong>Joel Hernández</strong>
+            <span>@JoelJohs · Proyecto destacado</span>
+          </div>
+          <p class="post-lead">${esc(flagship.title)}</p>
+          <p class="post-text">${esc(flagship.description)}</p>
+          <div class="post-actions">
+            <button type="button" class="post-action-btn" data-inspect-project="${esc(flagship.id)}">Ver detalle ${ICON.ext}</button>
+            ${flagship.videoUrl ? `<a class="post-action-btn" href="${esc(flagship.videoUrl)}" target="_blank" rel="noopener" style="text-decoration:none">${ICON.play}<span>Ver demo en YouTube</span></a>` : ''}
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderZenProfile() {
+    const { PROFILE, EXPERIENCE, PROJECTS } = Twili;
+    const currentJob = EXPERIENCE[0];
+
+    return `
+      <div class="profile-banner">
+        <div class="banner-status">
+          <span class="banner-status-dot" aria-hidden="true"></span>
+          DISPONIBLE
+        </div>
+        <div class="banner-content">
+          <div class="banner-name">Joel Hernández</div>
+          <div class="banner-sub">
+            <span class="banner-prompt">&gt;_</span>
+            Backend &amp; Full-Stack Dev
+            <span class="banner-cursor" aria-hidden="true"></span>
+          </div>
+          <div class="banner-divider" aria-hidden="true"></div>
+          <div class="banner-stats">
+            <div class="banner-stat">
+              <span class="banner-stat-label">EGRESO ISC</span>
+              <span class="banner-stat-val">DIC 2026</span>
+            </div>
+            <div class="banner-stat">
+              <span class="banner-stat-label">STACK</span>
+              <span class="banner-stat-val">NODE · PYTHON · SQL</span>
+            </div>
+            <div class="banner-stat">
+              <span class="banner-stat-label">UBICACIÓN</span>
+              <span class="banner-stat-val">MORELIA, MX</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-body">
+        <div class="profile-header-pad">
+          <div class="profile-top">
+            <button type="button" class="avatar-btn" data-open-avatar aria-label="Ampliar foto de perfil de ${esc(PROFILE.name)}">
+              <img class="profile-avatar" src="${esc(PROFILE.avatar)}" alt="${esc(PROFILE.name)}" width="112" height="112">
+            </button>
+            <div class="btn-row">
+              <a class="btn" href="${esc(PROFILE.github)}" target="_blank" rel="noopener">GitHub ${ICON.ext}</a>
+              <button type="button" class="btn btn-primary" data-action="copy-email">Copiar correo</button>
+            </div>
+          </div>
+
+          <div class="profile-name-row">
+            <h1 class="hero-name">${esc(PROFILE.name)}</h1>
+            ${ICON.verified}
+          </div>
+          <p class="profile-handle">@JoelJohs · ${esc(PROFILE.subtitle)}</p>
+          <p class="hero-summary">${esc(PROFILE.summary)}</p>
+
+          <div class="profile-meta">
+            <span class="meta-item">${ICON.map}<span>${esc(PROFILE.location)}</span></span>
+            <span class="meta-item">${ICON.briefcase}<span>${esc(currentJob.company)}</span></span>
+            <span class="meta-item">${ICON.edu}<span>${esc(PROFILE.education.school)} (${esc(PROFILE.education.period)})</span></span>
+          </div>
+
+          <div class="profile-stats">
+            <span><strong>${EXPERIENCE.length}</strong> experiencias</span>
+            <span><strong>${PROJECTS.length}</strong> proyectos</span>
+            <span><strong>ES / EN B1</strong> idiomas</span>
+          </div>
+        </div>
+
+        <div class="social-tabs" aria-label="Secciones del perfil">
+          <button type="button" class="social-tab" data-social-tab="posts" aria-pressed="${String(socialFeedTab === 'posts')}">Posts</button>
+          <button type="button" class="social-tab" data-social-tab="experience" aria-pressed="${String(socialFeedTab === 'experience')}">Trayectoria</button>
+        </div>
+
+        <div class="profile-feed">${renderProfileFeed()}</div>
+      </div>
+    `;
+  }
+
+  function renderNeovimStack() {
+    const { PROFILE, STACK } = Twili;
+    const lines = [
+      `<span class="tok-com">// ${esc(PROFILE.handle)} — stack principal</span>`,
+      `<span class="tok-kw">export const</span> <span class="tok-key">stack</span> = {`,
+      ...STACK.map((s) => {
+        const key = s.group.toLowerCase().replace(/[^a-z]+/g, '_');
+        const vals = s.items.map((i) => `<span class="tok-str">'${esc(i)}'</span>`).join(', ');
+        return `  <span class="tok-key">${key}</span>: [${vals}],`;
+      }),
+      `} <span class="tok-kw">as const</span>;`,
+    ];
+    const cursorLine = lines.length - 1;
+    return `<pre class="nvim-code"><code>${lines
+      .map(
+        (l, i) => `<span class="nvim-ln${i === cursorLine ? ' is-cursor' : ''}">${i + 1}</span><span class="nvim-row${
+          i === cursorLine ? ' is-cursor' : ''
+        }">${l}${i === cursorLine ? '<span class="nvim-cursor" aria-hidden="true"></span>' : ''}</span>`
+      )
+      .join('')}</code></pre>`;
+  }
+
+  function yaziPreviewMarkup(item) {
+    const glyph = ICON[item.icon] ?? ICON.file;
+    return `
+      <div class="yazi-preview-head">${glyph}<span>${esc(item.name)}</span></div>
+      <div class="yazi-preview-meta">
+        <span><b>Tipo</b><em>${esc(item.kind)}</em></span>
+        <span><b>Tamaño</b><em>${esc(item.size)}</em></span>
+        <span><b>Modificado</b><em>${esc(item.date)}</em></span>
+      </div>
+      <p class="yazi-preview-note">${esc(item.note)}</p>`;
+  }
+
+  function renderYaziLinks() {
+    const { PROFILE } = Twili;
+    const items = [
+      {
+        key: 'cv',
+        name: 'CV_Joel_Hernandez.pdf',
+        kind: 'PDF',
+        size: '50 KB',
+        date: '30 nov 2026',
+        note: 'Abrir en nueva pestaña',
+        icon: 'file',
+        href: PROFILE.cv,
+        target: '_blank',
+        meta: 'Descargar CV',
+      },
+      {
+        key: 'email',
+        name: 'email.copy',
+        kind: 'Acción',
+        size: '—',
+        date: 'hoy',
+        note: 'Copiar al portapapeles',
+        icon: 'copy',
+        action: 'copy-email',
+        meta: PROFILE.email,
+      },
+      {
+        key: 'mail',
+        name: 'mailto.desktop',
+        kind: 'Correo',
+        size: '—',
+        date: 'hoy',
+        note: 'Escribir correo',
+        icon: 'mail',
+        href: `mailto:${PROFILE.email}`,
+        meta: 'Enviar correo',
+      },
+      {
+        key: 'github',
+        name: 'github.url',
+        kind: 'Enlace',
+        size: '—',
+        date: 'hoy',
+        note: 'Abrir GitHub en nueva pestaña',
+        icon: 'ext',
+        href: PROFILE.github,
+        target: '_blank',
+        meta: '@JoelJohs',
+      },
+      {
+        key: 'linkedin',
+        name: 'linkedin.url',
+        kind: 'Enlace',
+        size: '—',
+        date: 'hoy',
+        note: 'Abrir LinkedIn en nueva pestaña',
+        icon: 'ext',
+        href: PROFILE.linkedin,
+        target: '_blank',
+        meta: 'in/joel-johs',
+      },
+    ];
+
+    const row = (it) => {
+      const attrs = `data-yazi-item="${it.key}" data-yazi-name="${esc(it.name)}" data-yazi-kind="${esc(
+        it.kind
+      )}" data-yazi-size="${esc(it.size)}" data-yazi-date="${esc(it.date)}" data-yazi-note="${esc(
+        it.note
+      )}" data-yazi-icon="${it.icon}"`;
+      const classes = `yazi-row${it.key === 'cv' ? ' is-selected' : ''}`;
+      const content = `<span class="yazi-name">${ICON[it.icon]}<span>${esc(it.name)}</span></span><span class="yazi-meta">${esc(
+        it.meta
+      )}</span>`;
+      return it.href
+        ? `<li><a class="${classes}" href="${esc(it.href)}"${
+            it.target ? ` target="${it.target}" rel="noopener"` : ''
+          } ${attrs} title="${esc(it.note)}">${content}</a></li>`
+        : `<li><button type="button" class="${classes}" data-action="${it.action}" ${attrs} title="${esc(
+            it.note
+          )}">${content}</button></li>`;
+    };
+
+    return `
+      <div class="yazi-tui">
+        <aside class="yazi-pane yazi-parent" aria-hidden="true">
+          <span class="yazi-pane-head">~</span>
+          <span class="yazi-parent-item">..</span>
+          <span class="yazi-parent-item">projects</span>
+          <span class="yazi-parent-item">assets</span>
+          <span class="yazi-parent-item is-active">links</span>
+        </aside>
+        <div class="yazi-pane yazi-current">
+          <div class="yazi-pane-head">~/links</div>
+          <ul class="yazi-list" role="list">${items.map(row).join('')}</ul>
+        </div>
+        <aside class="yazi-pane yazi-preview" data-yazi-preview aria-live="polite">
+          ${yaziPreviewMarkup(items[0])}
+        </aside>
+      </div>
+    `;
+  }
+
+  function renderWsHome() {
+    const url = socialFeedTab === 'posts' ? 'twili.dev/@joeljohs' : `twili.dev/@joeljohs/${socialFeedTab}`;
+    const themeIcon = zenPageTheme === 'dark' ? ICON.sun : ICON.moon;
+    const themeLabel = zenPageTheme === 'dark' ? 'Cambiar el sitio a tema claro' : 'Cambiar el sitio a tema oscuro';
+    return `
+      <div class="workspace-grid">
+        <section class="tile tile-master tile-zen is-focused" data-tile="master" aria-label="Zen Browser — Perfil">
+          <div class="tile-head">
+            <span class="tile-title">zen — twili.dev/@joeljohs</span>
+            <span class="tile-badge">WS 01 · ZEN</span>
+          </div>
+
+          <div class="zen-toolbar" role="toolbar" aria-label="Barra de navegación de Zen Browser">
+            <div class="zen-nav">
+              <button type="button" class="app-btn" data-zen-sidebar-toggle aria-expanded="${String(
+                zenSidebarOpen
+              )}" aria-controls="zen-sidebar" aria-label="${
+                zenSidebarOpen ? 'Ocultar barra lateral' : 'Mostrar barra lateral'
+              }" title="${zenSidebarOpen ? 'Ocultar barra lateral' : 'Mostrar barra lateral'}">${APP_ICON.panel}</button>
+              <button type="button" class="app-btn zen-compact-hide" aria-label="Atrás" title="Atrás" disabled>${APP_ICON.back}</button>
+              <button type="button" class="app-btn zen-compact-hide" aria-label="Adelante" title="Adelante" disabled>${APP_ICON.forward}</button>
+              <button type="button" class="app-btn" aria-label="Recargar" title="Recargar" data-demo-toast="Zen: la página ya está actualizada">${APP_ICON.reload}</button>
+            </div>
+
+            <div class="zen-urlbar">
+              <span class="zen-site-icon" aria-hidden="true">${APP_ICON.globe}</span>
+              <span class="zen-urlbar-text" id="zen-url-text">${url}</span>
+              <span class="zen-urlbar-actions">
+                <button type="button" class="app-btn zen-icon-sm" data-toggle-page-theme aria-label="${themeLabel}" title="${themeLabel}">${themeIcon}</button>
+                <button type="button" class="app-btn zen-icon-sm" aria-label="Marcar página" title="Marcar página" data-demo-toast="Zen: guardada en marcadores">${APP_ICON.star}</button>
+              </span>
+            </div>
+
+            <div class="zen-actions">
+              <button type="button" class="app-btn zen-compact-hide" aria-label="Extensiones" title="Extensiones" data-demo-toast="Zen: sin extensiones">${APP_ICON.extensions}</button>
+              <button type="button" class="app-btn zen-compact-hide" aria-label="Descargas" title="Descargas" data-demo-toast="Zen: sin descargas recientes">${APP_ICON.download}</button>
+              <button type="button" class="zen-avatar-btn zen-compact-hide" data-open-avatar aria-label="Ampliar foto de perfil"><img src="${esc(
+                Twili.PROFILE.avatar
+              )}" alt="" width="22" height="22"></button>
+              <button type="button" class="app-btn" aria-label="Menú de Zen" title="Menú de Zen" data-demo-toast="Zen 1.11 · Firefox 134">${APP_ICON.menu}</button>
+            </div>
+          </div>
+
+          <div class="zen-body">
+            <aside class="zen-sidebar" id="zen-sidebar" aria-label="Pestañas de Zen Browser"${
+              zenSidebarOpen ? '' : ' hidden'
+            }>
+              <nav class="zen-tabs" aria-label="Pestañas abiertas">
+                <button type="button" class="zen-tab is-active" aria-current="page">
+                  <span class="zen-tab-favicon" aria-hidden="true">${APP_ICON.globe}</span>
+                  <span class="zen-tab-copy"><span class="zen-tab-title">Perfil</span><span class="zen-tab-url">twili.dev/@joeljohs</span></span>
+                </button>
+              </nav>
+              <div class="zen-sidebar-foot">
+                <span>1 pestaña</span>
+                <button type="button" class="zen-new-tab" data-demo-toast="Zen: no se pueden abrir más pestañas aquí">${APP_ICON.plus}<span>Nueva pestaña</span></button>
+              </div>
+            </aside>
+
+            <div class="tile-body zen-viewport" data-page-theme="${zenPageTheme}">
+              ${renderZenProfile()}
+            </div>
+          </div>
+        </section>
+
+        <div class="stack-col">
+          <section class="tile tile-nvim" data-tile="nvim" aria-label="Stack técnico en Neovim">
+            <div class="tile-head">
+              <span class="tile-title">nvim — ~/twili/stack.ts</span>
+              <span class="tile-badge">GLASS · NVIM</span>
+            </div>
+            <div class="nvim-tabline" aria-hidden="true">
+              <span class="nvim-buf is-active">stack.ts <span class="nvim-buf-dot"></span></span>
+              <span class="nvim-buf">README.md</span>
+              <span class="nvim-buf-add">${APP_ICON.plus}</span>
+            </div>
+            <div class="tile-body nvim-body">${renderNeovimStack()}</div>
+            <div class="nvim-statusline" aria-hidden="true">
+              <span class="nvim-mode">NORMAL</span>
+              <span class="nvim-branch"> main</span>
+              <span class="nvim-file">stack.ts</span>
+              <span class="nvim-pos">8:24</span>
+              <span class="nvim-meta">utf-8 · ts</span>
+            </div>
+          </section>
+
+          <aside class="tile tile-yazi" data-tile="summary" aria-label="Yazi — CV y enlaces rápidos" data-yazi-current="cv">
+            <div class="tile-head">
+              <span class="tile-title">yazi — ~/links</span>
+              <span class="tile-badge">TUI</span>
+            </div>
+            <div class="tile-body yazi-body">${renderYaziLinks()}</div>
+            <div class="nvim-statusline yazi-status" aria-hidden="true">
+              <span class="nvim-mode">YAZI</span>
+              <span class="nvim-file">~/links</span>
+              <span class="yazi-hints">q salir · j/k mover · ⏎ abrir</span>
+              <span class="nvim-meta"><span data-yazi-pos>1</span>/5</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderNeovimWip() {
+    const lines = [
+      `<span class="tok-kw"># En desarrollo (WIP)</span>`,
+      `<span class="tok-com">&gt; Cosas en las que estoy trabajando</span>`,
+      '',
+    ];
+    for (const w of Twili.WIP_PROJECTS) {
+      lines.push(`<span class="tok-key">## [${esc(w.tag)}] ${esc(w.name)}</span>`);
+      lines.push(`<span class="tok-str">- ${esc(w.desc)}</span>`);
+      lines.push('');
+    }
+    const cursorLine = Math.min(3, lines.length - 1);
+    return `<pre class="nvim-code"><code>${lines
+      .map(
+        (l, i) => `<span class="nvim-ln${i === cursorLine ? ' is-cursor' : ''}">${i + 1}</span><span class="nvim-row${
+          i === cursorLine ? ' is-cursor' : ''
+        }">${l}${i === cursorLine ? '<span class="nvim-cursor" aria-hidden="true"></span>' : ''}</span>`
+      )
+      .join('')}</code></pre>`;
+  }
+
+  function renderObsidianNote(p) {
+    return `
+      <h1 class="hero-name">${esc(p.title)}</h1>
+      <p class="hero-role">${esc(p.tagline)}</p>
+      <div class="obs-props">
+        <span class="obs-prop-key">estado</span><span class="obs-prop-val">${esc(p.status)}</span>
+        <span class="obs-prop-key">stack</span><span class="obs-prop-val">${esc(p.stack.join(' · '))}</span>
+      </div>
+      ${p.image ? `<img class="project-cover" src="${esc(p.image)}" alt="Vista previa de ${esc(p.title)}" loading="lazy">` : ''}
+      <h2 class="obs-section-title">Resumen</h2>
+      <p class="hero-summary">${esc(p.description)}</p>
+      ${
+        p.highlights?.length
+          ? `<h2 class="obs-section-title">Puntos clave</h2><ul class="obs-list">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>`
+          : ''
+      }
+      <div class="btn-row">
+        ${p.videoUrl ? `<a class="btn btn-primary" href="${esc(p.videoUrl)}" target="_blank" rel="noopener">${ICON.play}<span>Ver demo en YouTube</span></a>` : ''}
+        ${p.links.map((l, i) => `<a class="btn ${!p.videoUrl && i === 0 ? 'btn-primary' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ${ICON.ext}</a>`).join('')}
+      </div>
+    `;
+  }
+
+  function renderWsProjects() {
+    const { PROJECTS } = Twili;
+    const p = PROJECTS.find((item) => item.id === activeProjectId) ?? PROJECTS[0];
+    const wordCount = (p.description + ' ' + (p.highlights || []).join(' ')).trim().split(/\s+/).length;
+    return `
+      <div class="workspace-grid">
+        <section class="tile is-focused" data-tile="obsidian" aria-label="Obsidian — Proyectos terminados">
+          <div class="obs-shell">
+            <aside class="obs-sidebar" aria-label="Explorador de archivos de Obsidian">
+              <div class="obs-sidebar-head">
+                ${ICON.file}<span>Explorador</span>
+              </div>
+              <div class="obs-tree" aria-label="Notas de proyectos">
+                <div class="obs-folder">▾ proyectos</div>
+                ${PROJECTS.map(
+                  (item) => `
+                  <button type="button" class="obs-file" data-obs-project="${esc(item.id)}" ${item.id === p.id ? 'aria-current="true"' : ''}>
+                    <span>${esc(item.title)}</span>
+                  </button>`
+                ).join('')}
+              </div>
+              <div class="obs-vault-foot">Obsidian Vault · ${PROJECTS.length} notas</div>
+            </aside>
+
+            <div class="obs-main">
+              <div class="obs-tabbar">
+                <span class="obs-tab" id="obs-tab-name">${esc(p.title)}.md</span>
+              </div>
+              <div class="obs-breadcrumb" id="obs-breadcrumb">home / jojo / proyectos / ${esc(p.title)}</div>
+              <div class="tile-body">
+                <div class="obs-doc" id="obs-note">${renderObsidianNote(p)}</div>
+              </div>
+              <div class="obs-statusbar" id="obs-status">
+                <span>${p.links.length} enlaces</span>
+                <span>${wordCount} palabras</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tile tile-nvim" data-tile="wip" aria-label="Neovim — Proyectos en desarrollo">
+          <div class="tile-head">
+            <span class="tile-title">nvim — ~/wip/README.md</span>
+            <span class="tile-badge">GLASS · WIP</span>
+          </div>
+          <div class="nvim-tabline" aria-hidden="true">
+            <span class="nvim-buf is-active">README.md <span class="nvim-buf-dot"></span></span>
+            <span class="nvim-buf">stack.ts</span>
+            <span class="nvim-buf-add">${APP_ICON.plus}</span>
+          </div>
+          <div class="tile-body nvim-body">${renderNeovimWip()}</div>
+          <div class="nvim-statusline" aria-hidden="true">
+            <span class="nvim-mode">NORMAL</span>
+            <span class="nvim-branch"> main</span>
+            <span class="nvim-file">README.md</span>
+            <span class="nvim-pos">4:1</span>
+            <span class="nvim-meta">utf-8 · md</span>
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  function renderWsLibrary() {
+    const { BOOKS, CERTIFICATIONS, PROFILE } = Twili;
+
+    const formatFileDate = (value) => {
+      const d = new Date(`${value}T12:00:00`);
+      return Number.isNaN(d.getTime())
+        ? value
+        : d.toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
+    };
+
+    const files = [
+      ...CERTIFICATIONS.map((c) => ({
+        name: c.filename,
+        size: c.size || '—',
+        modified: formatFileDate(c.modified || c.date),
+        type: c.type === 'pdf' ? 'Documento PDF' : 'Imagen PNG',
+        kind: c.type,
+        certId: c.id,
+      })),
+      {
+        name: 'CV_Joel_Hernandez.pdf',
+        size: '50 KB',
+        modified: formatFileDate('2026-11-30'),
+        type: 'Documento PDF',
+        kind: 'pdf',
+        href: PROFILE.cv,
+      },
+    ].sort((a, b) => a.name.localeCompare(b.name));
+
+    const fileRow = (f) => {
+      const icon = f.kind === 'pdf' ? dolphinPdfIcon() : dolphinImageIcon();
+      const content = `
+        <span class="dolphin-file-icon">${icon}</span>
+        <span class="dolphin-file-name">${esc(f.name)}</span>
+        <span class="df-size">${esc(f.size)}</span>
+        <span class="df-type">${esc(f.type)}</span>
+        <span class="df-date">${esc(f.modified)}</span>`;
+      const filter = `data-name="${esc(`${f.name} ${f.type}`.toLowerCase())}"`;
+      return f.href
+        ? `<a class="dolphin-file" href="${esc(f.href)}" target="_blank" rel="noopener" ${filter} title="Abrir ${esc(f.name)}">${content}</a>`
+        : `<button type="button" class="dolphin-file" data-inspect-cert="${esc(f.certId)}" ${filter} title="Abrir ${esc(f.name)}">${content}</button>`;
+    };
+
+    const place = (label, icon, active = false) => `
+      <button type="button" class="app-place${active ? ' is-active' : ''}" ${
+        active
+          ? 'aria-current="page"'
+          : `data-demo-toast="Dolphin: ${esc(label)} no disponible aquí"`
+      }>
+        ${icon}<span>${esc(label)}</span>
+      </button>`;
+
+    return `
+      <div class="workspace-grid library-grid">
+        <section class="tile tile-app dolphin-app is-focused" data-tile="certs" aria-label="Dolphin — Certificados">
+          <div class="tile-head">
+            <span class="tile-title">dolphin — ~/certificados</span>
+            <span class="tile-badge" data-dolphin-count>${files.length} elementos</span>
+          </div>
+
+          <div class="app-bar" role="toolbar" aria-label="Barra de herramientas de Dolphin">
+            <div class="app-group">
+              <button type="button" class="app-btn" aria-label="Atrás" title="Atrás" disabled>${APP_ICON.back}</button>
+              <button type="button" class="app-btn" aria-label="Adelante" title="Adelante" disabled>${APP_ICON.forward}</button>
+              <button type="button" class="app-btn" aria-label="Subir un nivel" title="Subir un nivel" data-demo-toast="Dolphin: ya estás en ~/certificados">${APP_ICON.up}</button>
+            </div>
+
+            <nav class="app-crumbs" aria-label="Ruta actual">
+              <button type="button" class="app-crumb-home" aria-label="Carpeta personal" title="Carpeta personal" data-demo-toast="Dolphin: ~/certificados">${APP_ICON.home}</button>
+              <button type="button" class="app-crumb" data-demo-toast="Dolphin: ~/certificados">Carpeta personal</button>
+              <span class="app-crumb-sep" aria-hidden="true">›</span>
+              <span class="app-crumb is-current" aria-current="page">certificados</span>
+            </nav>
+
+            <label class="app-search app-search-wrap">
+              ${APP_ICON.search}
+              <span class="sr-only">Filtrar archivos en certificados</span>
+              <input type="search" data-dolphin-filter placeholder="Filtrar certificados…" autocomplete="off">
+            </label>
+
+            <div class="app-group">
+              <button type="button" class="app-btn" data-dolphin-view="icons" aria-pressed="true" aria-label="Vista de iconos" title="Vista de iconos">${APP_ICON.grid}</button>
+              <button type="button" class="app-btn" data-dolphin-view="details" aria-pressed="false" aria-label="Vista de detalles" title="Vista de detalles">${APP_ICON.details}</button>
+              <button type="button" class="app-btn" data-dolphin-search-toggle aria-pressed="false" aria-label="Buscar archivos" title="Buscar archivos">${APP_ICON.search}</button>
+            </div>
+          </div>
+
+          <div class="app-main">
+            <nav class="app-side" aria-label="Lugares de Dolphin">
+              ${place('Carpeta personal', APP_ICON.home)}
+              ${place('Certificados', APP_ICON.star, true)}
+              ${place('Papelera', APP_ICON.trash)}
+            </nav>
+
+            <div class="app-content">
+              <div class="dolphin-files" data-view="icons" aria-label="Archivos en certificados">
+                <div class="dolphin-detail-head" aria-hidden="true">
+                  <span></span><span>Nombre</span><span>Tamaño</span><span>Tipo</span><span>Modificado</span>
+                </div>
+                ${files.map(fileRow).join('')}
+              </div>
+              <div class="dolphin-empty" hidden>Sin resultados.</div>
+            </div>
+          </div>
+
+          <div class="app-foot">
+            <span data-dolphin-status aria-live="polite">${files.length} archivos · 1.9 MB</span>
+            <span>Ordenado por nombre</span>
+          </div>
+        </section>
+
+        <aside class="tile tile-app foliate-app" data-tile="books" aria-label="Foliate — Biblioteca">
+          <div class="tile-head">
+            <span class="tile-title">foliate — biblioteca</span>
+            <span class="tile-badge" data-foliate-count>${BOOKS.length} libros</span>
+          </div>
+
+          <div class="app-bar" role="toolbar" aria-label="Barra de herramientas de Foliate">
+            <span class="app-bar-label">${APP_ICON.book} Biblioteca</span>
+            <span class="app-bar-spacer"></span>
+            <div class="app-group">
+              <button type="button" class="app-btn" data-foliate-search-toggle aria-pressed="false" aria-label="Buscar en la biblioteca" title="Buscar">${APP_ICON.search}</button>
+              <button type="button" class="app-btn" data-foliate-view="grid" aria-pressed="true" aria-label="Vista de cuadrícula" title="Vista de cuadrícula">${APP_ICON.grid}</button>
+              <button type="button" class="app-btn" data-foliate-view="list" aria-pressed="false" aria-label="Vista de lista" title="Vista de lista">${APP_ICON.details}</button>
+            </div>
+          </div>
+
+          <div class="app-searchbar" hidden>
+            <label class="app-search">
+              ${APP_ICON.search}
+              <input type="search" data-foliate-filter placeholder="Buscar por título o autor…" aria-label="Buscar libros en la biblioteca" autocomplete="off">
+            </label>
+          </div>
+
+          <div class="app-content foliate-view">
+            <div class="foliate-grid" data-view="grid" aria-label="Libros en la biblioteca">
+              ${BOOKS.map((b) => {
+                const progress = Number(b.progress) || 0;
+                return `
+                  <button type="button" class="foliate-book" data-inspect-book="${esc(b.id)}" data-name="${esc(
+                    `${b.title} ${b.author} ${b.tag}`.toLowerCase()
+                  )}" title="Abrir ${esc(b.title)} en Foliate">
+                    ${renderBookCover(b)}
+                    <span class="foliate-book-title">${esc(b.title)}</span>
+                    <span class="foliate-book-author">${esc(b.author)}</span>
+                    <span class="foliate-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}" aria-label="${progress}% leído">
+                      <span style="width:${progress}%"></span>
+                    </span>
+                    <span class="foliate-book-meta"><span>${esc(b.status)}</span><span>${progress}%</span></span>
+                  </button>`;
+              }).join('')}
+            </div>
+            <div class="foliate-empty" hidden>Sin resultados.</div>
+          </div>
+
+          <div class="app-foot">
+            <span>EPUB · ${BOOKS.length} elementos</span>
+            <span>Ordenado por recientes</span>
+          </div>
+        </aside>
+      </div>
+    `;
+  }
+
+
+  function renderWsArcade() {
+    const { ACHIEVEMENTS } = Twili;
+    const unlocked = getUnlockedFn();
+    return `
+      <div class="workspace-grid">
+        <section class="tile is-focused" data-tile="rpg" aria-label="Lutris — Bajo construcción">
+          <div class="tile-head">
+            <span class="tile-title">lutris — arcade</span>
+            <span class="tile-badge">WS 04 · WIP</span>
+          </div>
+          <div class="tile-body">
+            <div class="wip-box">
+              <h1 class="hero-name" style="font-size:1.25rem">Bajo construcción</h1>
+              <p class="hero-summary" style="margin:0;max-width:42ch">
+                Estoy armando un juego corto para esta sección. Mientras tanto, los demás workspaces y los logros ya funcionan.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <aside class="tile" data-tile="achievements" aria-label="Logros desbloqueados">
+          <div class="tile-head">
+            <span class="tile-title">~/twili/logros</span>
+            <span class="tile-badge">${unlocked.size}/${ACHIEVEMENTS.length}</span>
+          </div>
+          <div class="tile-body">
+            <div class="ach-list">
+              ${ACHIEVEMENTS.map((a) => {
+                const ok = unlocked.has(a.id);
+                return `
+                  <div class="ach-item ${ok ? 'is-unlocked' : ''}">
+                    <div class="click-card-title">${ok ? '🏆' : '🔒'} ${esc(a.title)}</div>
+                    <div class="click-card-sub">${esc(a.desc)}</div>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>
+        </aside>
+      </div>
+    `;
+  }
+
+  function renderWsDesktop() {
+    const { PROFILE, PROJECTS } = Twili;
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const dateStr = now.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+
+    return `
+      <div class="desktop-stage">
+        <section class="glass-widget">
+          <p class="bento-label">Reloj</p>
+          <div class="widget-clock" id="desktop-clock">${hh}:${mm}</div>
+          <div class="widget-date">${esc(dateStr)}</div>
+        </section>
+
+        <section class="glass-widget">
+          <p class="bento-label">GitHub · @${esc(PROFILE.githubStats.user)}</p>
+          <p class="bento-value" style="margin-bottom:6px">${esc(PROFILE.githubStats.focus)}</p>
+          <p class="bento-sub">${esc(PROFILE.githubStats.repos)} · ${PROJECTS.length} destacados</p>
+          <div class="btn-row" style="margin-top:12px">
+            <a class="btn" href="${esc(PROFILE.github)}" target="_blank" rel="noopener">Abrir GitHub ↗</a>
+          </div>
+        </section>
+
+        <section class="glass-widget">
+          <p class="bento-label">Sistema · Twili</p>
+          <p class="bento-value" style="margin-bottom:6px">${esc(PROFILE.githubStats.os)}</p>
+          <p class="bento-sub">${esc(PROFILE.location)}</p>
+        </section>
+      </div>
+    `;
+  }
+
+  function setWorkspace(wsId) {
+    const ws = Twili.WORKSPACES.find((w) => w.id === wsId);
+    if (!ws) return;
+    currentWs = ws.id;
+    visitedWs.add(ws.id);
+
+    const stage = document.getElementById('workspace-stage');
+    if (ws.id === 'home') stage.innerHTML = renderWsHome();
+    else if (ws.id === 'projects') stage.innerHTML = renderWsProjects();
+    else if (ws.id === 'library') stage.innerHTML = renderWsLibrary();
+    else if (ws.id === 'arcade') stage.innerHTML = renderWsArcade();
+    else if (ws.id === 'desktop') stage.innerHTML = renderWsDesktop();
+
+    document.getElementById('island-title').textContent = `${ws.num} · ${ws.label}`;
+    document.title = `${ws.label} | Joel Hernández — Twili`;
+    document.querySelectorAll('.ws-pill').forEach((pill) => {
+      if (pill.dataset.ws === ws.id) pill.setAttribute('aria-current', 'page');
+      else pill.removeAttribute('aria-current');
+    });
+
+    if (visitedWs.size >= 3) unlockFn('ws-explorer');
+  }
+
+  function refreshCurrentWorkspace() {
+    setWorkspace(currentWs);
+  }
+
+  function focusTile(tile) {
+    document.querySelectorAll('.tile').forEach((t) => t.classList.toggle('is-focused', t === tile));
+  }
+
+  function filterDolphinFiles(app, rawQuery) {
+    const q = rawQuery.trim().toLowerCase();
+    const items = [...app.querySelectorAll('.dolphin-file')];
+    let shown = 0;
+    for (const item of items) {
+      const match = !q || (item.dataset.name ?? '').includes(q);
+      item.hidden = !match;
+      if (match) shown += 1;
+    }
+    const count = app.querySelector('[data-dolphin-count]');
+    if (count) count.textContent = `${shown} ${shown === 1 ? 'elemento' : 'elementos'}`;
+    const status = app.querySelector('[data-dolphin-status]');
+    if (status) status.textContent = q ? `${shown} de ${items.length} archivos` : `${items.length} archivos · 1.9 MB`;
+    const filesEl = app.querySelector('.dolphin-files');
+    if (filesEl) filesEl.hidden = shown === 0;
+    const empty = app.querySelector('.dolphin-empty');
+    if (empty) empty.hidden = shown !== 0;
+  }
+
+  function filterFoliateBooks(app, rawQuery) {
+    const q = rawQuery.trim().toLowerCase();
+    const books = [...app.querySelectorAll('.foliate-book')];
+    let shown = 0;
+    for (const book of books) {
+      const match = !q || (book.dataset.name ?? '').includes(q);
+      book.hidden = !match;
+      if (match) shown += 1;
+    }
+    const count = app.querySelector('[data-foliate-count]');
+    if (count) count.textContent = q ? `${shown} de ${books.length}` : `${books.length} libros`;
+    const grid = app.querySelector('.foliate-grid');
+    if (grid) grid.hidden = shown === 0;
+    const empty = app.querySelector('.foliate-empty');
+    if (empty) empty.hidden = shown !== 0;
+  }
+
+  function updateYaziPreview(row) {
+    const tile = row.closest('[data-tile="summary"]');
+    const preview = tile?.querySelector('[data-yazi-preview]');
+    if (!tile || !preview) return;
+    const rows = [...tile.querySelectorAll('.yazi-row')];
+    rows.forEach((r) => r.classList.toggle('is-selected', r === row));
+    tile.dataset.yaziCurrent = row.dataset.yaziItem ?? '';
+    const pos = tile.querySelector('[data-yazi-pos]');
+    if (pos) pos.textContent = String(rows.indexOf(row) + 1);
+    preview.innerHTML = yaziPreviewMarkup({
+      name: row.dataset.yaziName ?? '',
+      kind: row.dataset.yaziKind ?? '',
+      size: row.dataset.yaziSize ?? '',
+      date: row.dataset.yaziDate ?? '',
+      note: row.dataset.yaziNote ?? '',
+      icon: row.dataset.yaziIcon ?? 'file',
+    });
+  }
+
+  function initWorkspaces({ unlock, getUnlocked }) {
+    unlockFn = unlock;
+    getUnlockedFn = getUnlocked;
+
+    const nav = document.getElementById('ws-nav');
+    nav.innerHTML = Twili.WORKSPACES.map(
+      (w) => `
+        <button type="button" class="ws-pill" data-ws="${w.id}" title="${w.num}: ${w.label}">
+          <span class="sr-only">${w.num}: ${w.label}</span>
+        </button>`
+    ).join('');
+
+    nav.addEventListener('click', (e) => {
+      const pill = e.target.closest('.ws-pill');
+      if (pill) setWorkspace(pill.dataset.ws);
+    });
+
+    nav.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const idx = Twili.WORKSPACES.findIndex((w) => w.id === currentWs);
+      const next = (idx + (e.key === 'ArrowRight' ? 1 : -1) + Twili.WORKSPACES.length) % Twili.WORKSPACES.length;
+      e.preventDefault();
+      setWorkspace(Twili.WORKSPACES[next].id);
+      nav.querySelectorAll('.ws-pill')[next]?.focus();
+    });
+
+    document.addEventListener('click', (e) => {
+      const jump = e.target.closest('[data-jump-ws]');
+      if (jump) setWorkspace(jump.dataset.jumpWs);
+    });
+
+    const stage = document.getElementById('workspace-stage');
+    stage.addEventListener('click', (e) => {
+      const tile = e.target.closest('.tile');
+      if (tile) focusTile(tile);
+
+      if (e.target.closest('[data-toggle-page-theme]')) {
+        zenPageTheme = zenPageTheme === 'dark' ? 'light' : 'dark';
+        const vp = stage.querySelector('.zen-viewport');
+        const btn = stage.querySelector('[data-toggle-page-theme]');
+        if (vp) vp.dataset.pageTheme = zenPageTheme;
+        if (btn) {
+          const label =
+            zenPageTheme === 'dark' ? 'Cambiar el sitio a tema claro' : 'Cambiar el sitio a tema oscuro';
+          btn.innerHTML = zenPageTheme === 'dark' ? ICON.sun : ICON.moon;
+          btn.setAttribute('aria-label', label);
+          btn.setAttribute('title', label);
+        }
+        return;
+      }
+
+      const zenSidebarToggle = e.target.closest('[data-zen-sidebar-toggle]');
+      if (zenSidebarToggle) {
+        zenSidebarOpen = !zenSidebarOpen;
+        const sidebar = stage.querySelector('#zen-sidebar');
+        if (sidebar) sidebar.hidden = !zenSidebarOpen;
+        zenSidebarToggle.setAttribute('aria-expanded', String(zenSidebarOpen));
+        const label = zenSidebarOpen ? 'Ocultar barra lateral' : 'Mostrar barra lateral';
+        zenSidebarToggle.setAttribute('aria-label', label);
+        zenSidebarToggle.setAttribute('title', label);
+        return;
+      }
+
+      if (e.target.closest('[data-open-avatar]')) return openAvatarLightbox();
+
+      const dolphinView = e.target.closest('[data-dolphin-view]');
+      if (dolphinView) {
+        const app = dolphinView.closest('.dolphin-app');
+        const filesEl = app?.querySelector('.dolphin-files');
+        if (filesEl) filesEl.dataset.view = dolphinView.dataset.dolphinView;
+        app?.querySelectorAll('[data-dolphin-view]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn === dolphinView));
+        });
+        return;
+      }
+
+      const dolphinSearch = e.target.closest('[data-dolphin-search-toggle]');
+      if (dolphinSearch) {
+        const app = dolphinSearch.closest('.dolphin-app');
+        const input = app?.querySelector('[data-dolphin-filter]');
+        const open = !app?.classList.contains('is-searching');
+        app?.classList.toggle('is-searching', open);
+        dolphinSearch.setAttribute('aria-pressed', String(open));
+        if (input) {
+          if (open) input.focus();
+          else {
+            input.value = '';
+            filterDolphinFiles(app, '');
+          }
+        }
+        return;
+      }
+
+      const foliateView = e.target.closest('[data-foliate-view]');
+      if (foliateView) {
+        const app = foliateView.closest('.foliate-app');
+        const grid = app?.querySelector('.foliate-grid');
+        if (grid) grid.dataset.view = foliateView.dataset.foliateView;
+        app?.querySelectorAll('[data-foliate-view]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn === foliateView));
+        });
+        return;
+      }
+
+      const foliateSearch = e.target.closest('[data-foliate-search-toggle]');
+      if (foliateSearch) {
+        const app = foliateSearch.closest('.foliate-app');
+        const bar = app?.querySelector('.app-searchbar');
+        const input = bar?.querySelector('[data-foliate-filter]');
+        if (!bar) return;
+        const open = bar.hidden;
+        bar.hidden = !open;
+        foliateSearch.setAttribute('aria-pressed', String(open));
+        if (open) input?.focus();
+        else {
+          if (input) input.value = '';
+          filterFoliateBooks(app, '');
+        }
+        return;
+      }
+
+      const sTab = e.target.closest('[data-social-tab]');
+      if (sTab) {
+        socialFeedTab = sTab.dataset.socialTab;
+        const feed = stage.querySelector('.profile-feed');
+        if (feed) feed.innerHTML = renderProfileFeed();
+        const urlEl = document.getElementById('zen-url-text');
+        if (urlEl) urlEl.textContent = socialFeedTab === 'posts' ? 'twili.dev/@joeljohs' : `twili.dev/@joeljohs/${socialFeedTab}`;
+        stage.querySelectorAll('.social-tab[data-social-tab]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.socialTab === socialFeedTab));
+        });
+        return;
+      }
+
+      const obsProj = e.target.closest('[data-obs-project]');
+      if (obsProj) {
+        activeProjectId = obsProj.dataset.obsProject;
+        const p = Twili.PROJECTS.find((item) => item.id === activeProjectId);
+        const noteEl = document.getElementById('obs-note');
+        if (p && noteEl) {
+          noteEl.innerHTML = renderObsidianNote(p);
+          const tabEl = document.getElementById('obs-tab-name');
+          const bcEl = document.getElementById('obs-breadcrumb');
+          const stEl = document.getElementById('obs-status');
+          const words = (p.description + ' ' + (p.highlights || []).join(' ')).trim().split(/\s+/).length;
+          if (tabEl) tabEl.textContent = `${p.title}.md`;
+          if (bcEl) bcEl.textContent = `home / jojo / proyectos / ${p.title}`;
+          if (stEl) stEl.innerHTML = `<span>${p.links.length} enlaces</span><span>${words} palabras</span>`;
+          stage.querySelectorAll('.obs-file').forEach((b) => {
+            if (b.dataset.obsProject === activeProjectId) b.setAttribute('aria-current', 'true');
+            else b.removeAttribute('aria-current');
+          });
+        }
+        return;
+      }
+
+      const proj = e.target.closest('[data-inspect-project]');
+      if (proj) return inspectProject(proj.dataset.inspectProject);
+
+      const book = e.target.closest('[data-inspect-book]');
+      if (book) return inspectBook(book.dataset.inspectBook);
+
+      const cert = e.target.closest('[data-inspect-cert]');
+      if (cert) return inspectCert(cert.dataset.inspectCert);
+    });
+
+    stage.addEventListener('input', (e) => {
+      if (e.target.matches('[data-dolphin-filter]')) {
+        filterDolphinFiles(e.target.closest('.dolphin-app'), e.target.value);
+      } else if (e.target.matches('[data-foliate-filter]')) {
+        filterFoliateBooks(e.target.closest('.foliate-app'), e.target.value);
+      }
+    });
+
+    stage.addEventListener('focusin', (e) => {
+      const tile = e.target.closest('.tile');
+      if (tile) focusTile(tile);
+      const row = e.target.closest('.yazi-row');
+      if (row) updateYaziPreview(row);
+    });
+
+    stage.addEventListener('mouseover', (e) => {
+      const row = e.target.closest('.yazi-row');
+      if (row) updateYaziPreview(row);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || e.ctrlKey || e.metaKey) return;
+      if (document.querySelector('dialog[open]')) return;
+      const idx = Number(e.key) - 1;
+      if (idx >= 0 && idx < Twili.WORKSPACES.length) {
+        e.preventDefault();
+        setWorkspace(Twili.WORKSPACES[idx].id);
+      }
+    });
+
+    // Clear floating dialog content on close so embedded mpv/YouTube stops playing
+    document.getElementById('float-dialog')?.addEventListener('close', () => {
+      document.getElementById('float-body')?.replaceChildren();
+    });
+
+    const requested = typeof location !== 'undefined' ? location.hash.replace(/^#/, '') : '';
+    setWorkspace(Twili.WORKSPACES.some((w) => w.id === requested) ? requested : 'home');
+  }
+
+  Twili.setWorkspace = setWorkspace;
+  Twili.refreshCurrentWorkspace = refreshCurrentWorkspace;
+  Twili.inspectProject = inspectProject;
+  Twili.initWorkspaces = initWorkspaces;
+})();
