@@ -131,6 +131,7 @@
     { group: 'Databases', items: ['PostgreSQL', 'MySQL', 'MongoDB'] },
     { group: 'Frontend', items: ['React', 'Next.js', 'Astro', 'Tailwind', 'Alpine.js'] },
     { group: 'Infra & QA', items: ['Git', 'GitHub Actions', 'Docker', 'CI/CD', 'Playwright'] },
+    { group: 'AI Tools', items: ['Codex', 'Claude', 'Antigravity', 'OpenCode', 'Hermes Agent'] },
   ];
 
   Twili.BOOKS = [
