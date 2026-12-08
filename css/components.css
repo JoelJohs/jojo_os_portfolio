@@ -178,12 +178,6 @@
   background: var(--surface-lowest);
 }
 
-.stack-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
 /* === Timeline (Experience) === */
 .timeline {
   display: flex;
@@ -931,12 +925,6 @@
   .banner-stat {
     padding-right: 10px;
   }
-}
-
-.post-pin {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--primary);
 }
 
 /* === Neovim Stack Window === */
@@ -2547,33 +2535,7 @@ button.app-crumb:hover {
   color: var(--on-surface-variant);
 }
 
-/* === Projects Mosaic & Library Cards === */
-.card-mosaic {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 12px;
-}
-
-.click-card {
-  width: 100%;
-  text-align: left;
-  padding: 15px 16px;
-  border-radius: var(--radius-card);
-  border: 1px solid var(--card-border);
-  background: var(--surface-low);
-  color: var(--on-surface);
-  font-family: var(--font-ui);
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  transition: border-color var(--dur-fast), transform var(--dur-fast), background var(--dur-fast);
-}
-.click-card:hover {
-  border-color: var(--primary);
-  background: var(--item-hover);
-  transform: translateY(-2px);
-}
+/* === Achievements === */
 .click-card-title {
   font-weight: 600;
   font-size: 0.98rem;
@@ -2583,8 +2545,6 @@ button.app-crumb:hover {
   color: var(--on-surface-variant);
   line-height: 1.45;
 }
-
-/* === Achievements === */
 .ach-list {
   display: flex;
   flex-direction: column;

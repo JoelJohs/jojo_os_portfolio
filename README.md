@@ -8,9 +8,9 @@ Portafolio personal de **Joel Josafat Hernández Saucedo** en HTML, CSS y JavaSc
 - **Chasis perimetral de 6px + tríptico superior** (`lNotch`, `cNotch`, `rNotch`) con Liquid Glass selectivo.
 - **5 Workspaces extensibles** (`1..5` o clic en las píldoras):
   1. `Perfil`: Zen Browser (perfil estilo social + trayectoria), `nvim stack.ts` (Liquid Glass) y resumen rápido con CV y links.
-  2. `Proyectos`: mosaico con **Floating Windows** estilo Hyprland (`<dialog>` nativo).
-  3. `Biblioteca & Certs`: libros dev y certificaciones en ventanas flotantes.
-  4. `Lutris & Logros`: micro-RPG por turnos y sistema de logros en `localStorage`.
+  2. `Proyectos`: notas tipo Obsidian + lista `WIP` en Neovim y ventanas flotantes (`<dialog>` nativo).
+  3. `Biblioteca & Certs`: libros dev en Foliate y certificaciones en Dolphin.
+  4. `Lutris & Logros`: sección Arcade en construcción y sistema de logros en `localStorage`.
   5. `Twili Desktop`: vista limpia del wallpaper con widgets Linux.
 - **Motor de temas Matugen + Wallpapers**: 6 fondos `.webp` con paletas propias + `Clásico Oscuro`, `Clásico Claro` y `Sistema`.
 - **Launcher rápido (`Ctrl+K`)** con filtrado por teclado.

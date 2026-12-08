@@ -103,11 +103,16 @@
 
 /* === Matugen Wallpapers (6 temas reales de Twili) === */
 [data-theme^="wall-"] {
+  color-scheme: dark;
   --wallpaper-size: cover;
+  --crystal-border: rgba(255, 255, 255, 0.22);
+  --card-border: rgba(255, 255, 255, 0.143);
+  --item-hover: rgba(255, 255, 255, 0.07);
+  --input-bg: rgba(255, 255, 255, 0.06);
+  --card-bg: color-mix(in srgb, var(--surface-high) 95%, transparent);
 }
 
 [data-theme="wall-frieren-fanart"] {
-  color-scheme: dark;
   --surface-lowest: #0e121c;
   --surface: #141926;
   --surface-low: #1b2233;
@@ -124,16 +129,10 @@
   --outline-variant: #3f4d70;
   --error: #fca5a5;
   --scrim: #050810;
-  --crystal-border: rgba(255, 255, 255, 0.22);
-  --card-border: rgba(255, 255, 255, 0.143);
-  --item-hover: rgba(255, 255, 255, 0.07);
-  --input-bg: rgba(255, 255, 255, 0.06);
-  --card-bg: color-mix(in srgb, var(--surface-high) 95%, transparent);
   --wallpaper: url('../assets/wallpapers/frieren-fanart.webp');
 }
 
 [data-theme="wall-frieren-flowers"] {
-  color-scheme: dark;
   --surface-lowest: #121016;
   --surface: #19161f;
   --surface-low: #211d29;
@@ -150,16 +149,10 @@
   --outline-variant: #4f465c;
   --error: #fda4af;
   --scrim: #08060b;
-  --crystal-border: rgba(255, 255, 255, 0.22);
-  --card-border: rgba(255, 255, 255, 0.143);
-  --item-hover: rgba(255, 255, 255, 0.07);
-  --input-bg: rgba(255, 255, 255, 0.06);
-  --card-bg: color-mix(in srgb, var(--surface-high) 95%, transparent);
   --wallpaper: url('../assets/wallpapers/frieren-flowers.webp');
 }
 
 [data-theme="wall-bocchi"] {
-  color-scheme: dark;
   --surface-lowest: #141014;
   --surface: #1c161c;
   --surface-low: #251e25;
@@ -176,16 +169,10 @@
   --outline-variant: #57454d;
   --error: #fca5a5;
   --scrim: #090609;
-  --crystal-border: rgba(255, 255, 255, 0.22);
-  --card-border: rgba(255, 255, 255, 0.143);
-  --item-hover: rgba(255, 255, 255, 0.07);
-  --input-bg: rgba(255, 255, 255, 0.06);
-  --card-bg: color-mix(in srgb, var(--surface-high) 95%, transparent);
   --wallpaper: url('../assets/wallpapers/bocchi.webp');
 }
 
 [data-theme="wall-kitasa"] {
-  color-scheme: dark;
   --surface-lowest: #121013;
   --surface: #19161a;
   --surface-low: #221d21;
@@ -202,16 +189,10 @@
   --outline-variant: #544143;
   --error: #f87171;
   --scrim: #080607;
-  --crystal-border: rgba(255, 255, 255, 0.22);
-  --card-border: rgba(255, 255, 255, 0.143);
-  --item-hover: rgba(255, 255, 255, 0.07);
-  --input-bg: rgba(255, 255, 255, 0.06);
-  --card-bg: color-mix(in srgb, var(--surface-high) 95%, transparent);
   --wallpaper: url('../assets/wallpapers/kitasa-black.webp');
 }
 
 [data-theme="wall-oguri"] {
-  color-scheme: dark;
   --surface-lowest: #11100f;
   --surface: #181614;
   --surface-low: #211e1b;
@@ -228,16 +209,10 @@
   --outline-variant: #544b41;
   --error: #fca5a5;
   --scrim: #080706;
-  --crystal-border: rgba(255, 255, 255, 0.22);
-  --card-border: rgba(255, 255, 255, 0.143);
-  --item-hover: rgba(255, 255, 255, 0.07);
-  --input-bg: rgba(255, 255, 255, 0.06);
-  --card-bg: color-mix(in srgb, var(--surface-high) 95%, transparent);
   --wallpaper: url('../assets/wallpapers/oguri-cap.webp');
 }
 
 [data-theme="wall-cyberpunk"] {
-  color-scheme: dark;
   --surface-lowest: #0c0811;
   --surface: #130d1b;
   --surface-low: #1b1326;
@@ -254,11 +229,6 @@
   --outline-variant: #4f3c69;
   --error: #fb7185;
   --scrim: #050208;
-  --crystal-border: rgba(255, 255, 255, 0.22);
-  --card-border: rgba(255, 255, 255, 0.143);
-  --item-hover: rgba(255, 255, 255, 0.07);
-  --input-bg: rgba(255, 255, 255, 0.06);
-  --card-bg: color-mix(in srgb, var(--surface-high) 95%, transparent);
   --wallpaper: url('../assets/wallpapers/cyberpunk.webp');
 }
 

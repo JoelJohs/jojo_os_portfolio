@@ -55,7 +55,10 @@
       ...BOOKS.map((b) => ({
         label: `Libro: ${b.title}`,
         cat: 'LIBRO',
-        run: () => Twili.setWorkspace('library'),
+        run: () => {
+          Twili.setWorkspace('library');
+          Twili.inspectBook(b.id);
+        },
       })),
       { label: 'Cambiar wallpaper', cat: 'TWILI', run: () => document.getElementById('wallpaper-dialog')?.showModal() },
       { label: 'Copiar correo', cat: 'ACCIÓN', run: () => onCopyEmail() },

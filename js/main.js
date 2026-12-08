@@ -168,8 +168,6 @@
     setInterval(tick, 15000);
   }
 
-  Twili.showToast = (message) => showToast(message);
-
   document.addEventListener('click', (e) => {
     const demo = e.target.closest('[data-demo-toast]');
     if (demo) {

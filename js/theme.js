@@ -114,7 +114,12 @@
     ];
 
     if (count) count.textContent = `${allStrips.length} temas`;
-    if (strips) {
+
+    const dialog = document.getElementById('wallpaper-dialog');
+    let stripsRendered = false;
+    const renderStrips = () => {
+      if (stripsRendered || !strips) return;
+      stripsRendered = true;
       strips.innerHTML = allStrips
         .map(
           (w) => `
@@ -126,11 +131,18 @@
             </button>`
         )
         .join('');
+      syncThemeUI();
+    };
+
+    if (dialog) {
+      new MutationObserver(() => {
+        if (dialog.open) renderStrips();
+      }).observe(dialog, { attributes: true, attributeFilter: ['open'] });
     }
 
     document.getElementById('theme-toggle')?.addEventListener('click', toggleLightDark);
 
-    document.getElementById('wallpaper-dialog')?.addEventListener('click', (e) => {
+    dialog?.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-set-theme]');
       if (btn) applyTheme(btn.dataset.setTheme);
     });

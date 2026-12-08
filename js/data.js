@@ -163,35 +163,8 @@
     },
   ];
 
-  // shortcut: certificados editables; cuando subas archivos a assets/certs/, llena `file: 'assets/certs/<nombre>.webp'`
-  Twili.CERTIFICATIONS = [
-    {
-      id: 'cert-backend',
-      filename: 'backend-apis-nodejs.pdf',
-      type: 'pdf',
-      file: null,
-      size: '1.2 MB',
-      modified: '2024-09-18',
-      title: 'Backend Development & APIs',
-      issuer: 'Formación técnica',
-      date: '2024',
-      notes: 'Diseño de APIs REST con Node.js, Express, autenticación y modelado de datos.',
-      url: 'https://www.linkedin.com/in/joel-johs/details/certifications/',
-    },
-    {
-      id: 'cert-sql',
-      filename: 'postgresql-modelado-sql.png',
-      type: 'img',
-      file: null,
-      size: '684 KB',
-      modified: '2024-10-02',
-      title: 'Relational Database & PostgreSQL',
-      issuer: 'Formación técnica',
-      date: '2024',
-      notes: 'Normalización, índices, consultas SQL y modelado relacional para sistemas SaaS y POS.',
-      url: 'https://www.linkedin.com/in/joel-johs/details/certifications/',
-    },
-  ];
+  // shortcut: agrega certificados aqui cuando subas los archivos reales a assets/certs/
+  Twili.CERTIFICATIONS = [];
 
   Twili.ACHIEVEMENTS = [
     { id: 'ws-explorer', title: 'Hyprland Hopper', desc: 'Visita tres workspaces distintos.' },

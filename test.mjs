@@ -34,6 +34,10 @@ const els = {
   'island-title': makeNode('span'),
   'wall-strips': makeNode('div'),
   'wall-count': makeNode('span'),
+  'wallpaper-dialog': makeNode('dialog'),
+  'float-dialog': makeNode('dialog'),
+  'float-path': makeNode('span'),
+  'float-body': makeNode('div'),
   'launcher-dialog': makeNode('dialog'),
   'launcher-input': makeNode('input'),
   'launcher-list': makeNode('ul'),
@@ -61,8 +65,9 @@ const document = {
   querySelectorAll: (sel) => (sel === '.ws-pill' ? pills : []),
   addEventListener() {},
 };
+const windowListeners = {};
 const window = {
-  addEventListener() {},
+  addEventListener(ev, fn) { (windowListeners[ev] ??= []).push(fn); },
   matchMedia: () => ({ matches: true, addEventListener() {} }),
 };
 const localStorage = {
@@ -183,5 +188,27 @@ assert.ok(chassisCss.includes('min-inline-size: 44px'));
 assert.ok(componentsCss.includes('container: tile / inline-size'));
 assert.ok(componentsCss.includes('@container tile'));
 assert.ok(!componentsCss.includes('100vw'), 'Modals should use 100dvw instead of 100vw');
+
+// 7. Audit fixes: empty certifications, dynamic Dolphin size, Alt+num guard, inspectBook, launcher filter, lazy wallpapers
+assert.equal(T.CERTIFICATIONS.length, 0);
+T.setWorkspace('library');
+assert.ok(els['workspace-stage'].innerHTML.includes('1 archivo · 50 KB'));
+
+assert.equal(els['wall-strips'].innerHTML, '', 'Wallpaper strips should load lazily when dialog opens');
+
+T.setWorkspace('home');
+for (const fn of windowListeners.keydown || []) fn({ key: '2', altKey: true, preventDefault() {} });
+assert.equal(els['island-title'].textContent, '01 · Perfil', 'Alt+2 must not switch workspace');
+for (const fn of windowListeners.keydown || []) fn({ key: '2', altKey: false, preventDefault() {} });
+assert.equal(els['island-title'].textContent, '02 · Proyectos', 'Plain 2 should switch workspace');
+
+els['float-dialog'].focus = () => {};
+T.inspectBook('think-like-a-programmer');
+assert.equal(els['float-dialog'].open, true);
+assert.ok(els['float-body'].innerHTML.includes('Think Like a Programmer'));
+
+els['launcher-input'].value = 'finguardian';
+els['launcher-input']._listeners.input();
+assert.equal(els['launcher-list'].children.length, 1);
 
 console.log('ALL TESTS PASSED');

@@ -32,7 +32,6 @@
   --border-active: color-mix(in srgb, var(--primary) 90.2%, transparent);
   --border-inactive: color-mix(in srgb, var(--outline-variant) 40%, transparent);
   --tab-active-bg: color-mix(in srgb, var(--primary) 22%, transparent);
-  --ws-empty: color-mix(in srgb, var(--on-surface-variant) 24.5%, transparent);
   --chrome-bar: color-mix(in srgb, var(--surface-lowest) 55%, transparent);
   --chrome-panel: color-mix(in srgb, var(--surface-lowest) 68%, transparent);
 
@@ -43,10 +42,6 @@
   /* === 5. Curvas Bézier exactas de Twili === */
   --ease-decel: cubic-bezier(0.05, 0.70, 0.10, 1.00);
   --ease-standard: cubic-bezier(0.20, 0.00, 0.00, 1.00);
-  --ease-soft-out: cubic-bezier(0.16, 1.00, 0.30, 1.00);
-  --ease-fast-spatial: cubic-bezier(0.42, 1.67, 0.21, 0.90);
-  --ease-default-spatial: cubic-bezier(0.38, 1.21, 0.22, 1.00);
-  --ease-effects: cubic-bezier(0.34, 0.80, 0.34, 1.00);
   --ease-out-cubic: cubic-bezier(0.33, 1.00, 0.68, 1.00);
   --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1.00);
 
@@ -105,10 +100,6 @@ html, body {
   background-attachment: fixed;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
-}
-
-html {
-  scroll-padding-top: calc(var(--notch-height) + 12px);
 }
 
 h1, h2, h3 {

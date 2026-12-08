@@ -28,8 +28,6 @@
     copy: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
     mail: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
     file: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>',
-    image: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>',
-    docLg: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
     play: '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
     ext: '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>',
   };
@@ -42,15 +40,9 @@
     home: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5 8 2.5l5.5 5v6h-4v-4h-3v4h-4z"/></svg>',
     grid: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.2" y="2.2" width="4.8" height="4.8" rx=".8"/><rect x="9" y="2.2" width="4.8" height="4.8" rx=".8"/><rect x="2.2" y="9" width="4.8" height="4.8" rx=".8"/><rect x="9" y="9" width="4.8" height="4.8" rx=".8"/></svg>',
     details: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 3.5h11M2.5 6.5h11M2.5 9.5h11M2.5 12.5h11"/></svg>',
-    split: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.8" y="3" width="12.4" height="10" rx="1.2"/><path d="M8 3v10"/></svg>',
     search: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4"/><path d="m10.2 10.2 3.4 3.4"/></svg>',
     menu: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5h10M3 8h10M3 11.5h10"/></svg>',
     trash: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 4.2h10.4M6.2 4.2V2.6h3.6v1.6M4.4 4.2l.5 9h6.2l.5-9M6.6 6.5v4.4M9.4 6.5v4.4"/></svg>',
-    docs: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.8h5.2L12.4 5v9.2H4z"/><path d="M9.2 1.8V5h3.2M5.8 8h4.4M5.8 10.4h4.4"/></svg>',
-    pictures: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.2"/><circle cx="5.6" cy="6.3" r="1.1"/><path d="m3.2 11 3-3 2.3 2.3 1.9-1.9 2.4 2.6"/></svg>',
-    network: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.4 8h11.2M8 2.2c1.7 1.6 2.5 3.5 2.5 5.8S9.7 12.2 8 13.8C6.3 12.2 5.5 10.3 5.5 8S6.3 3.8 8 2.2Z"/></svg>',
-    clock: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="M8 4.8V8l2.2 1.3"/></svg>',
-    drive: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.8" y="4.4" width="12.4" height="7.2" rx="1.4"/><path d="M4 8h5.4"/><circle cx="11.7" cy="8" r=".7" fill="currentColor" stroke="none"/></svg>',
     star: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="m8 2.2 1.7 3.5 3.9.5-2.8 2.7.7 3.9L8 11l-3.5 1.8.7-3.9-2.8-2.7 3.9-.5z"/></svg>',
     book: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 3.2h4c.9 0 1.6.7 1.6 1.6v8.6c0-.7-.6-1.3-1.3-1.3H2.4zM13.6 3.2h-4C8.7 3.2 8 3.9 8 4.8v8.6c0-.7.6-1.3 1.3-1.3h4.3z"/></svg>',
     panel: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M6.2 3v10"/></svg>',
@@ -740,6 +732,17 @@
       },
     ].sort((a, b) => a.name.localeCompare(b.name));
 
+    const formatTotalSize = (list) => {
+      const kb = list.reduce((sum, f) => {
+        const m = String(f.size).match(/([\d.]+)\s*(KB|MB)/i);
+        if (!m) return sum;
+        return sum + Number(m[1]) * (m[2].toUpperCase() === 'MB' ? 1024 : 1);
+      }, 0);
+      return kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${Math.round(kb)} KB`;
+    };
+    const totalSize = formatTotalSize(files);
+    const filesLabel = `${files.length} ${files.length === 1 ? 'archivo' : 'archivos'}`;
+
     const fileRow = (f) => {
       const icon = f.kind === 'pdf' ? dolphinPdfIcon() : dolphinImageIcon();
       const content = `
@@ -768,7 +771,7 @@
         <section class="tile tile-app dolphin-app is-focused" data-tile="certs" aria-label="Dolphin — Certificados">
           <div class="tile-head">
             <span class="tile-title">dolphin — ~/certificados</span>
-            <span class="tile-badge" data-dolphin-count>${files.length} elementos</span>
+            <span class="tile-badge" data-dolphin-count>${files.length} ${files.length === 1 ? 'elemento' : 'elementos'}</span>
           </div>
 
           <div class="app-bar" role="toolbar" aria-label="Barra de herramientas de Dolphin">
@@ -817,7 +820,7 @@
           </div>
 
           <div class="app-foot">
-            <span data-dolphin-status aria-live="polite">${files.length} archivos · 1.9 MB</span>
+            <span data-dolphin-status data-total-size="${esc(totalSize)}" aria-live="polite">${filesLabel} · ${esc(totalSize)}</span>
             <span>Ordenado por nombre</span>
           </div>
         </section>
@@ -971,6 +974,10 @@
       else pill.removeAttribute('aria-current');
     });
 
+    if (typeof history !== 'undefined' && typeof location !== 'undefined' && location.hash !== `#${ws.id}`) {
+      history.replaceState(null, '', `#${ws.id}`);
+    }
+
     if (visitedWs.size >= 3) unlockFn('ws-explorer');
   }
 
@@ -994,7 +1001,9 @@
     const count = app.querySelector('[data-dolphin-count]');
     if (count) count.textContent = `${shown} ${shown === 1 ? 'elemento' : 'elementos'}`;
     const status = app.querySelector('[data-dolphin-status]');
-    if (status) status.textContent = q ? `${shown} de ${items.length} archivos` : `${items.length} archivos · 1.9 MB`;
+    const totalSize = status?.dataset.totalSize || '';
+    const allLabel = `${items.length} ${items.length === 1 ? 'archivo' : 'archivos'}`;
+    if (status) status.textContent = q ? `${shown} de ${items.length} archivos` : `${allLabel}${totalSize ? ` · ${totalSize}` : ''}`;
     const filesEl = app.querySelector('.dolphin-files');
     if (filesEl) filesEl.hidden = shown === 0;
     const empty = app.querySelector('.dolphin-empty');
@@ -1037,6 +1046,151 @@
     });
   }
 
+  function onStageClick(e, stage) {
+    const tile = e.target.closest('.tile');
+    if (tile) focusTile(tile);
+
+    if (e.target.closest('[data-toggle-page-theme]')) {
+      zenPageTheme = zenPageTheme === 'dark' ? 'light' : 'dark';
+      const vp = stage.querySelector('.zen-viewport');
+      const btn = stage.querySelector('[data-toggle-page-theme]');
+      if (vp) vp.dataset.pageTheme = zenPageTheme;
+      if (btn) {
+        const label =
+          zenPageTheme === 'dark' ? 'Cambiar el sitio a tema claro' : 'Cambiar el sitio a tema oscuro';
+        btn.innerHTML = zenPageTheme === 'dark' ? ICON.sun : ICON.moon;
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+      }
+      return;
+    }
+
+    const zenSidebarToggle = e.target.closest('[data-zen-sidebar-toggle]');
+    if (zenSidebarToggle) {
+      zenSidebarOpen = !zenSidebarOpen;
+      const sidebar = stage.querySelector('#zen-sidebar');
+      if (sidebar) sidebar.hidden = !zenSidebarOpen;
+      zenSidebarToggle.setAttribute('aria-expanded', String(zenSidebarOpen));
+      const label = zenSidebarOpen ? 'Ocultar barra lateral' : 'Mostrar barra lateral';
+      zenSidebarToggle.setAttribute('aria-label', label);
+      zenSidebarToggle.setAttribute('title', label);
+      return;
+    }
+
+    if (e.target.closest('[data-open-avatar]')) return openAvatarLightbox();
+
+    const dolphinView = e.target.closest('[data-dolphin-view]');
+    if (dolphinView) {
+      const app = dolphinView.closest('.dolphin-app');
+      const filesEl = app?.querySelector('.dolphin-files');
+      if (filesEl) filesEl.dataset.view = dolphinView.dataset.dolphinView;
+      app?.querySelectorAll('[data-dolphin-view]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn === dolphinView));
+      });
+      return;
+    }
+
+    const dolphinSearch = e.target.closest('[data-dolphin-search-toggle]');
+    if (dolphinSearch) {
+      const app = dolphinSearch.closest('.dolphin-app');
+      const input = app?.querySelector('[data-dolphin-filter]');
+      const open = !app?.classList.contains('is-searching');
+      app?.classList.toggle('is-searching', open);
+      dolphinSearch.setAttribute('aria-pressed', String(open));
+      if (input) {
+        if (open) input.focus();
+        else {
+          input.value = '';
+          filterDolphinFiles(app, '');
+        }
+      }
+      return;
+    }
+
+    const foliateView = e.target.closest('[data-foliate-view]');
+    if (foliateView) {
+      const app = foliateView.closest('.foliate-app');
+      const grid = app?.querySelector('.foliate-grid');
+      if (grid) grid.dataset.view = foliateView.dataset.foliateView;
+      app?.querySelectorAll('[data-foliate-view]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn === foliateView));
+      });
+      return;
+    }
+
+    const foliateSearch = e.target.closest('[data-foliate-search-toggle]');
+    if (foliateSearch) {
+      const app = foliateSearch.closest('.foliate-app');
+      const bar = app?.querySelector('.app-searchbar');
+      const input = bar?.querySelector('[data-foliate-filter]');
+      if (!bar) return;
+      const open = bar.hidden;
+      bar.hidden = !open;
+      foliateSearch.setAttribute('aria-pressed', String(open));
+      if (open) input?.focus();
+      else {
+        if (input) input.value = '';
+        filterFoliateBooks(app, '');
+      }
+      return;
+    }
+
+    const sTab = e.target.closest('[data-social-tab]');
+    if (sTab) {
+      socialFeedTab = sTab.dataset.socialTab;
+      const feed = stage.querySelector('.profile-feed');
+      if (feed) feed.innerHTML = renderProfileFeed();
+      const urlEl = document.getElementById('zen-url-text');
+      if (urlEl) urlEl.textContent = socialFeedTab === 'posts' ? 'twili.dev/@joeljohs' : `twili.dev/@joeljohs/${socialFeedTab}`;
+      stage.querySelectorAll('.social-tab[data-social-tab]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.socialTab === socialFeedTab));
+      });
+      return;
+    }
+
+    const obsProj = e.target.closest('[data-obs-project]');
+    if (obsProj) {
+      activeProjectId = obsProj.dataset.obsProject;
+      const p = Twili.PROJECTS.find((item) => item.id === activeProjectId);
+      const noteEl = document.getElementById('obs-note');
+      if (p && noteEl) {
+        noteEl.innerHTML = renderObsidianNote(p);
+        const tabEl = document.getElementById('obs-tab-name');
+        const bcEl = document.getElementById('obs-breadcrumb');
+        const stEl = document.getElementById('obs-status');
+        const words = (p.description + ' ' + (p.highlights || []).join(' ')).trim().split(/\s+/).length;
+        if (tabEl) tabEl.textContent = `${p.title}.md`;
+        if (bcEl) bcEl.textContent = `home / jojo / proyectos / ${p.title}`;
+        if (stEl) stEl.innerHTML = `<span>${p.links.length} enlaces</span><span>${words} palabras</span>`;
+        stage.querySelectorAll('.obs-file').forEach((b) => {
+          if (b.dataset.obsProject === activeProjectId) b.setAttribute('aria-current', 'true');
+          else b.removeAttribute('aria-current');
+        });
+      }
+      return;
+    }
+
+    const proj = e.target.closest('[data-inspect-project]');
+    if (proj) return inspectProject(proj.dataset.inspectProject);
+
+    const book = e.target.closest('[data-inspect-book]');
+    if (book) return inspectBook(book.dataset.inspectBook);
+
+    const cert = e.target.closest('[data-inspect-cert]');
+    if (cert) return inspectCert(cert.dataset.inspectCert);
+  }
+
+  function onGlobalKeydown(e) {
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (document.querySelector('dialog[open]')) return;
+    const idx = Number(e.key) - 1;
+    if (idx >= 0 && idx < Twili.WORKSPACES.length) {
+      e.preventDefault();
+      setWorkspace(Twili.WORKSPACES[idx].id);
+    }
+  }
+
   function initWorkspaces({ unlock, getUnlocked }) {
     unlockFn = unlock;
     getUnlockedFn = getUnlocked;
@@ -1069,139 +1223,7 @@
     });
 
     const stage = document.getElementById('workspace-stage');
-    stage.addEventListener('click', (e) => {
-      const tile = e.target.closest('.tile');
-      if (tile) focusTile(tile);
-
-      if (e.target.closest('[data-toggle-page-theme]')) {
-        zenPageTheme = zenPageTheme === 'dark' ? 'light' : 'dark';
-        const vp = stage.querySelector('.zen-viewport');
-        const btn = stage.querySelector('[data-toggle-page-theme]');
-        if (vp) vp.dataset.pageTheme = zenPageTheme;
-        if (btn) {
-          const label =
-            zenPageTheme === 'dark' ? 'Cambiar el sitio a tema claro' : 'Cambiar el sitio a tema oscuro';
-          btn.innerHTML = zenPageTheme === 'dark' ? ICON.sun : ICON.moon;
-          btn.setAttribute('aria-label', label);
-          btn.setAttribute('title', label);
-        }
-        return;
-      }
-
-      const zenSidebarToggle = e.target.closest('[data-zen-sidebar-toggle]');
-      if (zenSidebarToggle) {
-        zenSidebarOpen = !zenSidebarOpen;
-        const sidebar = stage.querySelector('#zen-sidebar');
-        if (sidebar) sidebar.hidden = !zenSidebarOpen;
-        zenSidebarToggle.setAttribute('aria-expanded', String(zenSidebarOpen));
-        const label = zenSidebarOpen ? 'Ocultar barra lateral' : 'Mostrar barra lateral';
-        zenSidebarToggle.setAttribute('aria-label', label);
-        zenSidebarToggle.setAttribute('title', label);
-        return;
-      }
-
-      if (e.target.closest('[data-open-avatar]')) return openAvatarLightbox();
-
-      const dolphinView = e.target.closest('[data-dolphin-view]');
-      if (dolphinView) {
-        const app = dolphinView.closest('.dolphin-app');
-        const filesEl = app?.querySelector('.dolphin-files');
-        if (filesEl) filesEl.dataset.view = dolphinView.dataset.dolphinView;
-        app?.querySelectorAll('[data-dolphin-view]').forEach((btn) => {
-          btn.setAttribute('aria-pressed', String(btn === dolphinView));
-        });
-        return;
-      }
-
-      const dolphinSearch = e.target.closest('[data-dolphin-search-toggle]');
-      if (dolphinSearch) {
-        const app = dolphinSearch.closest('.dolphin-app');
-        const input = app?.querySelector('[data-dolphin-filter]');
-        const open = !app?.classList.contains('is-searching');
-        app?.classList.toggle('is-searching', open);
-        dolphinSearch.setAttribute('aria-pressed', String(open));
-        if (input) {
-          if (open) input.focus();
-          else {
-            input.value = '';
-            filterDolphinFiles(app, '');
-          }
-        }
-        return;
-      }
-
-      const foliateView = e.target.closest('[data-foliate-view]');
-      if (foliateView) {
-        const app = foliateView.closest('.foliate-app');
-        const grid = app?.querySelector('.foliate-grid');
-        if (grid) grid.dataset.view = foliateView.dataset.foliateView;
-        app?.querySelectorAll('[data-foliate-view]').forEach((btn) => {
-          btn.setAttribute('aria-pressed', String(btn === foliateView));
-        });
-        return;
-      }
-
-      const foliateSearch = e.target.closest('[data-foliate-search-toggle]');
-      if (foliateSearch) {
-        const app = foliateSearch.closest('.foliate-app');
-        const bar = app?.querySelector('.app-searchbar');
-        const input = bar?.querySelector('[data-foliate-filter]');
-        if (!bar) return;
-        const open = bar.hidden;
-        bar.hidden = !open;
-        foliateSearch.setAttribute('aria-pressed', String(open));
-        if (open) input?.focus();
-        else {
-          if (input) input.value = '';
-          filterFoliateBooks(app, '');
-        }
-        return;
-      }
-
-      const sTab = e.target.closest('[data-social-tab]');
-      if (sTab) {
-        socialFeedTab = sTab.dataset.socialTab;
-        const feed = stage.querySelector('.profile-feed');
-        if (feed) feed.innerHTML = renderProfileFeed();
-        const urlEl = document.getElementById('zen-url-text');
-        if (urlEl) urlEl.textContent = socialFeedTab === 'posts' ? 'twili.dev/@joeljohs' : `twili.dev/@joeljohs/${socialFeedTab}`;
-        stage.querySelectorAll('.social-tab[data-social-tab]').forEach((b) => {
-          b.setAttribute('aria-pressed', String(b.dataset.socialTab === socialFeedTab));
-        });
-        return;
-      }
-
-      const obsProj = e.target.closest('[data-obs-project]');
-      if (obsProj) {
-        activeProjectId = obsProj.dataset.obsProject;
-        const p = Twili.PROJECTS.find((item) => item.id === activeProjectId);
-        const noteEl = document.getElementById('obs-note');
-        if (p && noteEl) {
-          noteEl.innerHTML = renderObsidianNote(p);
-          const tabEl = document.getElementById('obs-tab-name');
-          const bcEl = document.getElementById('obs-breadcrumb');
-          const stEl = document.getElementById('obs-status');
-          const words = (p.description + ' ' + (p.highlights || []).join(' ')).trim().split(/\s+/).length;
-          if (tabEl) tabEl.textContent = `${p.title}.md`;
-          if (bcEl) bcEl.textContent = `home / jojo / proyectos / ${p.title}`;
-          if (stEl) stEl.innerHTML = `<span>${p.links.length} enlaces</span><span>${words} palabras</span>`;
-          stage.querySelectorAll('.obs-file').forEach((b) => {
-            if (b.dataset.obsProject === activeProjectId) b.setAttribute('aria-current', 'true');
-            else b.removeAttribute('aria-current');
-          });
-        }
-        return;
-      }
-
-      const proj = e.target.closest('[data-inspect-project]');
-      if (proj) return inspectProject(proj.dataset.inspectProject);
-
-      const book = e.target.closest('[data-inspect-book]');
-      if (book) return inspectBook(book.dataset.inspectBook);
-
-      const cert = e.target.closest('[data-inspect-cert]');
-      if (cert) return inspectCert(cert.dataset.inspectCert);
-    });
+    stage.addEventListener('click', (e) => onStageClick(e, stage));
 
     stage.addEventListener('input', (e) => {
       if (e.target.matches('[data-dolphin-filter]')) {
@@ -1223,15 +1245,10 @@
       if (row) updateYaziPreview(row);
     });
 
-    window.addEventListener('keydown', (e) => {
-      const tag = document.activeElement?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || e.ctrlKey || e.metaKey) return;
-      if (document.querySelector('dialog[open]')) return;
-      const idx = Number(e.key) - 1;
-      if (idx >= 0 && idx < Twili.WORKSPACES.length) {
-        e.preventDefault();
-        setWorkspace(Twili.WORKSPACES[idx].id);
-      }
+    window.addEventListener('keydown', onGlobalKeydown);
+    window.addEventListener('hashchange', () => {
+      const id = location.hash.replace(/^#/, '');
+      if (Twili.WORKSPACES.some((w) => w.id === id) && id !== currentWs) setWorkspace(id);
     });
 
     // Clear floating dialog content on close so embedded mpv/YouTube stops playing
@@ -1246,5 +1263,6 @@
   Twili.setWorkspace = setWorkspace;
   Twili.refreshCurrentWorkspace = refreshCurrentWorkspace;
   Twili.inspectProject = inspectProject;
+  Twili.inspectBook = inspectBook;
   Twili.initWorkspaces = initWorkspaces;
 })();
