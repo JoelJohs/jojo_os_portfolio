@@ -173,4 +173,15 @@ T.setWorkspace('desktop');
 assert.ok(!els['workspace-stage'].innerHTML.includes('Cambiar Wallpaper'));
 assert.ok(!themesCss.includes('#ffffff'), 'Classic light should avoid pure #ffffff');
 
+// 6. Responsive CSS contracts (mobile dock, container queries, safe areas, dvw modals)
+const indexHtml = fs.readFileSync('index.html', 'utf8');
+const chassisCss = fs.readFileSync('css/chassis.css', 'utf8');
+const componentsCss = fs.readFileSync('css/components.css', 'utf8');
+assert.ok(indexHtml.includes('viewport-fit=cover'));
+assert.ok(chassisCss.includes('safe-area-inset-bottom'));
+assert.ok(chassisCss.includes('min-inline-size: 44px'));
+assert.ok(componentsCss.includes('container: tile / inline-size'));
+assert.ok(componentsCss.includes('@container tile'));
+assert.ok(!componentsCss.includes('100vw'), 'Modals should use 100dvw instead of 100vw');
+
 console.log('ALL TESTS PASSED');

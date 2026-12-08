@@ -1,3 +1,7 @@
+html {
+  scroll-padding-top: calc(var(--notch-height) + env(safe-area-inset-top, 0px) + 8px);
+}
+
 /* === Chasis Perimetral continuo de 6px (una sola pieza con esquinas interiores curvas) === */
 .twili-chassis {
   position: fixed;
@@ -185,9 +189,10 @@
 
 @media (pointer: coarse) {
   .ws-pill,
-  .icon-btn {
-    min-inline-size: 36px;
-    min-block-size: 36px;
+  .icon-btn,
+  .bell-btn {
+    min-inline-size: 44px;
+    min-block-size: 44px;
   }
 }
 
@@ -278,9 +283,10 @@
   grid-template-rows: 1fr 1fr;
   gap: var(--gap-in);
   min-height: 0;
+  min-inline-size: 0;
 }
 
-/* === Responsive móvil (<= 900px) === */
+/* === Responsive tablet y móvil (<= 900px) === */
 @media (max-width: 900px) {
   :root {
     --chassis-border: 0px;
@@ -291,14 +297,26 @@
   }
 
   .twili-topbar {
+    top: 0;
     left: 0;
     right: 0;
-    grid-template-columns: auto 1fr auto;
+    height: calc(var(--notch-height) + env(safe-area-inset-top, 0px));
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    border-bottom: 1px solid var(--card-border);
+    pointer-events: auto;
+  }
+  /* Blur en pseudo-elemento para no crear containing block a #ws-nav fixed en móvil */
+  .twili-topbar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background: var(--island-surface);
     backdrop-filter: var(--blur-shell);
     -webkit-backdrop-filter: var(--blur-shell);
-    border-bottom: 1px solid var(--card-border);
-    pointer-events: auto;
   }
 
   .notch {
@@ -322,7 +340,11 @@
   .workspace-stage {
     height: auto;
     min-height: 100dvh;
-    padding: calc(var(--notch-height) + 8px) 8px 16px;
+    padding:
+      calc(var(--notch-height) + env(safe-area-inset-top, 0px) + 8px)
+      max(8px, env(safe-area-inset-right, 0px))
+      max(16px, env(safe-area-inset-bottom, 0px))
+      max(8px, env(safe-area-inset-left, 0px));
     overflow: visible;
   }
 
@@ -336,20 +358,23 @@
   }
 }
 
-/* Narrow phones: keep the topbar from colliding with the dynamic island */
-@media (max-width: 520px) {
-  .twili-topbar {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+/* Móvil: dock inferior para workspaces y topbar despejada sin ocultar wallpapers */
+@media (max-width: 640px) {
+  :root {
+    --dock-height: 54px;
+  }
+
+  html {
+    scroll-padding-bottom: calc(var(--dock-height) + env(safe-area-inset-bottom, 0px) + 8px);
   }
 
   .l-notch,
   .r-notch {
-    gap: 6px;
-    padding: 0 8px;
+    gap: 2px;
+    padding: 0 6px;
   }
 
-  .r-notch .notch-clock,
-  .r-notch .icon-btn[commandfor="wallpaper-dialog"] {
+  .r-notch .notch-clock {
     display: none;
   }
 
@@ -362,5 +387,28 @@
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .ws-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    min-block-size: var(--dock-height);
+    justify-content: space-around;
+    padding:
+      4px
+      max(12px, env(safe-area-inset-right, 0px))
+      max(4px, env(safe-area-inset-bottom, 0px))
+      max(12px, env(safe-area-inset-left, 0px));
+    background: var(--island-surface);
+    backdrop-filter: var(--blur-shell);
+    -webkit-backdrop-filter: var(--blur-shell);
+    border-top: 1px solid var(--card-border);
+  }
+
+  .workspace-stage {
+    padding-bottom: calc(var(--dock-height) + env(safe-area-inset-bottom, 0px) + 16px);
   }
 }

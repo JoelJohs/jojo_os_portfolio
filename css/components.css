@@ -1,8 +1,10 @@
 /* === Tiles (Liquid Crystal sutil en ventanas + Glass más profundo en Neovim) === */
 .tile {
+  container: tile / inline-size;
   display: flex;
   flex-direction: column;
   min-height: 0;
+  min-inline-size: 0;
   border-radius: var(--radius-window);
   border: var(--border-width) solid var(--border-inactive);
   background: var(--tile-crystal);
@@ -60,15 +62,17 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overflow-wrap: break-word;
   padding: 20px;
 }
 
 /* === Typography & Content primitives === */
 .hero-name {
   margin: 0;
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-size: clamp(1.35rem, 1rem + 1.4vw, 1.85rem);
   font-weight: 700;
   line-height: 1.15;
+  text-wrap: balance;
 }
 
 .hero-role {
@@ -448,13 +452,13 @@
   background: var(--item-hover);
 }
 
-@media (max-width: 1100px) {
+@container tile (inline-size < 560px) {
   .zen-compact-hide {
     display: none;
   }
 }
 
-@media (max-width: 900px) {
+@container tile (inline-size < 520px) {
   .zen-sidebar {
     position: absolute;
     inset: 0 auto 0 0;
@@ -907,7 +911,7 @@
   background: var(--tab-active-bg);
 }
 
-@media (max-width: 700px) {
+@container tile (inline-size < 520px) {
   .profile-banner {
     padding: 40px 16px 16px;
   }
@@ -917,6 +921,15 @@
   }
   .profile-top {
     margin-top: -42px;
+  }
+  .profile-header-pad {
+    padding: 0 14px;
+  }
+  .banner-stats {
+    gap: 10px;
+  }
+  .banner-stat {
+    padding-right: 10px;
   }
 }
 
@@ -1293,7 +1306,7 @@
   text-overflow: ellipsis;
 }
 
-@media (max-width: 1100px) {
+@container tile (inline-size < 460px) {
   .yazi-tui {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr);
   }
@@ -1302,7 +1315,7 @@
   }
 }
 
-@media (max-width: 620px) {
+@container tile (inline-size < 340px) {
   .yazi-tui {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1316,7 +1329,7 @@
 
 /* === Twili Wallpaper Picker Modal (Skewed Strips) === */
 .twili-wall-modal {
-  width: min(760px, calc(100vw - 24px));
+  width: min(760px, calc(100dvw - 24px));
   padding: 16px;
   border-radius: var(--radius-window);
   border: 1px solid var(--crystal-border);
@@ -1448,7 +1461,7 @@
 
 /* === Hyprland Floating Window Dialog === */
 .twili-float {
-  width: min(600px, calc(100vw - 24px));
+  width: min(600px, calc(100dvw - 24px));
   padding: 0;
   border-radius: var(--radius-window);
   border: 1px solid var(--border-active);
@@ -1647,7 +1660,7 @@
   margin-top: 4px;
 }
 
-@media (max-width: 900px) {
+@container tile (inline-size < 560px) {
   .obs-shell {
     grid-template-columns: 1fr;
   }
@@ -2447,13 +2460,6 @@ button.app-crumb:hover {
   .library-grid {
     grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
   }
-  .app-search-wrap {
-    flex-basis: 130px;
-  }
-  .foliate-grid {
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-    gap: 16px 10px;
-  }
 }
 
 @media (max-width: 900px) {
@@ -2463,6 +2469,12 @@ button.app-crumb:hover {
   .dolphin-app,
   .foliate-app {
     min-height: 430px;
+  }
+}
+
+@container tile (inline-size < 540px) {
+  .app-search-wrap {
+    flex-basis: 130px;
   }
   .app-main {
     flex-direction: column;
@@ -2481,11 +2493,12 @@ button.app-crumb:hover {
     white-space: nowrap;
   }
   .foliate-grid {
-    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 16px 10px;
   }
 }
 
-@media (max-width: 620px) {
+@container tile (inline-size < 420px) {
   .dolphin-app.is-searching .app-crumbs {
     display: none;
   }
@@ -2511,6 +2524,9 @@ button.app-crumb:hover {
   .dolphin-detail-head :nth-child(5) {
     display: none;
   }
+}
+
+@media (max-width: 620px) {
   .foliate-sheet {
     grid-template-columns: 1fr;
   }
@@ -2609,7 +2625,7 @@ button.app-crumb:hover {
 }
 .widget-clock {
   font-family: var(--font-mono);
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(2rem, 1.2rem + 3vw, 3rem);
   font-weight: 700;
   line-height: 1;
   color: var(--primary);
@@ -2632,7 +2648,7 @@ dialog::backdrop {
 }
 
 .twili-launcher {
-  width: min(540px, calc(100vw - 24px));
+  width: min(540px, calc(100dvw - 24px));
   padding: 14px;
   border-radius: var(--radius-window);
   border: 1px solid var(--crystal-border);
@@ -2734,8 +2750,8 @@ kbd {
 
 /* === Twili Notifications Panel (top-right docked like real Twili) === */
 .twili-notif-panel {
-  margin: calc(var(--notch-height) + 8px) calc(var(--chassis-border) + 10px) auto auto;
-  width: min(360px, calc(100vw - 24px));
+  margin: calc(var(--notch-height) + env(safe-area-inset-top, 0px) + 8px) calc(var(--chassis-border) + 10px) auto auto;
+  width: min(360px, calc(100dvw - 24px));
   padding: 12px;
   border-radius: var(--radius-window);
   border: 1px solid var(--crystal-border);
@@ -2840,4 +2856,23 @@ kbd {
 .toast.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+.hero-summary,
+.timeline-desc,
+.post-text {
+  text-wrap: pretty;
+}
+
+@media (max-width: 640px) {
+  .twili-notif-panel {
+    margin-inline: auto;
+  }
+
+  .toast {
+    left: 12px;
+    right: 12px;
+    bottom: calc(var(--dock-height, 54px) + env(safe-area-inset-bottom, 0px) + 12px);
+    text-align: center;
+  }
 }
