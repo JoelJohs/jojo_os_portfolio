@@ -1,128 +1,300 @@
 (() => {
   const Twili = (globalThis.Twili = globalThis.Twili || {});
+  const LANG_KEY = 'twili-lang';
 
-  Twili.PROFILE = {
+  function detectLang() {
+    try {
+      const saved = localStorage.getItem(LANG_KEY);
+      if (saved === 'es' || saved === 'en') return saved;
+    } catch {}
+    const nav = globalThis.navigator;
+    const raw = ((nav?.languages && nav.languages[0]) || nav?.language || '').toLowerCase();
+    return !raw || raw.startsWith('es') ? 'es' : 'en';
+  }
+
+  const t = (es, en) => (Twili.lang === 'en' ? en : es);
+
+  const PROFILE_BASE = {
     name: 'Joel Josafat Hernández Saucedo',
     handle: 'jojo@twili',
     role: 'Backend & Full-Stack Developer',
     subtitle: 'Node.js · TypeScript · Python/Django · SQL',
     location: 'Morelia, Michoacán, México',
-    availability: 'Disponible · Español (Nativo) · Inglés (B1)',
     email: 'jojohersa21@gmail.com',
     github: 'https://github.com/JoelJohs',
     linkedin: 'https://www.linkedin.com/in/joel-johs',
     cv: 'assets/docs/Joel_Hernandez_Software_Developer.pdf',
     avatar: 'assets/img/yo.webp',
-    summary:
-      'Último semestre de Ingeniería en Sistemas Computacionales (dic. 2026). Hago backend y desarrollo web con Node.js, TypeScript, Python, Django y Java sobre PostgreSQL, MySQL y MongoDB. He trabajado en sistemas multi-tenant con Next.js, reglas de negocio con grafos en SQL y pruebas E2E con Playwright.',
-    education: {
-      degree: 'Ingeniería en Sistemas Computacionales',
-      school: 'Instituto Tecnológico de Morelia',
-      period: 'Ago 2020 – Dic 2026',
+  };
+
+  const LOCALIZED = {
+    es: {
+      profile: {
+        availability: 'Disponible · Español (Nativo) · Inglés (B1)',
+        summary:
+          'Último semestre de Ingeniería en Sistemas Computacionales (dic. 2026). Hago backend y desarrollo web con Node.js, TypeScript, Python, Django y Java sobre PostgreSQL, MySQL y MongoDB. He trabajado en sistemas multi-tenant con Next.js, reglas de negocio con grafos en SQL y pruebas E2E con Playwright.',
+        education: {
+          degree: 'Ingeniería en Sistemas Computacionales',
+          school: 'Instituto Tecnológico de Morelia',
+          period: 'Ago 2020 – Dic 2026',
+        },
+        githubStats: {
+          user: 'JoelJohs',
+          focus: 'Backend · Node.js · Django · SQL',
+          repos: '20+ repositorios públicos',
+          os: 'Arch Linux · Hyprland (Twili)',
+        },
+      },
+      workspaces: [
+        { id: 'home', num: '01', title: 'Zen Browser', label: 'Perfil' },
+        { id: 'projects', num: '02', title: 'Proyectos', label: 'Proyectos' },
+        { id: 'library', num: '03', title: 'Biblioteca & Certs', label: 'Biblioteca' },
+        { id: 'arcade', num: '04', title: 'Lutris & Logros', label: 'Arcade' },
+        { id: 'desktop', num: '05', title: 'Twili Desktop', label: 'Escritorio' },
+      ],
+      projects: {
+        finguardian: {
+          status: 'v1.0 · Terminado',
+          tagline: 'App de finanzas personales con Node.js, PostgreSQL y JWT',
+          description:
+            'App web para llevar ingresos, gastos y presupuestos. Usa una API REST en Node.js con PostgreSQL, autenticación JWT y gráficas de movimientos por categoría.',
+          highlights: [
+            'Sesiones con JWT y rutas protegidas en cliente y servidor.',
+            'Esquema relacional en PostgreSQL para cuentas, categorías y movimientos.',
+            'Resúmenes por periodo y categoría con filtros en el cliente.',
+          ],
+          links: [
+            { label: 'Frontend', url: 'https://github.com/JoelJohs/finguardian_client' },
+            { label: 'Backend', url: 'https://github.com/JoelJohs/finguardian_backend' },
+          ],
+        },
+        twili: {
+          status: 'v1.0 · Terminado',
+          tagline: 'Entorno de escritorio Linux sobre Arch y Hyprland',
+          description:
+            'Shell de escritorio hecho sobre Arch Linux y Hyprland. Trae barra superior en tres bloques, paletas generadas con Matugen según el fondo, selector de wallpapers y panel de notificaciones.',
+          highlights: [
+            'Marco de 6 px alrededor de la pantalla con esquinas redondeadas y animaciones suaves.',
+            'Paleta de colores generada con Matugen al cambiar de wallpaper.',
+            'Pensado para usarse con teclado junto a Zen Browser, Neovim y Yazi.',
+          ],
+          links: [{ label: 'GitHub (pronto público)', url: 'https://github.com/JoelJohs' }],
+        },
+      },
+      wip: [
+        {
+          name: 'Twili Portfolio v2',
+          tag: 'WIP',
+          desc: 'Este portafolio, hecho en HTML, CSS y JS sin frameworks.',
+        },
+        {
+          name: 'Arcade / Microjuego WS 04',
+          tag: 'PLAN',
+          desc: 'Juego corto de navegador conectado al sistema de logros.',
+        },
+      ],
+      experience: [
+        {
+          role: 'Web Developer | Residencias Profesionales',
+          company: 'ABV Electric Supply · Morelia, MX',
+          period: 'Ago 2026 – Dic 2026',
+          desc: 'Construí un configurador web de tableros eléctricos con Django, Django Ninja, PostgreSQL, Tailwind y Alpine.js. Modelé la compatibilidad entre componentes con grafos dirigidos en SQL, agregué exportación de listas de materiales (BOM) a CSV y PDF, y cubrí los flujos con pruebas E2E en Playwright.',
+        },
+        {
+          role: 'Instructor de Informática (Medio tiempo)',
+          company: 'Capacitación Profesional en Informática (CPI)',
+          period: 'Jun 2026 – Presente',
+          desc: 'Imparto fundamentos de TI, programación y pensamiento algorítmico a estudiantes de 12 a 17 años en sesiones sabatinas. Diseño temarios, guías técnicas y ejercicios prácticos.',
+        },
+        {
+          role: 'Backend Developer',
+          company: 'Voccalo · Remoto',
+          period: 'Nov 2025 – Mar 2026',
+          desc: 'Migré una aplicación monolítica en React hacia Next.js, programé la arquitectura multi-tenant para sitios institucionales y desarrollé el sistema de personalización visual por cliente.',
+        },
+        {
+          role: 'Web Developer (Medio tiempo)',
+          company: 'ABV Electric Supply · Híbrido',
+          period: 'Feb 2025 – Nov 2025',
+          desc: 'Desarrollé el backend y las reglas de negocio del sistema web y administrativo para gestionar el inventario y el contenido del sitio corporativo.',
+        },
+        {
+          role: 'Caja, Facturación y Soporte TI',
+          company: 'Power Energy · Puruándiro, MX',
+          period: 'Feb 2021 – Feb 2025',
+          desc: 'Automaticé el corte de caja con macros en Excel, reduciendo el cierre de turno en unos 30 minutos. Di mantenimiento preventivo y correctivo a los equipos de oficina.',
+        },
+      ],
+      books: {
+        'think-like-a-programmer': {
+          status: 'Leyendo',
+          tag: 'Resolución de problemas',
+          notes: 'Ejercicios y estrategias para partir problemas grandes en piezas pequeñas y planear la solución antes de escribir código.',
+        },
+        'dive-into-design-patterns': {
+          status: 'Leyendo',
+          tag: 'Patrones de diseño',
+          notes: 'Referencia de patrones creacionales, estructurales y de comportamiento, con ejemplos de cuándo sirven y cuándo complican de más.',
+        },
+        'dive-into-refactoring': {
+          status: 'Leyendo',
+          tag: 'Refactoring',
+          notes: 'Catálogo de code smells y pasos concretos para limpiar código viejo sin cambiar lo que hace.',
+        },
+      },
+      achievements: [
+        { id: 'ws-explorer', title: 'Hyprland Hopper', desc: 'Visita tres workspaces distintos.' },
+        { id: 'matugen-fan', title: 'Ricer de Corazón', desc: 'Aplica un fondo Matugen desde el selector.' },
+        { id: 'launcher-pro', title: 'Keyboard First', desc: 'Abre el Launcher con Ctrl+K o desde la barra superior.' },
+        { id: 'float-inspector', title: 'Floating Window', desc: 'Abre un proyecto, libro o certificado en ventana flotante.' },
+        { id: 'bug-slayer', title: 'Bug Slayer', desc: 'Se desbloquea cuando esté listo el juego del Arcade.' },
+      ],
     },
-    githubStats: {
-      user: 'JoelJohs',
-      focus: 'Backend · Node.js · Django · SQL',
-      repos: '20+ repositorios públicos',
-      os: 'Arch Linux · Hyprland (Twili)',
+    en: {
+      profile: {
+        availability: 'Available · Spanish (Native) · English (B1)',
+        summary:
+          'Final-semester Computer Systems Engineering student (Dec 2026). I build backend and web apps with Node.js, TypeScript, Python, Django, and Java on PostgreSQL, MySQL, and MongoDB. Experienced in multi-tenant Next.js systems, SQL graph-based business rules, and E2E testing with Playwright.',
+        education: {
+          degree: 'B.S. in Computer Systems Engineering',
+          school: 'Instituto Tecnológico de Morelia',
+          period: 'Aug 2020 – Dec 2026',
+        },
+        githubStats: {
+          user: 'JoelJohs',
+          focus: 'Backend · Node.js · Django · SQL',
+          repos: '20+ public repositories',
+          os: 'Arch Linux · Hyprland (Twili)',
+        },
+      },
+      workspaces: [
+        { id: 'home', num: '01', title: 'Zen Browser', label: 'Profile' },
+        { id: 'projects', num: '02', title: 'Projects', label: 'Projects' },
+        { id: 'library', num: '03', title: 'Library & Certs', label: 'Library' },
+        { id: 'arcade', num: '04', title: 'Lutris & Achievements', label: 'Arcade' },
+        { id: 'desktop', num: '05', title: 'Twili Desktop', label: 'Desktop' },
+      ],
+      projects: {
+        finguardian: {
+          status: 'v1.0 · Completed',
+          tagline: 'Personal finance app with Node.js, PostgreSQL, and JWT',
+          description:
+            'Web app to track income, expenses, and budgets. Powered by a Node.js REST API with PostgreSQL, JWT authentication, and category-based transaction charts.',
+          highlights: [
+            'JWT sessions with protected client and server routes.',
+            'Relational PostgreSQL schema for accounts, categories, and transactions.',
+            'Period and category summaries with client-side filtering.',
+          ],
+          links: [
+            { label: 'Frontend', url: 'https://github.com/JoelJohs/finguardian_client' },
+            { label: 'Backend', url: 'https://github.com/JoelJohs/finguardian_backend' },
+          ],
+        },
+        twili: {
+          status: 'v1.0 · Completed',
+          tagline: 'Linux desktop environment on Arch and Hyprland',
+          description:
+            'Desktop shell built on Arch Linux and Hyprland. Features a three-block topbar, Matugen palettes generated from the wallpaper, a wallpaper picker, and a notifications panel.',
+          highlights: [
+            '6 px perimeter frame with rounded inner corners and smooth animations.',
+            'Color palette generated dynamically with Matugen on wallpaper change.',
+            'Keyboard-first workflow alongside Zen Browser, Neovim, and Yazi.',
+          ],
+          links: [{ label: 'GitHub (soon public)', url: 'https://github.com/JoelJohs' }],
+        },
+      },
+      wip: [
+        {
+          name: 'Twili Portfolio v2',
+          tag: 'WIP',
+          desc: 'This portfolio, built with vanilla HTML, CSS, and JS without frameworks.',
+        },
+        {
+          name: 'Arcade / Minigame WS 04',
+          tag: 'PLAN',
+          desc: 'Short browser game wired into the achievements system.',
+        },
+      ],
+      experience: [
+        {
+          role: 'Web Developer | Professional Internship',
+          company: 'ABV Electric Supply · Morelia, MX',
+          period: 'Aug 2026 – Dec 2026',
+          desc: 'Built a web configurator for electrical panels with Django, Django Ninja, PostgreSQL, Tailwind, and Alpine.js. Modeled component compatibility using directed graphs in SQL, added CSV and PDF BOM exports, and covered flows with Playwright E2E tests.',
+        },
+        {
+          role: 'IT Instructor (Part-time)',
+          company: 'Capacitación Profesional en Informática (CPI)',
+          period: 'Jun 2026 – Present',
+          desc: 'Teach IT fundamentals, programming, and algorithmic thinking to students aged 12–17 in Saturday sessions. Design syllabi, technical guides, and hands-on exercises.',
+        },
+        {
+          role: 'Backend Developer',
+          company: 'Voccalo · Remote',
+          period: 'Nov 2025 – Mar 2026',
+          desc: 'Migrated a monolithic React app to Next.js, engineered the multi-tenant architecture for institutional sites, and built the per-client visual customization system.',
+        },
+        {
+          role: 'Web Developer (Part-time)',
+          company: 'ABV Electric Supply · Hybrid',
+          period: 'Feb 2025 – Nov 2025',
+          desc: 'Developed the backend and business logic for the web and admin system managing inventory and corporate site content.',
+        },
+        {
+          role: 'Billing, Cashier & IT Support',
+          company: 'Power Energy · Puruándiro, MX',
+          period: 'Feb 2021 – Feb 2025',
+          desc: 'Automated cash-register closing with Excel macros, cutting shift close time by ~30 minutes. Performed preventive and corrective maintenance on office hardware.',
+        },
+      ],
+      books: {
+        'think-like-a-programmer': {
+          status: 'Reading',
+          tag: 'Problem solving',
+          notes: 'Exercises and strategies for breaking large problems into smaller pieces and planning solutions before writing code.',
+        },
+        'dive-into-design-patterns': {
+          status: 'Reading',
+          tag: 'Design patterns',
+          notes: 'Reference of creational, structural, and behavioral patterns, with examples of when they help and when they overcomplicate.',
+        },
+        'dive-into-refactoring': {
+          status: 'Reading',
+          tag: 'Refactoring',
+          notes: 'Catalog of code smells and concrete steps to clean up legacy code without changing its behavior.',
+        },
+      },
+      achievements: [
+        { id: 'ws-explorer', title: 'Hyprland Hopper', desc: 'Visit three different workspaces.' },
+        { id: 'matugen-fan', title: 'Ricer at Heart', desc: 'Apply a Matugen wallpaper from the picker.' },
+        { id: 'launcher-pro', title: 'Keyboard First', desc: 'Open the Launcher with Ctrl+K or from the topbar.' },
+        { id: 'float-inspector', title: 'Floating Window', desc: 'Open a project, book, or certificate in a floating window.' },
+        { id: 'bug-slayer', title: 'Bug Slayer', desc: 'Unlocks when the Arcade minigame is ready.' },
+      ],
     },
   };
 
-  Twili.WORKSPACES = [
-    { id: 'home', num: '01', title: 'Zen Browser', label: 'Perfil' },
-    { id: 'projects', num: '02', title: 'Proyectos', label: 'Proyectos' },
-    { id: 'library', num: '03', title: 'Biblioteca & Certs', label: 'Biblioteca' },
-    { id: 'arcade', num: '04', title: 'Lutris & Logros', label: 'Arcade' },
-    { id: 'desktop', num: '05', title: 'Twili Desktop', label: 'Escritorio' },
-  ];
-
-  Twili.PROJECTS = [
+  const PROJECTS_BASE = [
     {
       id: 'finguardian',
       title: 'FinGuardian',
-      status: 'v1.0 · Terminado',
-      tagline: 'App de finanzas personales con Node.js, PostgreSQL y JWT',
-      description:
-        'App web para llevar ingresos, gastos y presupuestos. Usa una API REST en Node.js con PostgreSQL, autenticación JWT y gráficas de movimientos por categoría.',
-      highlights: [
-        'Sesiones con JWT y rutas protegidas en cliente y servidor.',
-        'Esquema relacional en PostgreSQL para cuentas, categorías y movimientos.',
-        'Resúmenes por periodo y categoría con filtros en el cliente.',
-      ],
       image: null,
       videoUrl: 'https://youtu.be/n2SL2EVgVLw',
       stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'JWT'],
-      links: [
-        { label: 'Frontend', url: 'https://github.com/JoelJohs/finguardian_client' },
-        { label: 'Backend', url: 'https://github.com/JoelJohs/finguardian_backend' },
-      ],
     },
     {
       id: 'twili',
       title: 'Twili v1.0',
-      status: 'v1.0 · Terminado',
-      tagline: 'Entorno de escritorio Linux sobre Arch y Hyprland',
-      description:
-        'Shell de escritorio hecho sobre Arch Linux y Hyprland. Trae barra superior en tres bloques, paletas generadas con Matugen según el fondo, selector de wallpapers y panel de notificaciones.',
-      highlights: [
-        'Marco de 6 px alrededor de la pantalla con esquinas redondeadas y animaciones suaves.',
-        'Paleta de colores generada con Matugen al cambiar de wallpaper.',
-        'Pensado para usarse con teclado junto a Zen Browser, Neovim y Yazi.',
-      ],
       image: null,
       videoUrl: null,
       stack: ['Arch Linux', 'Hyprland', 'Wayland', 'Matugen', 'Shell'],
-      links: [
-        { label: 'GitHub (pronto público)', url: 'https://github.com/JoelJohs' },
-      ],
     },
   ];
 
-  // shortcut: lista de proyectos en desarrollo editable directamente aqui
-  Twili.WIP_PROJECTS = [
-    {
-      name: 'Twili Portfolio v2',
-      tag: 'WIP',
-      desc: 'Este portafolio, hecho en HTML, CSS y JS sin frameworks.',
-    },
-    {
-      name: 'Arcade / Microjuego WS 04',
-      tag: 'PLAN',
-      desc: 'Juego corto de navegador conectado al sistema de logros.',
-    },
-  ];
-
-  Twili.EXPERIENCE = [
-    {
-      role: 'Web Developer | Residencias Profesionales',
-      company: 'ABV Electric Supply · Morelia, MX',
-      period: 'Ago 2026 – Dic 2026',
-      desc: 'Construí un configurador web de tableros eléctricos con Django, Django Ninja, PostgreSQL, Tailwind y Alpine.js. Modelé la compatibilidad entre componentes con grafos dirigidos en SQL, agregué exportación de listas de materiales (BOM) a CSV y PDF, y cubrí los flujos con pruebas E2E en Playwright.',
-    },
-    {
-      role: 'Instructor de Informática (Medio tiempo)',
-      company: 'Capacitación Profesional en Informática (CPI)',
-      period: 'Jun 2026 – Presente',
-      desc: 'Imparto fundamentos de TI, programación y pensamiento algorítmico a estudiantes de 12 a 17 años en sesiones sabatinas. Diseño temarios, guías técnicas y ejercicios prácticos.',
-    },
-    {
-      role: 'Backend Developer',
-      company: 'Voccalo · Remoto',
-      period: 'Nov 2025 – Mar 2026',
-      desc: 'Migré una aplicación monolítica en React hacia Next.js, programé la arquitectura multi-tenant para sitios institucionales y desarrollé el sistema de personalización visual por cliente.',
-    },
-    {
-      role: 'Web Developer (Medio tiempo)',
-      company: 'ABV Electric Supply · Híbrido',
-      period: 'Feb 2025 – Nov 2025',
-      desc: 'Desarrollé el backend y las reglas de negocio del sistema web y administrativo para gestionar el inventario y el contenido del sitio corporativo.',
-    },
-    {
-      role: 'Caja, Facturación y Soporte TI',
-      company: 'Power Energy · Puruándiro, MX',
-      period: 'Feb 2021 – Feb 2025',
-      desc: 'Automaticé el corte de caja con macros en Excel, reduciendo el cierre de turno en unos 30 minutos. Di mantenimiento preventivo y correctivo a los equipos de oficina.',
-    },
+  const BOOKS_BASE = [
+    { id: 'think-like-a-programmer', title: 'Think Like a Programmer', author: 'V. Anton Spraul', progress: 64 },
+    { id: 'dive-into-design-patterns', title: 'Dive Into Design Patterns', author: 'Alexander Shvets (Refactoring.Guru)', progress: 38 },
+    { id: 'dive-into-refactoring', title: 'Dive Into Refactoring', author: 'Alexander Shvets (Refactoring.Guru)', progress: 21 },
   ];
 
   Twili.STACK = [
@@ -134,46 +306,8 @@
     { group: 'AI Tools', items: ['Codex', 'Claude', 'Antigravity', 'OpenCode', 'Hermes Agent'] },
   ];
 
-  Twili.BOOKS = [
-    {
-      id: 'think-like-a-programmer',
-      title: 'Think Like a Programmer',
-      author: 'V. Anton Spraul',
-      status: 'Leyendo',
-      tag: 'Resolución de problemas',
-      progress: 64,
-      notes: 'Ejercicios y estrategias para partir problemas grandes en piezas pequeñas y planear la solución antes de escribir código.',
-    },
-    {
-      id: 'dive-into-design-patterns',
-      title: 'Dive Into Design Patterns',
-      author: 'Alexander Shvets (Refactoring.Guru)',
-      status: 'Leyendo',
-      tag: 'Patrones de diseño',
-      progress: 38,
-      notes: 'Referencia de patrones creacionales, estructurales y de comportamiento, con ejemplos de cuándo sirven y cuándo complican de más.',
-    },
-    {
-      id: 'dive-into-refactoring',
-      title: 'Dive Into Refactoring',
-      author: 'Alexander Shvets (Refactoring.Guru)',
-      status: 'Leyendo',
-      tag: 'Refactoring',
-      progress: 21,
-      notes: 'Catálogo de code smells y pasos concretos para limpiar código viejo sin cambiar lo que hace.',
-    },
-  ];
-
   // shortcut: agrega certificados aqui cuando subas los archivos reales a assets/certs/
   Twili.CERTIFICATIONS = [];
-
-  Twili.ACHIEVEMENTS = [
-    { id: 'ws-explorer', title: 'Hyprland Hopper', desc: 'Visita tres workspaces distintos.' },
-    { id: 'matugen-fan', title: 'Ricer de Corazón', desc: 'Aplica un fondo Matugen desde el selector.' },
-    { id: 'launcher-pro', title: 'Keyboard First', desc: 'Abre el Launcher con Ctrl+K o desde la barra superior.' },
-    { id: 'float-inspector', title: 'Floating Window', desc: 'Abre un proyecto, libro o certificado en ventana flotante.' },
-    { id: 'bug-slayer', title: 'Bug Slayer', desc: 'Se desbloquea cuando esté listo el juego del Arcade.' },
-  ];
 
   Twili.WALLPAPERS = [
     { id: 'wall-frieren-fanart', name: 'Frieren Sky', image: 'assets/wallpapers/frieren-fanart.webp' },
@@ -183,4 +317,31 @@
     { id: 'wall-oguri', name: 'Oguri Cap', image: 'assets/wallpapers/oguri-cap.webp' },
     { id: 'wall-cyberpunk', name: 'Cyberpunk', image: 'assets/wallpapers/cyberpunk.webp' },
   ];
+
+  function applyDataLang(lang) {
+    const loc = LOCALIZED[lang] || LOCALIZED.es;
+    Twili.PROFILE = { ...PROFILE_BASE, ...loc.profile };
+    Twili.WORKSPACES = loc.workspaces;
+    Twili.PROJECTS = PROJECTS_BASE.map((p) => ({ ...p, ...loc.projects[p.id] }));
+    Twili.WIP_PROJECTS = loc.wip;
+    Twili.EXPERIENCE = loc.experience;
+    Twili.BOOKS = BOOKS_BASE.map((b) => ({ ...b, ...loc.books[b.id] }));
+    Twili.ACHIEVEMENTS = loc.achievements;
+  }
+
+  function setLang(lang, { persist = true } = {}) {
+    const next = lang === 'en' ? 'en' : 'es';
+    Twili.lang = next;
+    document.documentElement.lang = next;
+    if (persist) {
+      try { localStorage.setItem(LANG_KEY, next); } catch {}
+    }
+    applyDataLang(next);
+    return next;
+  }
+
+  Twili.detectLang = detectLang;
+  Twili.t = t;
+  Twili.setLang = setLang;
+  setLang(detectLang(), { persist: false });
 })();

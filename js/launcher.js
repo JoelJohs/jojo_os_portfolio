@@ -40,38 +40,43 @@
     const input = document.getElementById('launcher-input');
     const list = document.getElementById('launcher-list');
 
-    const { PROFILE, WORKSPACES, PROJECTS, BOOKS, WALLPAPERS } = Twili;
-    const commands = [
-      ...WORKSPACES.map((w) => ({
-        label: `Workspace ${w.num}: ${w.title}`,
-        cat: `WS ${w.num}`,
-        run: () => Twili.setWorkspace(w.id),
-      })),
-      ...PROJECTS.map((p) => ({
-        label: `Proyecto: ${p.title}`,
-        cat: 'FLOAT',
-        run: () => Twili.inspectProject(p.id),
-      })),
-      ...BOOKS.map((b) => ({
-        label: `Libro: ${b.title}`,
-        cat: 'LIBRO',
-        run: () => {
-          Twili.setWorkspace('library');
-          Twili.inspectBook(b.id);
-        },
-      })),
-      { label: 'Cambiar wallpaper', cat: 'TWILI', run: () => document.getElementById('wallpaper-dialog')?.showModal() },
-      { label: 'Copiar correo', cat: 'ACCIÓN', run: () => onCopyEmail() },
-      { label: 'Abrir CV (PDF)', cat: 'LINK', run: () => window.open(PROFILE.cv, '_blank', 'noopener') },
-      { label: 'Abrir GitHub', cat: 'LINK', run: () => window.open(PROFILE.github, '_blank', 'noopener') },
-      { label: 'Abrir LinkedIn', cat: 'LINK', run: () => window.open(PROFILE.linkedin, '_blank', 'noopener') },
-      ...WALLPAPERS.map((w) => ({
-        label: `Matugen: ${w.name}`,
-        cat: 'TEMA',
-        run: () => Twili.applyTheme(w.id),
-      })),
-    ];
+    const buildCommands = () => {
+      const t = Twili.t || ((es) => es);
+      const { PROFILE, WORKSPACES, PROJECTS, BOOKS, WALLPAPERS } = Twili;
+      return [
+        ...WORKSPACES.map((w) => ({
+          label: `Workspace ${w.num}: ${w.title}`,
+          cat: `WS ${w.num}`,
+          run: () => Twili.setWorkspace(w.id),
+        })),
+        ...PROJECTS.map((p) => ({
+          label: `${t('Proyecto', 'Project')}: ${p.title}`,
+          cat: 'FLOAT',
+          run: () => Twili.inspectProject(p.id),
+        })),
+        ...BOOKS.map((b) => ({
+          label: `${t('Libro', 'Book')}: ${b.title}`,
+          cat: t('LIBRO', 'BOOK'),
+          run: () => {
+            Twili.setWorkspace('library');
+            Twili.inspectBook(b.id);
+          },
+        })),
+        { label: t('Cambiar wallpaper', 'Change wallpaper'), cat: 'TWILI', run: () => document.getElementById('wallpaper-dialog')?.showModal() },
+        { label: t('Cambiar idioma (ES / EN)', 'Switch language (ES / EN)'), cat: 'TWILI', run: () => Twili.toggleLang?.() },
+        { label: t('Copiar correo', 'Copy email'), cat: t('ACCIÓN', 'ACTION'), run: () => onCopyEmail() },
+        { label: t('Abrir CV (PDF)', 'Open CV (PDF)'), cat: 'LINK', run: () => window.open(PROFILE.cv, '_blank', 'noopener') },
+        { label: t('Abrir GitHub', 'Open GitHub'), cat: 'LINK', run: () => window.open(PROFILE.github, '_blank', 'noopener') },
+        { label: t('Abrir LinkedIn', 'Open LinkedIn'), cat: 'LINK', run: () => window.open(PROFILE.linkedin, '_blank', 'noopener') },
+        ...WALLPAPERS.map((w) => ({
+          label: `Matugen: ${w.name}`,
+          cat: t('TEMA', 'THEME'),
+          run: () => Twili.applyTheme(w.id),
+        })),
+      ];
+    };
 
+    let commands = buildCommands();
     let filtered = commands;
     let activeIdx = 0;
 
@@ -155,6 +160,16 @@
         }
       }
     });
+
+    Twili.refreshLauncher = () => {
+      commands = buildCommands();
+      const q = input.value.trim().toLowerCase();
+      filtered = q
+        ? commands.filter((c) => c.label.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q))
+        : commands;
+      activeIdx = 0;
+      renderList();
+    };
 
     renderList();
   }

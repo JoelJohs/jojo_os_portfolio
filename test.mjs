@@ -47,6 +47,8 @@ const els = {
   'notif-btn': makeNode('button'),
   'clock': makeNode('time'),
   'toast': makeNode('div'),
+  'lang-toggle': makeNode('button'),
+  'lang-code': makeNode('span'),
 };
 
 const pills = ['home', 'projects', 'library', 'arcade', 'desktop'].map((id) => {
@@ -210,5 +212,32 @@ assert.ok(els['float-body'].innerHTML.includes('Think Like a Programmer'));
 els['launcher-input'].value = 'finguardian';
 els['launcher-input']._listeners.input();
 assert.equal(els['launcher-list'].children.length, 1);
+
+// 8. i18n detection, navbar toggle, and workspace/launcher translation
+assert.ok(indexHtml.includes('id="lang-toggle"') && indexHtml.includes('id="lang-code"'));
+assert.ok(chassisCss.includes('.lang-btn'));
+
+ctx.navigator = { language: 'en-US', languages: ['en-US'] };
+assert.equal(T.detectLang(), 'en');
+ctx.navigator = { language: 'es-MX', languages: ['es-MX'] };
+assert.equal(T.detectLang(), 'es');
+ctx.navigator = { language: 'fr-FR', languages: ['fr-FR'] };
+assert.equal(T.detectLang(), 'en');
+storage.set('twili-lang', 'es');
+assert.equal(T.detectLang(), 'es');
+
+T.setWorkspace('home');
+T.toggleLang();
+assert.equal(T.lang, 'en');
+assert.equal(document.documentElement.lang, 'en');
+assert.equal(els['lang-code'].textContent, 'EN');
+assert.equal(els['island-title'].textContent, '01 · Profile');
+assert.ok(els['workspace-stage'].innerHTML.includes('AVAILABLE'));
+T.setWorkspace('arcade');
+assert.ok(els['workspace-stage'].innerHTML.includes('Under construction'));
+
+T.toggleLang();
+assert.equal(T.lang, 'es');
+assert.equal(els['lang-code'].textContent, 'ES');
 
 console.log('ALL TESTS PASSED');

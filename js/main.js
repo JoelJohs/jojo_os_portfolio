@@ -1,36 +1,49 @@
 (() => {
   const Twili = globalThis.Twili;
+  const t = (es, en) => (Twili.t ? Twili.t(es, en) : es);
   const ACH_KEY = 'twili-achievements';
   const NOTIF_SEEN_KEY = 'twili-notif-seen';
 
-  let notifications = [
+  const getBaseNotifications = () => [
     {
       id: 'tip-wallpaper',
       app: 'Twili Notify',
-      title: 'Cambia el wallpaper',
-      body: 'Elige un fondo arriba a la derecha para cambiar la paleta de colores.',
-      actionLabel: 'Abrir Wallpapers',
+      title: t('Cambia el wallpaper', 'Change the wallpaper'),
+      body: t(
+        'Elige un fondo arriba a la derecha para cambiar la paleta de colores.',
+        'Pick a wallpaper at the top right to switch the color palette.'
+      ),
+      actionLabel: t('Abrir Wallpapers', 'Open Wallpapers'),
       run: () => document.getElementById('wallpaper-dialog')?.showModal(),
     },
     {
       id: 'tip-launcher',
       app: 'Twili Notify',
-      title: 'Atajo Ctrl + K',
-      body: 'Abre el launcher para ir directo a proyectos, libros, temas o copiar el correo.',
-      actionLabel: 'Abrir Launcher',
+      title: t('Atajo Ctrl + K', 'Shortcut Ctrl + K'),
+      body: t(
+        'Abre el launcher para ir directo a proyectos, libros, temas o copiar el correo.',
+        'Open the launcher to jump directly to projects, books, themes, or copy the email.'
+      ),
+      actionLabel: t('Abrir Launcher', 'Open Launcher'),
       run: () => document.getElementById('launcher-dialog')?.showModal(),
     },
     {
       id: 'tip-workspaces',
       app: 'Twili Notify',
       title: 'Workspaces (1–5)',
-      body: 'Usa las teclas 1 al 5 o las cápsulas de arriba para cambiar de vista.',
+      body: t(
+        'Usa las teclas 1 al 5 o las cápsulas de arriba para cambiar de vista.',
+        'Use keys 1 to 5 or the top pills to switch views.'
+      ),
     },
     {
       id: 'tip-float',
       app: 'Twili Notify',
-      title: 'Vista rápida',
-      body: 'Haz clic en un proyecto, libro, certificado o en la foto de perfil para verlo en ventana flotante.',
+      title: t('Vista rápida', 'Quick view'),
+      body: t(
+        'Haz clic en un proyecto, libro, certificado o en la foto de perfil para verlo en ventana flotante.',
+        'Click a project, book, certificate, or the profile photo to inspect it in a floating window.'
+      ),
     },
   ];
 
@@ -50,7 +63,26 @@
     }, 2400);
   }
 
+  function getNotifications() {
+    const achNotifs = [...unlocked]
+      .reverse()
+      .map((id) => {
+        const meta = Twili.ACHIEVEMENTS.find((a) => a.id === id);
+        return meta
+          ? {
+              id: `ach-${id}`,
+              app: t('Twili Logros', 'Twili Achievements'),
+              title: `🏆 ${meta.title}`,
+              body: meta.desc,
+            }
+          : null;
+      })
+      .filter(Boolean);
+    return [...achNotifs, ...getBaseNotifications()];
+  }
+
   function renderNotifications() {
+    const notifications = getNotifications();
     const list = document.getElementById('notif-list');
     const count = document.getElementById('notif-count');
     const badge = document.getElementById('notif-badge');
@@ -115,15 +147,9 @@
     try {
       localStorage.setItem(ACH_KEY, JSON.stringify([...unlocked]));
     } catch {}
-    notifications.unshift({
-      id: `ach-${id}`,
-      app: 'Twili Logros',
-      title: `🏆 ${meta.title}`,
-      body: meta.desc,
-    });
     document.getElementById('notif-btn')?.classList.add('has-unread');
     renderNotifications();
-    showToast(`🏆 Logro: ${meta.title}`);
+    showToast(`🏆 ${t('Logro', 'Achievement')}: ${meta.title}`);
   }
 
   function legacyCopy(text) {
@@ -144,10 +170,10 @@
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(Twili.PROFILE.email);
-      showToast(`Copiado: ${Twili.PROFILE.email}`);
+      showToast(`${t('Copiado', 'Copied')}: ${Twili.PROFILE.email}`);
     } catch {
-      if (legacyCopy(Twili.PROFILE.email)) showToast(`Copiado: ${Twili.PROFILE.email}`);
-      else showToast(`No se pudo copiar: ${Twili.PROFILE.email}`);
+      if (legacyCopy(Twili.PROFILE.email)) showToast(`${t('Copiado', 'Copied')}: ${Twili.PROFILE.email}`);
+      else showToast(`${t('No se pudo copiar', 'Could not copy')}: ${Twili.PROFILE.email}`);
     }
   }
 
@@ -190,7 +216,86 @@
   }
   notifBtn?.addEventListener('click', markNotifsSeen);
 
+  function syncStaticLang() {
+    const code = document.getElementById('lang-code');
+    if (code) code.textContent = Twili.lang.toUpperCase();
+
+    const langBtn = document.getElementById('lang-toggle');
+    if (langBtn) {
+      langBtn.setAttribute('aria-label', t('Cambiar idioma a inglés', 'Switch language to Spanish'));
+      langBtn.setAttribute('title', t('Idioma: Español (cambiar a EN)', 'Language: English (switch to ES)'));
+    }
+
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta) {
+      descMeta.content = t(
+        'Portafolio de Joel Josafat Hernández Saucedo, desarrollador backend y full-stack. Interfaz inspirada en Twili y Hyprland.',
+        'Portfolio of Joel Josafat Hernández Saucedo, backend and full-stack developer. Interface inspired by Twili and Hyprland.'
+      );
+    }
+
+    const setAttr = (sel, attr, es, en) => {
+      const el = document.querySelector(sel);
+      if (el) el.setAttribute(attr, t(es, en));
+    };
+    const setText = (sel, es, en) => {
+      const el = document.querySelector(sel);
+      if (el) el.textContent = t(es, en);
+    };
+
+    setAttr('.arch-btn', 'aria-label', 'Volver al inicio (WS 01)', 'Back to home (WS 01)');
+    setAttr('.arch-btn', 'title', 'Twili · Inicio', 'Twili · Home');
+    setAttr('.c-notch', 'aria-label', 'Abrir launcher (Ctrl+K)', 'Open launcher (Ctrl+K)');
+    const islandHover = document.querySelector('.island-hover');
+    if (islandHover) {
+      islandHover.innerHTML = `${t('Disponible', 'Available')} · Morelia, MX · <kbd>Ctrl+K</kbd>`;
+    }
+    setAttr('#theme-toggle', 'title', 'Cambiar tema claro/oscuro', 'Toggle light/dark theme');
+    setText('.theme-opt-light .sr-only', 'Cambiar a tema claro', 'Switch to light theme');
+    setText('.theme-opt-dark .sr-only', 'Cambiar a tema oscuro', 'Switch to dark theme');
+    setAttr('[commandfor="wallpaper-dialog"]', 'aria-label', 'Selector de wallpapers y temas', 'Wallpaper and theme picker');
+    setAttr('[commandfor="wallpaper-dialog"]', 'title', 'Wallpapers y temas', 'Wallpapers & themes');
+    setAttr('#notif-btn', 'aria-label', 'Abrir notificaciones de Twili', 'Open Twili notifications');
+    setAttr('#notif-btn', 'title', 'Notificaciones', 'Notifications');
+
+    setAttr('#launcher-dialog .launcher-close', 'aria-label', 'Cerrar launcher', 'Close launcher');
+    setAttr('#launcher-input', 'placeholder', 'Buscar workspace, proyecto, libro, tema...', 'Search workspace, project, book, theme...');
+    setAttr('#launcher-input', 'aria-label', 'Filtrar comandos', 'Filter commands');
+    setAttr('#launcher-list', 'aria-label', 'Comandos disponibles', 'Available commands');
+
+    setText('#wall-modal-title', 'Wallpapers', 'Wallpapers');
+    setAttr('#wallpaper-dialog .wall-modal-head .icon-btn', 'aria-label', 'Cerrar selector de wallpapers', 'Close wallpaper picker');
+    setAttr('#wall-strips', 'aria-label', 'Fondos y temas Matugen', 'Matugen wallpapers and themes');
+    setText('[data-set-theme="classic-dark"]', 'Oscuro', 'Dark');
+    setText('[data-set-theme="classic-light"]', 'Claro', 'Light');
+    setText('[data-set-theme="system"]', 'Sistema', 'System');
+    setText('#wallpaper-dialog .btn-primary', '✓ Aplicar', '✓ Apply');
+
+    setAttr('#float-dialog .icon-btn', 'aria-label', 'Cerrar ventana flotante', 'Close floating window');
+    setText('#notif-title', 'Notificaciones', 'Notifications');
+    setAttr('#notif-dialog .icon-btn', 'aria-label', 'Cerrar notificaciones', 'Close notifications');
+  }
+
+  function applyLanguage(lang, { persist = true } = {}) {
+    Twili.setLang(lang, { persist });
+    syncStaticLang();
+    renderNotifications();
+    Twili.refreshWorkspaceNav?.();
+    Twili.refreshCurrentWorkspace?.();
+    Twili.refreshLauncher?.();
+    Twili.refreshThemeLang?.();
+  }
+
+  Twili.toggleLang = () => applyLanguage(Twili.lang === 'en' ? 'es' : 'en');
+  document.getElementById('lang-toggle')?.addEventListener('click', Twili.toggleLang);
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'twili-lang' && (e.newValue === 'es' || e.newValue === 'en')) {
+      applyLanguage(e.newValue, { persist: false });
+    }
+  });
+
   renderNotifications();
+  syncStaticLang();
   Twili.initTheme((themeId) => {
     if (themeId.startsWith('wall-')) unlockAchievement('matugen-fan');
   });

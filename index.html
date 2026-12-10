@@ -12,6 +12,12 @@
       }
       const t = localStorage.getItem('twili-theme');
       if (t) document.documentElement.dataset.theme = t;
+      const savedLang = localStorage.getItem('twili-lang');
+      const navLang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+      const lang = savedLang === 'es' || savedLang === 'en'
+        ? savedLang
+        : (!navLang || navLang.toLowerCase().startsWith('es') ? 'es' : 'en');
+      document.documentElement.lang = lang;
     } catch {}
   </script>
   <title>Joel Hernández — Twili Portfolio</title>
@@ -55,6 +61,13 @@
 
     <!-- rNotch: Theme toggle, Clock, Wallpaper Modal (+), Achievements Bell -->
     <div class="notch r-notch">
+      <button type="button" class="lang-btn" id="lang-toggle" aria-label="Cambiar idioma a inglés" title="Idioma: Español (cambiar a EN)">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <span id="lang-code">ES</span>
+      </button>
+
       <button type="button" class="icon-btn theme-toggle" id="theme-toggle" title="Cambiar tema claro/oscuro">
         <span class="theme-opt theme-opt-light">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">

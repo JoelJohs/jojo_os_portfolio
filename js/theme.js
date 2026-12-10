@@ -102,25 +102,32 @@
 
     const strips = document.getElementById('wall-strips');
     const count = document.getElementById('wall-count');
-    const allStrips = [
-      { id: 'classic-dark', name: 'Oscuro', tag: 'SÓLIDO', bg: 'linear-gradient(155deg, #1e222a 0%, #0d0e11 100%)' },
-      { id: 'classic-light', name: 'Claro', tag: 'SÓLIDO', bg: 'linear-gradient(155deg, #e6e9ef 0%, #ffffff 100%)' },
-      ...Twili.WALLPAPERS.map((w) => ({
-        id: w.id,
-        name: w.name,
-        tag: 'MATUGEN',
-        bg: `linear-gradient(to top, rgba(0,0,0,0.65), transparent 55%), url('${w.image}') center / cover`,
-      })),
-    ];
+    const getAllStrips = () => {
+      const t = Twili.t || ((es) => es);
+      return [
+        { id: 'classic-dark', name: t('Oscuro', 'Dark'), tag: t('SÓLIDO', 'SOLID'), bg: 'linear-gradient(155deg, #1e222a 0%, #0d0e11 100%)' },
+        { id: 'classic-light', name: t('Claro', 'Light'), tag: t('SÓLIDO', 'SOLID'), bg: 'linear-gradient(155deg, #e6e9ef 0%, #ffffff 100%)' },
+        ...Twili.WALLPAPERS.map((w) => ({
+          id: w.id,
+          name: w.name,
+          tag: 'MATUGEN',
+          bg: `linear-gradient(to top, rgba(0,0,0,0.65), transparent 55%), url('${w.image}') center / cover`,
+        })),
+      ];
+    };
 
-    if (count) count.textContent = `${allStrips.length} temas`;
+    const updateCount = () => {
+      const t = Twili.t || ((es) => es);
+      if (count) count.textContent = `${getAllStrips().length} ${t('temas', 'themes')}`;
+    };
+    updateCount();
 
     const dialog = document.getElementById('wallpaper-dialog');
     let stripsRendered = false;
-    const renderStrips = () => {
-      if (stripsRendered || !strips) return;
+    const renderStrips = (force = false) => {
+      if ((stripsRendered && !force) || !strips) return;
       stripsRendered = true;
-      strips.innerHTML = allStrips
+      strips.innerHTML = getAllStrips()
         .map(
           (w) => `
             <button type="button" class="wall-strip" data-set-theme="${w.id}" aria-pressed="false">
@@ -132,6 +139,11 @@
         )
         .join('');
       syncThemeUI();
+    };
+
+    Twili.refreshThemeLang = () => {
+      updateCount();
+      if (stripsRendered) renderStrips(true);
     };
 
     if (dialog) {

@@ -1,5 +1,6 @@
 (() => {
   const Twili = (globalThis.Twili = globalThis.Twili || {});
+  const t = (es, en) => (Twili.t ? Twili.t(es, en) : es);
 
   let currentWs = 'home';
   let socialFeedTab = 'posts';
@@ -122,15 +123,15 @@
     const p = Twili.PROJECTS.find((item) => item.id === id);
     if (!p) return;
     openFloatWindow({
-      path: `~/vault/proyectos/${p.id}.md`,
+      path: `~/vault/${t('proyectos', 'projects')}/${p.id}.md`,
       title: p.title,
       html: `
-        ${p.image ? `<img class="project-cover" src="${esc(p.image)}" alt="Vista previa de ${esc(p.title)}" loading="lazy">` : ''}
+        ${p.image ? `<img class="project-cover" src="${esc(p.image)}" alt="${t('Vista previa de', 'Preview of')} ${esc(p.title)}" loading="lazy">` : ''}
         <p class="hero-role">${esc(p.tagline)}</p>
-        <div class="tag-row">${p.stack.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+        <div class="tag-row">${p.stack.map((s) => `<span class="tag">${esc(s)}</span>`).join('')}</div>
         <p class="hero-summary">${esc(p.description)}</p>
         <div class="btn-row">
-          ${p.videoUrl ? `<a class="btn btn-primary" href="${esc(p.videoUrl)}" target="_blank" rel="noopener">${ICON.play}<span>Ver demo en YouTube</span></a>` : ''}
+          ${p.videoUrl ? `<a class="btn btn-primary" href="${esc(p.videoUrl)}" target="_blank" rel="noopener">${ICON.play}<span>${t('Ver demo en YouTube', 'Watch demo on YouTube')}</span></a>` : ''}
           ${p.links.map((l, i) => `<a class="btn ${!p.videoUrl && i === 0 ? 'btn-primary' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ${ICON.ext}</a>`).join('')}
         </div>
       `,
@@ -154,15 +155,15 @@
             <div class="foliate-sheet-meta">
               <span>EPUB</span>
               <span>${esc(b.status)}</span>
-              <span>${Number(b.progress) || 0}% leído</span>
+              <span>${Number(b.progress) || 0}% ${t('leído', 'read')}</span>
             </div>
             <div class="foliate-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Number(b.progress) || 0}">
               <span style="width:${Number(b.progress) || 0}%"></span>
             </div>
             <p class="foliate-sheet-notes">${esc(b.notes)}</p>
             <div class="btn-row">
-              <button type="button" class="btn btn-primary" data-demo-toast="Foliate: archivo EPUB no incluido">Continuar lectura</button>
-              <button type="button" class="btn" data-demo-toast="Foliate: marcador guardado en ~/.local/share/foliate">Añadir marcador</button>
+              <button type="button" class="btn btn-primary" data-demo-toast="${t('Foliate: archivo EPUB no incluido', 'Foliate: EPUB file not included')}">${t('Continuar lectura', 'Continue reading')}</button>
+              <button type="button" class="btn" data-demo-toast="${t('Foliate: marcador guardado en ~/.local/share/foliate', 'Foliate: bookmark saved in ~/.local/share/foliate')}">${t('Añadir marcador', 'Add bookmark')}</button>
             </div>
           </div>
         </div>
@@ -176,9 +177,9 @@
     const viewer = c.type === 'pdf' ? 'zathura' : 'loupe';
     const mediaHtml = c.file
       ? c.type === 'pdf'
-        ? `<div class="btn-row" style="margin:12px 0"><a class="btn btn-primary" href="${esc(c.file)}" target="_blank" rel="noopener">Abrir PDF (${esc(c.filename)}) ${ICON.ext}</a></div>`
-        : `<img class="project-cover" src="${esc(c.file)}" alt="Certificado ${esc(c.title)}">`
-      : `<div class="cert-placeholder">Archivo aún no subido (assets/certs/${esc(c.filename)}). Puedes ver la credencial en LinkedIn.</div>`;
+        ? `<div class="btn-row" style="margin:12px 0"><a class="btn btn-primary" href="${esc(c.file)}" target="_blank" rel="noopener">${t('Abrir PDF', 'Open PDF')} (${esc(c.filename)}) ${ICON.ext}</a></div>`
+        : `<img class="project-cover" src="${esc(c.file)}" alt="${t('Certificado', 'Certificate')} ${esc(c.title)}">`
+      : `<div class="cert-placeholder">${t('Archivo aún no subido', 'File not uploaded yet')} (assets/certs/${esc(c.filename)}). ${t('Puedes ver la credencial en LinkedIn.', 'You can view the credential on LinkedIn.')}</div>`;
 
     openFloatWindow({
       path: `${viewer} — ${c.filename}`,
@@ -187,7 +188,7 @@
         <p class="hero-role">${esc(c.issuer)} · ${esc(c.date)}</p>
         ${mediaHtml}
         <p class="hero-summary">${esc(c.notes)}</p>
-        ${c.url ? `<div class="btn-row"><a class="btn btn-primary" href="${esc(c.url)}" target="_blank" rel="noopener">Ver en LinkedIn ${ICON.ext}</a></div>` : ''}
+        ${c.url ? `<div class="btn-row"><a class="btn btn-primary" href="${esc(c.url)}" target="_blank" rel="noopener">${t('Ver en LinkedIn', 'View on LinkedIn')} ${ICON.ext}</a></div>` : ''}
       `,
     });
   }
@@ -236,15 +237,15 @@
       <article class="post-card">
         <img class="post-avatar" src="${esc(PROFILE.avatar)}" alt="" width="40" height="40">
         <div class="post-body">
-          <div class="post-pinned-row">${ICON.pin}<span>Publicación fijada</span></div>
+          <div class="post-pinned-row">${ICON.pin}<span>${t('Publicación fijada', 'Pinned post')}</span></div>
           <div class="post-head">
             <strong>Joel Hernández</strong>
             <span>@JoelJohs · ${esc(currentJob.period)}</span>
           </div>
-          <p class="post-lead">${esc(currentJob.role)} en ${esc(currentJob.company)}</p>
+          <p class="post-lead">${esc(currentJob.role)} ${t('en', 'at')} ${esc(currentJob.company)}</p>
           <p class="post-text">${esc(currentJob.desc)}</p>
           <div class="post-actions">
-            <button type="button" class="post-action-btn" data-social-tab="experience">Ver trayectoria completa</button>
+            <button type="button" class="post-action-btn" data-social-tab="experience">${t('Ver trayectoria completa', 'View full experience')}</button>
           </div>
         </div>
       </article>
@@ -256,7 +257,7 @@
             <strong>Joel Hernández</strong>
             <span>@JoelJohs · ${esc(secondJob.period)}</span>
           </div>
-          <p class="post-lead">${esc(secondJob.role)} en ${esc(secondJob.company)}</p>
+          <p class="post-lead">${esc(secondJob.role)} ${t('en', 'at')} ${esc(secondJob.company)}</p>
           <p class="post-text">${esc(secondJob.desc)}</p>
         </div>
       </article>
@@ -266,13 +267,13 @@
         <div class="post-body">
           <div class="post-head">
             <strong>Joel Hernández</strong>
-            <span>@JoelJohs · Proyecto destacado</span>
+            <span>@JoelJohs · ${t('Proyecto destacado', 'Featured project')}</span>
           </div>
           <p class="post-lead">${esc(flagship.title)}</p>
           <p class="post-text">${esc(flagship.description)}</p>
           <div class="post-actions">
-            <button type="button" class="post-action-btn" data-inspect-project="${esc(flagship.id)}">Ver detalle ${ICON.ext}</button>
-            ${flagship.videoUrl ? `<a class="post-action-btn" href="${esc(flagship.videoUrl)}" target="_blank" rel="noopener" style="text-decoration:none">${ICON.play}<span>Ver demo en YouTube</span></a>` : ''}
+            <button type="button" class="post-action-btn" data-inspect-project="${esc(flagship.id)}">${t('Ver detalle', 'View details')} ${ICON.ext}</button>
+            ${flagship.videoUrl ? `<a class="post-action-btn" href="${esc(flagship.videoUrl)}" target="_blank" rel="noopener" style="text-decoration:none">${ICON.play}<span>${t('Ver demo en YouTube', 'Watch demo on YouTube')}</span></a>` : ''}
           </div>
         </div>
       </article>
@@ -287,7 +288,7 @@
       <div class="profile-banner">
         <div class="banner-status">
           <span class="banner-status-dot" aria-hidden="true"></span>
-          DISPONIBLE
+          ${t('DISPONIBLE', 'AVAILABLE')}
         </div>
         <div class="banner-content">
           <div class="banner-name">Joel Hernández</div>
@@ -299,15 +300,15 @@
           <div class="banner-divider" aria-hidden="true"></div>
           <div class="banner-stats">
             <div class="banner-stat">
-              <span class="banner-stat-label">EGRESO ISC</span>
-              <span class="banner-stat-val">DIC 2026</span>
+              <span class="banner-stat-label">${t('EGRESO ISC', 'CSE GRADUATION')}</span>
+              <span class="banner-stat-val">${t('DIC 2026', 'DEC 2026')}</span>
             </div>
             <div class="banner-stat">
               <span class="banner-stat-label">STACK</span>
               <span class="banner-stat-val">NODE · PYTHON · SQL</span>
             </div>
             <div class="banner-stat">
-              <span class="banner-stat-label">UBICACIÓN</span>
+              <span class="banner-stat-label">${t('UBICACIÓN', 'LOCATION')}</span>
               <span class="banner-stat-val">MORELIA, MX</span>
             </div>
           </div>
@@ -317,12 +318,12 @@
       <div class="profile-body">
         <div class="profile-header-pad">
           <div class="profile-top">
-            <button type="button" class="avatar-btn" data-open-avatar aria-label="Ampliar foto de perfil de ${esc(PROFILE.name)}">
+            <button type="button" class="avatar-btn" data-open-avatar aria-label="${t('Ampliar foto de perfil de', 'Expand profile photo of')} ${esc(PROFILE.name)}">
               <img class="profile-avatar" src="${esc(PROFILE.avatar)}" alt="${esc(PROFILE.name)}" width="112" height="112">
             </button>
             <div class="btn-row">
               <a class="btn" href="${esc(PROFILE.github)}" target="_blank" rel="noopener">GitHub ${ICON.ext}</a>
-              <button type="button" class="btn btn-primary" data-action="copy-email">Copiar correo</button>
+              <button type="button" class="btn btn-primary" data-action="copy-email">${t('Copiar correo', 'Copy email')}</button>
             </div>
           </div>
 
@@ -340,15 +341,15 @@
           </div>
 
           <div class="profile-stats">
-            <span><strong>${EXPERIENCE.length}</strong> experiencias</span>
-            <span><strong>${PROJECTS.length}</strong> proyectos</span>
-            <span><strong>ES / EN B1</strong> idiomas</span>
+            <span><strong>${EXPERIENCE.length}</strong> ${t('experiencias', 'roles')}</span>
+            <span><strong>${PROJECTS.length}</strong> ${t('proyectos', 'projects')}</span>
+            <span><strong>ES / EN B1</strong> ${t('idiomas', 'languages')}</span>
           </div>
         </div>
 
-        <div class="social-tabs" aria-label="Secciones del perfil">
-          <button type="button" class="social-tab" data-social-tab="posts" aria-pressed="${String(socialFeedTab === 'posts')}">Posts</button>
-          <button type="button" class="social-tab" data-social-tab="experience" aria-pressed="${String(socialFeedTab === 'experience')}">Trayectoria</button>
+        <div class="social-tabs" aria-label="${t('Secciones del perfil', 'Profile sections')}">
+          <button type="button" class="social-tab" data-social-tab="posts" aria-pressed="${String(socialFeedTab === 'posts')}">${t('Posts', 'Posts')}</button>
+          <button type="button" class="social-tab" data-social-tab="experience" aria-pressed="${String(socialFeedTab === 'experience')}">${t('Trayectoria', 'Experience')}</button>
         </div>
 
         <div class="profile-feed">${renderProfileFeed()}</div>
@@ -359,7 +360,7 @@
   function renderNeovimStack() {
     const { PROFILE, STACK } = Twili;
     const lines = [
-      `<span class="tok-com">// ${esc(PROFILE.handle)} — stack principal</span>`,
+      `<span class="tok-com">// ${esc(PROFILE.handle)} — ${t('stack principal', 'main stack')}</span>`,
       `<span class="tok-kw">export const</span> <span class="tok-key">stack</span> = {`,
       ...STACK.map((s) => {
         const key = s.group.toLowerCase().replace(/[^a-z]+/g, '_');
@@ -383,9 +384,9 @@
     return `
       <div class="yazi-preview-head">${glyph}<span>${esc(item.name)}</span></div>
       <div class="yazi-preview-meta">
-        <span><b>Tipo</b><em>${esc(item.kind)}</em></span>
-        <span><b>Tamaño</b><em>${esc(item.size)}</em></span>
-        <span><b>Modificado</b><em>${esc(item.date)}</em></span>
+        <span><b>${t('Tipo', 'Type')}</b><em>${esc(item.kind)}</em></span>
+        <span><b>${t('Tamaño', 'Size')}</b><em>${esc(item.size)}</em></span>
+        <span><b>${t('Modificado', 'Modified')}</b><em>${esc(item.date)}</em></span>
       </div>
       <p class="yazi-preview-note">${esc(item.note)}</p>`;
   }
@@ -398,20 +399,20 @@
         name: 'CV_Joel_Hernandez.pdf',
         kind: 'PDF',
         size: '50 KB',
-        date: '30 nov 2026',
-        note: 'Abrir en nueva pestaña',
+        date: t('30 nov 2026', 'Nov 30, 2026'),
+        note: t('Abrir en nueva pestaña', 'Open in new tab'),
         icon: 'file',
         href: PROFILE.cv,
         target: '_blank',
-        meta: 'Descargar CV',
+        meta: t('Descargar CV', 'Download CV'),
       },
       {
         key: 'email',
         name: 'email.copy',
-        kind: 'Acción',
+        kind: t('Acción', 'Action'),
         size: '—',
-        date: 'hoy',
-        note: 'Copiar al portapapeles',
+        date: t('hoy', 'today'),
+        note: t('Copiar al portapapeles', 'Copy to clipboard'),
         icon: 'copy',
         action: 'copy-email',
         meta: PROFILE.email,
@@ -419,21 +420,21 @@
       {
         key: 'mail',
         name: 'mailto.desktop',
-        kind: 'Correo',
+        kind: t('Correo', 'Email'),
         size: '—',
-        date: 'hoy',
-        note: 'Escribir correo',
+        date: t('hoy', 'today'),
+        note: t('Escribir correo', 'Compose email'),
         icon: 'mail',
         href: `mailto:${PROFILE.email}`,
-        meta: 'Enviar correo',
+        meta: t('Enviar correo', 'Send email'),
       },
       {
         key: 'github',
         name: 'github.url',
-        kind: 'Enlace',
+        kind: t('Enlace', 'Link'),
         size: '—',
-        date: 'hoy',
-        note: 'Abrir GitHub en nueva pestaña',
+        date: t('hoy', 'today'),
+        note: t('Abrir GitHub en nueva pestaña', 'Open GitHub in new tab'),
         icon: 'ext',
         href: PROFILE.github,
         target: '_blank',
@@ -442,10 +443,10 @@
       {
         key: 'linkedin',
         name: 'linkedin.url',
-        kind: 'Enlace',
+        kind: t('Enlace', 'Link'),
         size: '—',
-        date: 'hoy',
-        note: 'Abrir LinkedIn en nueva pestaña',
+        date: t('hoy', 'today'),
+        note: t('Abrir LinkedIn en nueva pestaña', 'Open LinkedIn in new tab'),
         icon: 'ext',
         href: PROFILE.linkedin,
         target: '_blank',
@@ -495,25 +496,27 @@
   function renderWsHome() {
     const url = socialFeedTab === 'posts' ? 'twili.dev/@joeljohs' : `twili.dev/@joeljohs/${socialFeedTab}`;
     const themeIcon = zenPageTheme === 'dark' ? ICON.sun : ICON.moon;
-    const themeLabel = zenPageTheme === 'dark' ? 'Cambiar el sitio a tema claro' : 'Cambiar el sitio a tema oscuro';
+    const themeLabel = zenPageTheme === 'dark'
+      ? t('Cambiar el sitio a tema claro', 'Switch site to light theme')
+      : t('Cambiar el sitio a tema oscuro', 'Switch site to dark theme');
     return `
       <div class="workspace-grid">
-        <section class="tile tile-master tile-zen is-focused" data-tile="master" aria-label="Zen Browser — Perfil">
+        <section class="tile tile-master tile-zen is-focused" data-tile="master" aria-label="${t('Zen Browser — Perfil', 'Zen Browser — Profile')}">
           <div class="tile-head">
             <span class="tile-title">zen — twili.dev/@joeljohs</span>
             <span class="tile-badge">WS 01 · ZEN</span>
           </div>
 
-          <div class="zen-toolbar" role="toolbar" aria-label="Barra de navegación de Zen Browser">
+          <div class="zen-toolbar" role="toolbar" aria-label="${t('Barra de navegación de Zen Browser', 'Zen Browser navigation bar')}">
             <div class="zen-nav">
               <button type="button" class="app-btn" data-zen-sidebar-toggle aria-expanded="${String(
                 zenSidebarOpen
               )}" aria-controls="zen-sidebar" aria-label="${
-                zenSidebarOpen ? 'Ocultar barra lateral' : 'Mostrar barra lateral'
-              }" title="${zenSidebarOpen ? 'Ocultar barra lateral' : 'Mostrar barra lateral'}">${APP_ICON.panel}</button>
-              <button type="button" class="app-btn zen-compact-hide" aria-label="Atrás" title="Atrás" disabled>${APP_ICON.back}</button>
-              <button type="button" class="app-btn zen-compact-hide" aria-label="Adelante" title="Adelante" disabled>${APP_ICON.forward}</button>
-              <button type="button" class="app-btn" aria-label="Recargar" title="Recargar" data-demo-toast="Zen: la página ya está actualizada">${APP_ICON.reload}</button>
+                zenSidebarOpen ? t('Ocultar barra lateral', 'Hide sidebar') : t('Mostrar barra lateral', 'Show sidebar')
+              }" title="${zenSidebarOpen ? t('Ocultar barra lateral', 'Hide sidebar') : t('Mostrar barra lateral', 'Show sidebar')}">${APP_ICON.panel}</button>
+              <button type="button" class="app-btn zen-compact-hide" aria-label="${t('Atrás', 'Back')}" title="${t('Atrás', 'Back')}" disabled>${APP_ICON.back}</button>
+              <button type="button" class="app-btn zen-compact-hide" aria-label="${t('Adelante', 'Forward')}" title="${t('Adelante', 'Forward')}" disabled>${APP_ICON.forward}</button>
+              <button type="button" class="app-btn" aria-label="${t('Recargar', 'Reload')}" title="${t('Recargar', 'Reload')}" data-demo-toast="${t('Zen: la página ya está actualizada', 'Zen: page is already up to date')}">${APP_ICON.reload}</button>
             </div>
 
             <div class="zen-urlbar">
@@ -521,33 +524,33 @@
               <span class="zen-urlbar-text" id="zen-url-text">${url}</span>
               <span class="zen-urlbar-actions">
                 <button type="button" class="app-btn zen-icon-sm" data-toggle-page-theme aria-label="${themeLabel}" title="${themeLabel}">${themeIcon}</button>
-                <button type="button" class="app-btn zen-icon-sm" aria-label="Marcar página" title="Marcar página" data-demo-toast="Zen: guardada en marcadores">${APP_ICON.star}</button>
+                <button type="button" class="app-btn zen-icon-sm" aria-label="${t('Marcar página', 'Bookmark page')}" title="${t('Marcar página', 'Bookmark page')}" data-demo-toast="${t('Zen: guardada en marcadores', 'Zen: saved to bookmarks')}">${APP_ICON.star}</button>
               </span>
             </div>
 
             <div class="zen-actions">
-              <button type="button" class="app-btn zen-compact-hide" aria-label="Extensiones" title="Extensiones" data-demo-toast="Zen: sin extensiones">${APP_ICON.extensions}</button>
-              <button type="button" class="app-btn zen-compact-hide" aria-label="Descargas" title="Descargas" data-demo-toast="Zen: sin descargas recientes">${APP_ICON.download}</button>
-              <button type="button" class="zen-avatar-btn zen-compact-hide" data-open-avatar aria-label="Ampliar foto de perfil"><img src="${esc(
+              <button type="button" class="app-btn zen-compact-hide" aria-label="${t('Extensiones', 'Extensions')}" title="${t('Extensiones', 'Extensions')}" data-demo-toast="${t('Zen: sin extensiones', 'Zen: no extensions')}">${APP_ICON.extensions}</button>
+              <button type="button" class="app-btn zen-compact-hide" aria-label="${t('Descargas', 'Downloads')}" title="${t('Descargas', 'Downloads')}" data-demo-toast="${t('Zen: sin descargas recientes', 'Zen: no recent downloads')}">${APP_ICON.download}</button>
+              <button type="button" class="zen-avatar-btn zen-compact-hide" data-open-avatar aria-label="${t('Ampliar foto de perfil', 'Expand profile photo')}"><img src="${esc(
                 Twili.PROFILE.avatar
               )}" alt="" width="22" height="22"></button>
-              <button type="button" class="app-btn" aria-label="Menú de Zen" title="Menú de Zen" data-demo-toast="Zen 1.11 · Firefox 134">${APP_ICON.menu}</button>
+              <button type="button" class="app-btn" aria-label="${t('Menú de Zen', 'Zen menu')}" title="${t('Menú de Zen', 'Zen menu')}" data-demo-toast="Zen 1.11 · Firefox 134">${APP_ICON.menu}</button>
             </div>
           </div>
 
           <div class="zen-body">
-            <aside class="zen-sidebar" id="zen-sidebar" aria-label="Pestañas de Zen Browser"${
+            <aside class="zen-sidebar" id="zen-sidebar" aria-label="${t('Pestañas de Zen Browser', 'Zen Browser tabs')}"${
               zenSidebarOpen ? '' : ' hidden'
             }>
-              <nav class="zen-tabs" aria-label="Pestañas abiertas">
+              <nav class="zen-tabs" aria-label="${t('Pestañas abiertas', 'Open tabs')}">
                 <button type="button" class="zen-tab is-active" aria-current="page">
                   <span class="zen-tab-favicon" aria-hidden="true">${APP_ICON.globe}</span>
-                  <span class="zen-tab-copy"><span class="zen-tab-title">Perfil</span><span class="zen-tab-url">twili.dev/@joeljohs</span></span>
+                  <span class="zen-tab-copy"><span class="zen-tab-title">${t('Perfil', 'Profile')}</span><span class="zen-tab-url">twili.dev/@joeljohs</span></span>
                 </button>
               </nav>
               <div class="zen-sidebar-foot">
-                <span>1 pestaña</span>
-                <button type="button" class="zen-new-tab" data-demo-toast="Zen: no se pueden abrir más pestañas aquí">${APP_ICON.plus}<span>Nueva pestaña</span></button>
+                <span>${t('1 pestaña', '1 tab')}</span>
+                <button type="button" class="zen-new-tab" data-demo-toast="${t('Zen: no se pueden abrir más pestañas aquí', 'Zen: cannot open more tabs here')}">${APP_ICON.plus}<span>${t('Nueva pestaña', 'New tab')}</span></button>
               </div>
             </aside>
 
@@ -558,7 +561,7 @@
         </section>
 
         <div class="stack-col">
-          <section class="tile tile-nvim" data-tile="nvim" aria-label="Stack técnico en Neovim">
+          <section class="tile tile-nvim" data-tile="nvim" aria-label="${t('Stack técnico en Neovim', 'Tech stack in Neovim')}">
             <div class="tile-head">
               <span class="tile-title">nvim — ~/twili/stack.ts</span>
               <span class="tile-badge">GLASS · NVIM</span>
@@ -578,7 +581,7 @@
             </div>
           </section>
 
-          <aside class="tile tile-yazi" data-tile="summary" aria-label="Yazi — CV y enlaces rápidos" data-yazi-current="cv">
+          <aside class="tile tile-yazi" data-tile="summary" aria-label="${t('Yazi — CV y enlaces rápidos', 'Yazi — CV and quick links')}" data-yazi-current="cv">
             <div class="tile-head">
               <span class="tile-title">yazi — ~/links</span>
               <span class="tile-badge">TUI</span>
@@ -587,7 +590,7 @@
             <div class="nvim-statusline yazi-status" aria-hidden="true">
               <span class="nvim-mode">YAZI</span>
               <span class="nvim-file">~/links</span>
-              <span class="yazi-hints">q salir · j/k mover · ⏎ abrir</span>
+              <span class="yazi-hints">${t('q salir · j/k mover · ⏎ abrir', 'q quit · j/k move · ⏎ open')}</span>
               <span class="nvim-meta"><span data-yazi-pos>1</span>/5</span>
             </div>
           </aside>
@@ -598,8 +601,8 @@
 
   function renderNeovimWip() {
     const lines = [
-      `<span class="tok-kw"># En desarrollo (WIP)</span>`,
-      `<span class="tok-com">&gt; Cosas en las que estoy trabajando</span>`,
+      `<span class="tok-kw"># ${t('En desarrollo (WIP)', 'In progress (WIP)')}</span>`,
+      `<span class="tok-com">&gt; ${t('Cosas en las que estoy trabajando', 'Things I am working on')}</span>`,
       '',
     ];
     for (const w of Twili.WIP_PROJECTS) {
@@ -622,19 +625,19 @@
       <h1 class="hero-name">${esc(p.title)}</h1>
       <p class="hero-role">${esc(p.tagline)}</p>
       <div class="obs-props">
-        <span class="obs-prop-key">estado</span><span class="obs-prop-val">${esc(p.status)}</span>
+        <span class="obs-prop-key">${t('estado', 'status')}</span><span class="obs-prop-val">${esc(p.status)}</span>
         <span class="obs-prop-key">stack</span><span class="obs-prop-val">${esc(p.stack.join(' · '))}</span>
       </div>
-      ${p.image ? `<img class="project-cover" src="${esc(p.image)}" alt="Vista previa de ${esc(p.title)}" loading="lazy">` : ''}
-      <h2 class="obs-section-title">Resumen</h2>
+      ${p.image ? `<img class="project-cover" src="${esc(p.image)}" alt="${t('Vista previa de', 'Preview of')} ${esc(p.title)}" loading="lazy">` : ''}
+      <h2 class="obs-section-title">${t('Resumen', 'Summary')}</h2>
       <p class="hero-summary">${esc(p.description)}</p>
       ${
         p.highlights?.length
-          ? `<h2 class="obs-section-title">Puntos clave</h2><ul class="obs-list">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>`
+          ? `<h2 class="obs-section-title">${t('Puntos clave', 'Highlights')}</h2><ul class="obs-list">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>`
           : ''
       }
       <div class="btn-row">
-        ${p.videoUrl ? `<a class="btn btn-primary" href="${esc(p.videoUrl)}" target="_blank" rel="noopener">${ICON.play}<span>Ver demo en YouTube</span></a>` : ''}
+        ${p.videoUrl ? `<a class="btn btn-primary" href="${esc(p.videoUrl)}" target="_blank" rel="noopener">${ICON.play}<span>${t('Ver demo en YouTube', 'Watch demo on YouTube')}</span></a>` : ''}
         ${p.links.map((l, i) => `<a class="btn ${!p.videoUrl && i === 0 ? 'btn-primary' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ${ICON.ext}</a>`).join('')}
       </div>
     `;
@@ -646,14 +649,14 @@
     const wordCount = (p.description + ' ' + (p.highlights || []).join(' ')).trim().split(/\s+/).length;
     return `
       <div class="workspace-grid">
-        <section class="tile is-focused" data-tile="obsidian" aria-label="Obsidian — Proyectos terminados">
+        <section class="tile is-focused" data-tile="obsidian" aria-label="${t('Obsidian — Proyectos terminados', 'Obsidian — Completed projects')}">
           <div class="obs-shell">
-            <aside class="obs-sidebar" aria-label="Explorador de archivos de Obsidian">
+            <aside class="obs-sidebar" aria-label="${t('Explorador de archivos de Obsidian', 'Obsidian file explorer')}">
               <div class="obs-sidebar-head">
-                ${ICON.file}<span>Explorador</span>
+                ${ICON.file}<span>${t('Explorador', 'Explorer')}</span>
               </div>
-              <div class="obs-tree" aria-label="Notas de proyectos">
-                <div class="obs-folder">▾ proyectos</div>
+              <div class="obs-tree" aria-label="${t('Notas de proyectos', 'Project notes')}">
+                <div class="obs-folder">▾ ${t('proyectos', 'projects')}</div>
                 ${PROJECTS.map(
                   (item) => `
                   <button type="button" class="obs-file" data-obs-project="${esc(item.id)}" ${item.id === p.id ? 'aria-current="true"' : ''}>
@@ -661,26 +664,26 @@
                   </button>`
                 ).join('')}
               </div>
-              <div class="obs-vault-foot">Obsidian Vault · ${PROJECTS.length} notas</div>
+              <div class="obs-vault-foot">Obsidian Vault · ${PROJECTS.length} ${t('notas', 'notes')}</div>
             </aside>
 
             <div class="obs-main">
               <div class="obs-tabbar">
                 <span class="obs-tab" id="obs-tab-name">${esc(p.title)}.md</span>
               </div>
-              <div class="obs-breadcrumb" id="obs-breadcrumb">home / jojo / proyectos / ${esc(p.title)}</div>
+              <div class="obs-breadcrumb" id="obs-breadcrumb">home / jojo / ${t('proyectos', 'projects')} / ${esc(p.title)}</div>
               <div class="tile-body">
                 <div class="obs-doc" id="obs-note">${renderObsidianNote(p)}</div>
               </div>
               <div class="obs-statusbar" id="obs-status">
-                <span>${p.links.length} enlaces</span>
-                <span>${wordCount} palabras</span>
+                <span>${p.links.length} ${t('enlaces', 'links')}</span>
+                <span>${wordCount} ${t('palabras', 'words')}</span>
               </div>
             </div>
           </div>
         </section>
 
-        <section class="tile tile-nvim" data-tile="wip" aria-label="Neovim — Proyectos en desarrollo">
+        <section class="tile tile-nvim" data-tile="wip" aria-label="${t('Neovim — Proyectos en desarrollo', 'Neovim — Work in progress')}">
           <div class="tile-head">
             <span class="tile-title">nvim — ~/wip/README.md</span>
             <span class="tile-badge">GLASS · WIP</span>
@@ -710,7 +713,7 @@
       const d = new Date(`${value}T12:00:00`);
       return Number.isNaN(d.getTime())
         ? value
-        : d.toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
+        : d.toLocaleDateString(t('es-MX', 'en-US'), { day: '2-digit', month: 'short', year: 'numeric' });
     };
 
     const files = [
@@ -718,7 +721,7 @@
         name: c.filename,
         size: c.size || '—',
         modified: formatFileDate(c.modified || c.date),
-        type: c.type === 'pdf' ? 'Documento PDF' : 'Imagen PNG',
+        type: c.type === 'pdf' ? t('Documento PDF', 'PDF Document') : t('Imagen PNG', 'PNG Image'),
         kind: c.type,
         certId: c.id,
       })),
@@ -726,7 +729,7 @@
         name: 'CV_Joel_Hernandez.pdf',
         size: '50 KB',
         modified: formatFileDate('2026-11-30'),
-        type: 'Documento PDF',
+        type: t('Documento PDF', 'PDF Document'),
         kind: 'pdf',
         href: PROFILE.cv,
       },
@@ -741,7 +744,7 @@
       return kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${Math.round(kb)} KB`;
     };
     const totalSize = formatTotalSize(files);
-    const filesLabel = `${files.length} ${files.length === 1 ? 'archivo' : 'archivos'}`;
+    const filesLabel = `${files.length} ${files.length === 1 ? t('archivo', 'file') : t('archivos', 'files')}`;
 
     const fileRow = (f) => {
       const icon = f.kind === 'pdf' ? dolphinPdfIcon() : dolphinImageIcon();
@@ -753,125 +756,125 @@
         <span class="df-date">${esc(f.modified)}</span>`;
       const filter = `data-name="${esc(`${f.name} ${f.type}`.toLowerCase())}"`;
       return f.href
-        ? `<a class="dolphin-file" href="${esc(f.href)}" target="_blank" rel="noopener" ${filter} title="Abrir ${esc(f.name)}">${content}</a>`
-        : `<button type="button" class="dolphin-file" data-inspect-cert="${esc(f.certId)}" ${filter} title="Abrir ${esc(f.name)}">${content}</button>`;
+        ? `<a class="dolphin-file" href="${esc(f.href)}" target="_blank" rel="noopener" ${filter} title="${t('Abrir', 'Open')} ${esc(f.name)}">${content}</a>`
+        : `<button type="button" class="dolphin-file" data-inspect-cert="${esc(f.certId)}" ${filter} title="${t('Abrir', 'Open')} ${esc(f.name)}">${content}</button>`;
     };
 
     const place = (label, icon, active = false) => `
       <button type="button" class="app-place${active ? ' is-active' : ''}" ${
         active
           ? 'aria-current="page"'
-          : `data-demo-toast="Dolphin: ${esc(label)} no disponible aquí"`
+          : `data-demo-toast="Dolphin: ${esc(label)} ${t('no disponible aquí', 'not available here')}"`
       }>
         ${icon}<span>${esc(label)}</span>
       </button>`;
 
     return `
       <div class="workspace-grid library-grid">
-        <section class="tile tile-app dolphin-app is-focused" data-tile="certs" aria-label="Dolphin — Certificados">
+        <section class="tile tile-app dolphin-app is-focused" data-tile="certs" aria-label="${t('Dolphin — Certificados', 'Dolphin — Certificates')}">
           <div class="tile-head">
-            <span class="tile-title">dolphin — ~/certificados</span>
-            <span class="tile-badge" data-dolphin-count>${files.length} ${files.length === 1 ? 'elemento' : 'elementos'}</span>
+            <span class="tile-title">dolphin — ~/${t('certificados', 'certificates')}</span>
+            <span class="tile-badge" data-dolphin-count>${files.length} ${files.length === 1 ? t('elemento', 'item') : t('elementos', 'items')}</span>
           </div>
 
-          <div class="app-bar" role="toolbar" aria-label="Barra de herramientas de Dolphin">
+          <div class="app-bar" role="toolbar" aria-label="${t('Barra de herramientas de Dolphin', 'Dolphin toolbar')}">
             <div class="app-group">
-              <button type="button" class="app-btn" aria-label="Atrás" title="Atrás" disabled>${APP_ICON.back}</button>
-              <button type="button" class="app-btn" aria-label="Adelante" title="Adelante" disabled>${APP_ICON.forward}</button>
-              <button type="button" class="app-btn" aria-label="Subir un nivel" title="Subir un nivel" data-demo-toast="Dolphin: ya estás en ~/certificados">${APP_ICON.up}</button>
+              <button type="button" class="app-btn" aria-label="${t('Atrás', 'Back')}" title="${t('Atrás', 'Back')}" disabled>${APP_ICON.back}</button>
+              <button type="button" class="app-btn" aria-label="${t('Adelante', 'Forward')}" title="${t('Adelante', 'Forward')}" disabled>${APP_ICON.forward}</button>
+              <button type="button" class="app-btn" aria-label="${t('Subir un nivel', 'Up one level')}" title="${t('Subir un nivel', 'Up one level')}" data-demo-toast="${t('Dolphin: ya estás en ~/certificados', 'Dolphin: already in ~/certificates')}">${APP_ICON.up}</button>
             </div>
 
-            <nav class="app-crumbs" aria-label="Ruta actual">
-              <button type="button" class="app-crumb-home" aria-label="Carpeta personal" title="Carpeta personal" data-demo-toast="Dolphin: ~/certificados">${APP_ICON.home}</button>
-              <button type="button" class="app-crumb" data-demo-toast="Dolphin: ~/certificados">Carpeta personal</button>
+            <nav class="app-crumbs" aria-label="${t('Ruta actual', 'Current path')}">
+              <button type="button" class="app-crumb-home" aria-label="${t('Carpeta personal', 'Home folder')}" title="${t('Carpeta personal', 'Home folder')}" data-demo-toast="Dolphin: ~/${t('certificados', 'certificates')}">${APP_ICON.home}</button>
+              <button type="button" class="app-crumb" data-demo-toast="Dolphin: ~/${t('certificados', 'certificates')}">${t('Carpeta personal', 'Home')}</button>
               <span class="app-crumb-sep" aria-hidden="true">›</span>
-              <span class="app-crumb is-current" aria-current="page">certificados</span>
+              <span class="app-crumb is-current" aria-current="page">${t('certificados', 'certificates')}</span>
             </nav>
 
             <label class="app-search app-search-wrap">
               ${APP_ICON.search}
-              <span class="sr-only">Filtrar archivos en certificados</span>
-              <input type="search" data-dolphin-filter placeholder="Filtrar certificados…" autocomplete="off">
+              <span class="sr-only">${t('Filtrar archivos en certificados', 'Filter certificate files')}</span>
+              <input type="search" data-dolphin-filter placeholder="${t('Filtrar certificados…', 'Filter certificates…')}" autocomplete="off">
             </label>
 
             <div class="app-group">
-              <button type="button" class="app-btn" data-dolphin-view="icons" aria-pressed="true" aria-label="Vista de iconos" title="Vista de iconos">${APP_ICON.grid}</button>
-              <button type="button" class="app-btn" data-dolphin-view="details" aria-pressed="false" aria-label="Vista de detalles" title="Vista de detalles">${APP_ICON.details}</button>
-              <button type="button" class="app-btn" data-dolphin-search-toggle aria-pressed="false" aria-label="Buscar archivos" title="Buscar archivos">${APP_ICON.search}</button>
+              <button type="button" class="app-btn" data-dolphin-view="icons" aria-pressed="true" aria-label="${t('Vista de iconos', 'Icon view')}" title="${t('Vista de iconos', 'Icon view')}">${APP_ICON.grid}</button>
+              <button type="button" class="app-btn" data-dolphin-view="details" aria-pressed="false" aria-label="${t('Vista de detalles', 'Details view')}" title="${t('Vista de detalles', 'Details view')}">${APP_ICON.details}</button>
+              <button type="button" class="app-btn" data-dolphin-search-toggle aria-pressed="false" aria-label="${t('Buscar archivos', 'Search files')}" title="${t('Buscar archivos', 'Search files')}">${APP_ICON.search}</button>
             </div>
           </div>
 
           <div class="app-main">
-            <nav class="app-side" aria-label="Lugares de Dolphin">
-              ${place('Carpeta personal', APP_ICON.home)}
-              ${place('Certificados', APP_ICON.star, true)}
-              ${place('Papelera', APP_ICON.trash)}
+            <nav class="app-side" aria-label="${t('Lugares de Dolphin', 'Dolphin places')}">
+              ${place(t('Carpeta personal', 'Home'), APP_ICON.home)}
+              ${place(t('Certificados', 'Certificates'), APP_ICON.star, true)}
+              ${place(t('Papelera', 'Trash'), APP_ICON.trash)}
             </nav>
 
             <div class="app-content">
-              <div class="dolphin-files" data-view="icons" aria-label="Archivos en certificados">
+              <div class="dolphin-files" data-view="icons" aria-label="${t('Archivos en certificados', 'Files in certificates')}">
                 <div class="dolphin-detail-head" aria-hidden="true">
-                  <span></span><span>Nombre</span><span>Tamaño</span><span>Tipo</span><span>Modificado</span>
+                  <span></span><span>${t('Nombre', 'Name')}</span><span>${t('Tamaño', 'Size')}</span><span>${t('Tipo', 'Type')}</span><span>${t('Modificado', 'Modified')}</span>
                 </div>
                 ${files.map(fileRow).join('')}
               </div>
-              <div class="dolphin-empty" hidden>Sin resultados.</div>
+              <div class="dolphin-empty" hidden>${t('Sin resultados.', 'No results.')}</div>
             </div>
           </div>
 
           <div class="app-foot">
             <span data-dolphin-status data-total-size="${esc(totalSize)}" aria-live="polite">${filesLabel} · ${esc(totalSize)}</span>
-            <span>Ordenado por nombre</span>
+            <span>${t('Ordenado por nombre', 'Sorted by name')}</span>
           </div>
         </section>
 
-        <aside class="tile tile-app foliate-app" data-tile="books" aria-label="Foliate — Biblioteca">
+        <aside class="tile tile-app foliate-app" data-tile="books" aria-label="${t('Foliate — Biblioteca', 'Foliate — Library')}">
           <div class="tile-head">
-            <span class="tile-title">foliate — biblioteca</span>
-            <span class="tile-badge" data-foliate-count>${BOOKS.length} libros</span>
+            <span class="tile-title">foliate — ${t('biblioteca', 'library')}</span>
+            <span class="tile-badge" data-foliate-count>${BOOKS.length} ${t('libros', 'books')}</span>
           </div>
 
-          <div class="app-bar" role="toolbar" aria-label="Barra de herramientas de Foliate">
-            <span class="app-bar-label">${APP_ICON.book} Biblioteca</span>
+          <div class="app-bar" role="toolbar" aria-label="${t('Barra de herramientas de Foliate', 'Foliate toolbar')}">
+            <span class="app-bar-label">${APP_ICON.book} ${t('Biblioteca', 'Library')}</span>
             <span class="app-bar-spacer"></span>
             <div class="app-group">
-              <button type="button" class="app-btn" data-foliate-search-toggle aria-pressed="false" aria-label="Buscar en la biblioteca" title="Buscar">${APP_ICON.search}</button>
-              <button type="button" class="app-btn" data-foliate-view="grid" aria-pressed="true" aria-label="Vista de cuadrícula" title="Vista de cuadrícula">${APP_ICON.grid}</button>
-              <button type="button" class="app-btn" data-foliate-view="list" aria-pressed="false" aria-label="Vista de lista" title="Vista de lista">${APP_ICON.details}</button>
+              <button type="button" class="app-btn" data-foliate-search-toggle aria-pressed="false" aria-label="${t('Buscar en la biblioteca', 'Search library')}" title="${t('Buscar', 'Search')}">${APP_ICON.search}</button>
+              <button type="button" class="app-btn" data-foliate-view="grid" aria-pressed="true" aria-label="${t('Vista de cuadrícula', 'Grid view')}" title="${t('Vista de cuadrícula', 'Grid view')}">${APP_ICON.grid}</button>
+              <button type="button" class="app-btn" data-foliate-view="list" aria-pressed="false" aria-label="${t('Vista de lista', 'List view')}" title="${t('Vista de lista', 'List view')}">${APP_ICON.details}</button>
             </div>
           </div>
 
           <div class="app-searchbar" hidden>
             <label class="app-search">
               ${APP_ICON.search}
-              <input type="search" data-foliate-filter placeholder="Buscar por título o autor…" aria-label="Buscar libros en la biblioteca" autocomplete="off">
+              <input type="search" data-foliate-filter placeholder="${t('Buscar por título o autor…', 'Search by title or author…')}" aria-label="${t('Buscar libros en la biblioteca', 'Search books in library')}" autocomplete="off">
             </label>
           </div>
 
           <div class="app-content foliate-view">
-            <div class="foliate-grid" data-view="grid" aria-label="Libros en la biblioteca">
+            <div class="foliate-grid" data-view="grid" aria-label="${t('Libros en la biblioteca', 'Books in library')}">
               ${BOOKS.map((b) => {
                 const progress = Number(b.progress) || 0;
                 return `
                   <button type="button" class="foliate-book" data-inspect-book="${esc(b.id)}" data-name="${esc(
                     `${b.title} ${b.author} ${b.tag}`.toLowerCase()
-                  )}" title="Abrir ${esc(b.title)} en Foliate">
+                  )}" title="${t('Abrir', 'Open')} ${esc(b.title)} ${t('en Foliate', 'in Foliate')}">
                     ${renderBookCover(b)}
                     <span class="foliate-book-title">${esc(b.title)}</span>
                     <span class="foliate-book-author">${esc(b.author)}</span>
-                    <span class="foliate-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}" aria-label="${progress}% leído">
+                    <span class="foliate-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}" aria-label="${progress}% ${t('leído', 'read')}">
                       <span style="width:${progress}%"></span>
                     </span>
                     <span class="foliate-book-meta"><span>${esc(b.status)}</span><span>${progress}%</span></span>
                   </button>`;
               }).join('')}
             </div>
-            <div class="foliate-empty" hidden>Sin resultados.</div>
+            <div class="foliate-empty" hidden>${t('Sin resultados.', 'No results.')}</div>
           </div>
 
           <div class="app-foot">
-            <span>EPUB · ${BOOKS.length} elementos</span>
-            <span>Ordenado por recientes</span>
+            <span>EPUB · ${BOOKS.length} ${t('elementos', 'items')}</span>
+            <span>${t('Ordenado por recientes', 'Sorted by recent')}</span>
           </div>
         </aside>
       </div>
@@ -884,24 +887,27 @@
     const unlocked = getUnlockedFn();
     return `
       <div class="workspace-grid">
-        <section class="tile is-focused" data-tile="rpg" aria-label="Lutris — Bajo construcción">
+        <section class="tile is-focused" data-tile="rpg" aria-label="${t('Lutris — Bajo construcción', 'Lutris — Under construction')}">
           <div class="tile-head">
             <span class="tile-title">lutris — arcade</span>
             <span class="tile-badge">WS 04 · WIP</span>
           </div>
           <div class="tile-body">
             <div class="wip-box">
-              <h1 class="hero-name" style="font-size:1.25rem">Bajo construcción</h1>
+              <h1 class="hero-name" style="font-size:1.25rem">${t('Bajo construcción', 'Under construction')}</h1>
               <p class="hero-summary" style="margin:0;max-width:42ch">
-                Estoy armando un juego corto para esta sección. Mientras tanto, los demás workspaces y los logros ya funcionan.
+                ${t(
+                  'Estoy armando un juego corto para esta sección. Mientras tanto, los demás workspaces y los logros ya funcionan.',
+                  'I am building a short game for this section. Meanwhile, the other workspaces and achievements already work.'
+                )}
               </p>
             </div>
           </div>
         </section>
 
-        <aside class="tile" data-tile="achievements" aria-label="Logros desbloqueados">
+        <aside class="tile" data-tile="achievements" aria-label="${t('Logros desbloqueados', 'Unlocked achievements')}">
           <div class="tile-head">
-            <span class="tile-title">~/twili/logros</span>
+            <span class="tile-title">~/twili/${t('logros', 'achievements')}</span>
             <span class="tile-badge">${unlocked.size}/${ACHIEVEMENTS.length}</span>
           </div>
           <div class="tile-body">
@@ -926,12 +932,12 @@
     const now = new Date();
     const hh = String(now.getHours()).padStart(2, '0');
     const mm = String(now.getMinutes()).padStart(2, '0');
-    const dateStr = now.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+    const dateStr = now.toLocaleDateString(t('es-MX', 'en-US'), { weekday: 'long', day: 'numeric', month: 'long' });
 
     return `
       <div class="desktop-stage">
         <section class="glass-widget">
-          <p class="bento-label">Reloj</p>
+          <p class="bento-label">${t('Reloj', 'Clock')}</p>
           <div class="widget-clock" id="desktop-clock">${hh}:${mm}</div>
           <div class="widget-date">${esc(dateStr)}</div>
         </section>
@@ -939,14 +945,14 @@
         <section class="glass-widget">
           <p class="bento-label">GitHub · @${esc(PROFILE.githubStats.user)}</p>
           <p class="bento-value" style="margin-bottom:6px">${esc(PROFILE.githubStats.focus)}</p>
-          <p class="bento-sub">${esc(PROFILE.githubStats.repos)} · ${PROJECTS.length} destacados</p>
+          <p class="bento-sub">${esc(PROFILE.githubStats.repos)} · ${PROJECTS.length} ${t('destacados', 'featured')}</p>
           <div class="btn-row" style="margin-top:12px">
-            <a class="btn" href="${esc(PROFILE.github)}" target="_blank" rel="noopener">Abrir GitHub ↗</a>
+            <a class="btn" href="${esc(PROFILE.github)}" target="_blank" rel="noopener">${t('Abrir GitHub', 'Open GitHub')} ↗</a>
           </div>
         </section>
 
         <section class="glass-widget">
-          <p class="bento-label">Sistema · Twili</p>
+          <p class="bento-label">${t('Sistema · Twili', 'System · Twili')}</p>
           <p class="bento-value" style="margin-bottom:6px">${esc(PROFILE.githubStats.os)}</p>
           <p class="bento-sub">${esc(PROFILE.location)}</p>
         </section>
@@ -999,11 +1005,11 @@
       if (match) shown += 1;
     }
     const count = app.querySelector('[data-dolphin-count]');
-    if (count) count.textContent = `${shown} ${shown === 1 ? 'elemento' : 'elementos'}`;
+    if (count) count.textContent = `${shown} ${shown === 1 ? t('elemento', 'item') : t('elementos', 'items')}`;
     const status = app.querySelector('[data-dolphin-status]');
     const totalSize = status?.dataset.totalSize || '';
-    const allLabel = `${items.length} ${items.length === 1 ? 'archivo' : 'archivos'}`;
-    if (status) status.textContent = q ? `${shown} de ${items.length} archivos` : `${allLabel}${totalSize ? ` · ${totalSize}` : ''}`;
+    const allLabel = `${items.length} ${items.length === 1 ? t('archivo', 'file') : t('archivos', 'files')}`;
+    if (status) status.textContent = q ? `${shown} ${t('de', 'of')} ${items.length} ${t('archivos', 'files')}` : `${allLabel}${totalSize ? ` · ${totalSize}` : ''}`;
     const filesEl = app.querySelector('.dolphin-files');
     if (filesEl) filesEl.hidden = shown === 0;
     const empty = app.querySelector('.dolphin-empty');
@@ -1020,7 +1026,7 @@
       if (match) shown += 1;
     }
     const count = app.querySelector('[data-foliate-count]');
-    if (count) count.textContent = q ? `${shown} de ${books.length}` : `${books.length} libros`;
+    if (count) count.textContent = q ? `${shown} ${t('de', 'of')} ${books.length}` : `${books.length} ${t('libros', 'books')}`;
     const grid = app.querySelector('.foliate-grid');
     if (grid) grid.hidden = shown === 0;
     const empty = app.querySelector('.foliate-empty');
@@ -1057,7 +1063,9 @@
       if (vp) vp.dataset.pageTheme = zenPageTheme;
       if (btn) {
         const label =
-          zenPageTheme === 'dark' ? 'Cambiar el sitio a tema claro' : 'Cambiar el sitio a tema oscuro';
+          zenPageTheme === 'dark'
+            ? t('Cambiar el sitio a tema claro', 'Switch site to light theme')
+            : t('Cambiar el sitio a tema oscuro', 'Switch site to dark theme');
         btn.innerHTML = zenPageTheme === 'dark' ? ICON.sun : ICON.moon;
         btn.setAttribute('aria-label', label);
         btn.setAttribute('title', label);
@@ -1071,7 +1079,7 @@
       const sidebar = stage.querySelector('#zen-sidebar');
       if (sidebar) sidebar.hidden = !zenSidebarOpen;
       zenSidebarToggle.setAttribute('aria-expanded', String(zenSidebarOpen));
-      const label = zenSidebarOpen ? 'Ocultar barra lateral' : 'Mostrar barra lateral';
+      const label = zenSidebarOpen ? t('Ocultar barra lateral', 'Hide sidebar') : t('Mostrar barra lateral', 'Show sidebar');
       zenSidebarToggle.setAttribute('aria-label', label);
       zenSidebarToggle.setAttribute('title', label);
       return;
@@ -1160,8 +1168,8 @@
         const stEl = document.getElementById('obs-status');
         const words = (p.description + ' ' + (p.highlights || []).join(' ')).trim().split(/\s+/).length;
         if (tabEl) tabEl.textContent = `${p.title}.md`;
-        if (bcEl) bcEl.textContent = `home / jojo / proyectos / ${p.title}`;
-        if (stEl) stEl.innerHTML = `<span>${p.links.length} enlaces</span><span>${words} palabras</span>`;
+        if (bcEl) bcEl.textContent = `home / jojo / ${t('proyectos', 'projects')} / ${p.title}`;
+        if (stEl) stEl.innerHTML = `<span>${p.links.length} ${t('enlaces', 'links')}</span><span>${words} ${t('palabras', 'words')}</span>`;
         stage.querySelectorAll('.obs-file').forEach((b) => {
           if (b.dataset.obsProject === activeProjectId) b.setAttribute('aria-current', 'true');
           else b.removeAttribute('aria-current');
@@ -1191,17 +1199,23 @@
     }
   }
 
+  function refreshWorkspaceNav() {
+    const nav = document.getElementById('ws-nav');
+    if (!nav) return;
+    nav.innerHTML = Twili.WORKSPACES.map(
+      (w) => `
+        <button type="button" class="ws-pill" data-ws="${w.id}" title="${w.num}: ${w.label}"${w.id === currentWs ? ' aria-current="page"' : ''}>
+          <span class="sr-only">${w.num}: ${w.label}</span>
+        </button>`
+    ).join('');
+  }
+
   function initWorkspaces({ unlock, getUnlocked }) {
     unlockFn = unlock;
     getUnlockedFn = getUnlocked;
 
     const nav = document.getElementById('ws-nav');
-    nav.innerHTML = Twili.WORKSPACES.map(
-      (w) => `
-        <button type="button" class="ws-pill" data-ws="${w.id}" title="${w.num}: ${w.label}">
-          <span class="sr-only">${w.num}: ${w.label}</span>
-        </button>`
-    ).join('');
+    refreshWorkspaceNav();
 
     nav.addEventListener('click', (e) => {
       const pill = e.target.closest('.ws-pill');
@@ -1261,6 +1275,7 @@
   }
 
   Twili.setWorkspace = setWorkspace;
+  Twili.refreshWorkspaceNav = refreshWorkspaceNav;
   Twili.refreshCurrentWorkspace = refreshCurrentWorkspace;
   Twili.inspectProject = inspectProject;
   Twili.inspectBook = inspectBook;
