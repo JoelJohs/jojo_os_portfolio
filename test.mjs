@@ -22,7 +22,10 @@ function makeNode(tag = 'div') {
     querySelectorAll() { return []; },
     querySelector() { return null; },
     scrollIntoView() {},
-    close() { this.open = false; },
+    close() {
+      this.open = false;
+      this._listeners?.close?.();
+    },
     showModal() { this.open = true; },
   };
   return node;
@@ -49,6 +52,10 @@ const els = {
   'toast': makeNode('div'),
   'lang-toggle': makeNode('button'),
   'lang-code': makeNode('span'),
+  'mobile-notice-dialog': makeNode('dialog'),
+  'mobile-notice-title': makeNode('h1'),
+  'mobile-notice-body': makeNode('p'),
+  'mobile-notice-close': makeNode('button'),
 };
 
 const pills = ['home', 'projects', 'library', 'arcade', 'desktop'].map((id) => {
@@ -58,24 +65,34 @@ const pills = ['home', 'projects', 'library', 'arcade', 'desktop'].map((id) => {
 });
 
 const storage = new Map([['twili-theme', 'wall-obsolete']]);
+const sessionMap = new Map();
+let mobileMatch = false;
 const document = {
   title: '',
   documentElement: { dataset: { theme: 'wall-obsolete' } },
   getElementById: (id) => els[id] || null,
   createElement: (tag) => makeNode(tag),
-  querySelector: () => null,
+  querySelector: (sel) => (sel.startsWith('#') ? els[sel.slice(1)] || null : null),
   querySelectorAll: (sel) => (sel === '.ws-pill' ? pills : []),
   addEventListener() {},
 };
 const windowListeners = {};
 const window = {
   addEventListener(ev, fn) { (windowListeners[ev] ??= []).push(fn); },
-  matchMedia: () => ({ matches: true, addEventListener() {} }),
+  matchMedia: (q) => ({
+    matches: q.includes('pointer: coarse') ? mobileMatch : true,
+    addEventListener() {},
+  }),
 };
 const localStorage = {
   getItem: (k) => (storage.has(k) ? storage.get(k) : null),
   setItem: (k, v) => storage.set(k, v),
   removeItem: (k) => storage.delete(k),
+};
+const sessionStorage = {
+  getItem: (k) => (sessionMap.has(k) ? sessionMap.get(k) : null),
+  setItem: (k, v) => sessionMap.set(k, v),
+  removeItem: (k) => sessionMap.delete(k),
 };
 
 class MutationObserver { observe() {} }
@@ -89,6 +106,7 @@ const ctx = vm.createContext({
   document,
   window,
   localStorage,
+  sessionStorage,
   MutationObserver,
   HTMLButtonElement,
   HTMLDialogElement,
@@ -239,5 +257,24 @@ assert.ok(els['workspace-stage'].innerHTML.includes('Under construction'));
 T.toggleLang();
 assert.equal(T.lang, 'es');
 assert.equal(els['lang-code'].textContent, 'ES');
+
+// 9. Mobile-only startup notice dialog
+assert.ok(indexHtml.includes('id="mobile-notice-dialog"') && indexHtml.includes('closedby="any"'));
+assert.notEqual(els['mobile-notice-dialog'].open, true, 'Desktop should not open mobile notice');
+
+mobileMatch = true;
+T.initMobileNotice();
+assert.equal(els['mobile-notice-dialog'].open, true, 'Mobile should open notice on first visit');
+els['mobile-notice-dialog'].close();
+assert.equal(sessionMap.get('twili-mobile-notice'), '1');
+
+T.initMobileNotice();
+assert.equal(els['mobile-notice-dialog'].open, false, 'Mobile notice should not reopen in same session');
+
+T.toggleLang();
+assert.equal(els['mobile-notice-title'].textContent, 'Best on desktop');
+assert.equal(els['mobile-notice-close'].textContent, 'Got it');
+T.toggleLang();
+assert.equal(els['mobile-notice-title'].textContent, 'Mejor en escritorio');
 
 console.log('ALL TESTS PASSED');

@@ -2795,6 +2795,40 @@ kbd {
   cursor: pointer;
 }
 
+/* === Native Modal Dialog: Mobile Experience Notice === */
+.twili-mobile-notice {
+  width: min(380px, calc(100dvw - 24px));
+  padding: 20px;
+  border-radius: var(--radius-window);
+  border: 1px solid var(--crystal-border);
+  background: var(--island-surface);
+  backdrop-filter: var(--blur-shell);
+  -webkit-backdrop-filter: var(--blur-shell);
+  color: var(--on-surface);
+  box-shadow: var(--shadow-float);
+}
+.twili-mobile-notice[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mobile-notice-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.mobile-notice-body {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--on-surface-variant);
+}
+.mobile-notice-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
 /* === Toast === */
 .toast {
   position: fixed;

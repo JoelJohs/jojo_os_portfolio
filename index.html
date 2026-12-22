@@ -214,6 +214,15 @@
     <div class="notif-list" id="notif-list"></div>
   </dialog>
 
+  <!-- Native Modal Dialog: Mobile Experience Notice -->
+  <dialog id="mobile-notice-dialog" class="twili-mobile-notice" closedby="any" aria-labelledby="mobile-notice-title">
+    <h1 id="mobile-notice-title" class="mobile-notice-title">Mejor en escritorio</h1>
+    <p id="mobile-notice-body" class="mobile-notice-body">Este portafolio emula un escritorio Hyprland. Puedes explorarlo aquí, pero la experiencia completa está pensada para navegador web de escritorio.</p>
+    <div class="mobile-notice-actions">
+      <button type="button" id="mobile-notice-close" class="btn btn-primary" commandfor="mobile-notice-dialog" command="close" autofocus>Entendido</button>
+    </div>
+  </dialog>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script defer src="js/data.js"></script>

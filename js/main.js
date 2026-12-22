@@ -3,6 +3,7 @@
   const t = (es, en) => (Twili.t ? Twili.t(es, en) : es);
   const ACH_KEY = 'twili-achievements';
   const NOTIF_SEEN_KEY = 'twili-notif-seen';
+  const MOBILE_NOTICE_KEY = 'twili-mobile-notice';
 
   const getBaseNotifications = () => [
     {
@@ -274,6 +275,14 @@
     setAttr('#float-dialog .icon-btn', 'aria-label', 'Cerrar ventana flotante', 'Close floating window');
     setText('#notif-title', 'Notificaciones', 'Notifications');
     setAttr('#notif-dialog .icon-btn', 'aria-label', 'Cerrar notificaciones', 'Close notifications');
+
+    setText('#mobile-notice-title', 'Mejor en escritorio', 'Best on desktop');
+    setText(
+      '#mobile-notice-body',
+      'Este portafolio emula un escritorio Hyprland. Puedes explorarlo aquí, pero la experiencia completa está pensada para navegador web de escritorio.',
+      'This portfolio emulates a Hyprland desktop. You can browse it here, but the full experience is designed for a desktop web browser.'
+    );
+    setText('#mobile-notice-close', 'Entendido', 'Got it');
   }
 
   function applyLanguage(lang, { persist = true } = {}) {
@@ -294,6 +303,28 @@
     }
   });
 
+  function initMobileNotice() {
+    const dialog = document.getElementById('mobile-notice-dialog');
+    if (!dialog) return;
+    // shortcut: uses viewport+coarse-pointer heuristic instead of UA sniffing; update if foldable/tablet edge cases matter
+    const isMobile = window.matchMedia?.('(max-width: 900px) and (pointer: coarse)').matches;
+    if (!isMobile) return;
+    try {
+      if (sessionStorage.getItem(MOBILE_NOTICE_KEY)) return;
+    } catch {}
+    dialog.addEventListener(
+      'close',
+      () => {
+        dialog.returnValue = '';
+        try { sessionStorage.setItem(MOBILE_NOTICE_KEY, '1'); } catch {}
+      },
+      { once: true }
+    );
+    if (!dialog.open) dialog.showModal();
+  }
+
+  Twili.initMobileNotice = initMobileNotice;
+
   renderNotifications();
   syncStaticLang();
   Twili.initTheme((themeId) => {
@@ -311,4 +342,5 @@
     onOpen: () => unlockAchievement('launcher-pro'),
   });
   initClock();
+  initMobileNotice();
 })();
