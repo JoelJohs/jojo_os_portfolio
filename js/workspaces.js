@@ -7,6 +7,7 @@
   let activeProjectId = 'finguardian';
   let zenPageTheme = 'dark';
   let zenSidebarOpen = false;
+  let jugando = false;
   let unlockFn = () => {};
   let getUnlockedFn = () => new Set();
   const visitedWs = new Set(['home']);
@@ -947,8 +948,21 @@
 
 
   function renderWsArcade() {
+    if (jugando) {
+      return `
+        <section class="tile is-focused arcade-play-shell" aria-label="The Devs">
+          <div class="arcade-play-bar">
+            <h1 class="arcade-play-title">The Devs</h1>
+            <button type="button" class="arcade-exit-btn" data-arcade-exit>${t('Salir', 'Exit')}</button>
+          </div>
+          <div id="estudio" class="arcade-play-stage" tabindex="-1"></div>
+        </section>
+      `;
+    }
+
     const { ACHIEVEMENTS } = Twili;
     const unlocked = getUnlockedFn();
+    const cta = Twili.estudio.hayPartida() ? t('Continuar', 'Continue') : t('Jugar', 'Play');
     return `
       <div class="workspace-grid">
         <section class="tile is-focused" data-tile="rpg" aria-label="${t('Lutris — Juego', 'Lutris — Game')}">
@@ -965,8 +979,16 @@
               ${appPlace('Lutris', t('Favoritos', 'Favorites'), APP_ICON.star)}
             </nav>
             <div class="app-content">
-              <h1 class="sr-only">${t('Simulador de estudio', 'Studio life simulator')}</h1>
-              <div id="estudio"></div>
+              <h1 class="sr-only">${t('Lutris — Juegos', 'Lutris — Games')}</h1>
+              <div class="lutris-grid">
+                <button type="button" class="lutris-card" data-arcade-play>
+                  <img class="lutris-cover" src="assets/img/the-devs.svg" alt="" width="240" height="320">
+                  <span class="lutris-meta">
+                    <strong class="lutris-title">The Devs</strong>
+                    <span class="lutris-cta">${cta}</span>
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -1084,6 +1106,8 @@
     currentWs = ws.id;
     visitedWs.add(ws.id);
 
+    if (ws.id !== 'arcade') jugando = false;
+
     Twili.estudio.desmontar();
     const stage = document.getElementById('workspace-stage');
     if (ws.id === 'home') stage.innerHTML = renderWsHome();
@@ -1091,7 +1115,11 @@
     else if (ws.id === 'library') stage.innerHTML = renderWsLibrary();
     else if (ws.id === 'arcade') {
       stage.innerHTML = renderWsArcade();
-      Twili.estudio.montar(document.getElementById('estudio'));
+      if (jugando) {
+        Twili.estudio.montar(document.getElementById('estudio'), {
+          alPagarRenta: () => unlockFn('the-devs'),
+        });
+      }
     }
     else if (ws.id === 'desktop') stage.innerHTML = renderWsDesktop();
 
@@ -1183,6 +1211,21 @@
   function onStageClick(e, stage) {
     const tile = e.target.closest('.tile');
     if (tile) focusTile(tile);
+
+    if (e.target.closest('[data-arcade-play]')) {
+      jugando = true;
+      setWorkspace('arcade');
+      const juego = document.getElementById('estudio');
+      (juego?.querySelector('button') || juego)?.focus?.();
+      return;
+    }
+
+    if (e.target.closest('[data-arcade-exit]')) {
+      jugando = false;
+      setWorkspace('arcade');
+      stage.querySelector('[data-arcade-play]')?.focus?.();
+      return;
+    }
 
     if (e.target.closest('[data-toggle-page-theme]')) {
       zenPageTheme = zenPageTheme === 'dark' ? 'light' : 'dark';

@@ -152,7 +152,7 @@
         { id: 'matugen-fan', title: 'Ricer de Corazón', desc: 'Aplica un fondo Matugen desde el selector.' },
         { id: 'launcher-pro', title: 'Keyboard First', desc: 'Abre el Launcher con Ctrl+K o desde la barra superior.' },
         { id: 'float-inspector', title: 'Floating Window', desc: 'Abre un proyecto, libro o certificado en ventana flotante.' },
-        { id: 'bug-slayer', title: 'Bug Slayer', desc: 'Se desbloquea cuando esté listo el juego del Arcade.' },
+        { id: 'the-devs', title: 'The Devs', desc: 'Paga tu primera renta completa.' },
       ],
     },
     en: {
@@ -277,7 +277,7 @@
         { id: 'matugen-fan', title: 'Ricer at Heart', desc: 'Apply a Matugen wallpaper from the picker.' },
         { id: 'launcher-pro', title: 'Keyboard First', desc: 'Open the Launcher with Ctrl+K or from the topbar.' },
         { id: 'float-inspector', title: 'Floating Window', desc: 'Open a project, book, or certificate in a floating window.' },
-        { id: 'bug-slayer', title: 'Bug Slayer', desc: 'Unlocks when the Arcade minigame is ready.' },
+        { id: 'the-devs', title: 'The Devs', desc: 'Pay your first full rent.' },
       ],
     },
   };

@@ -212,7 +212,13 @@ assert.ok(els['workspace-stage'].innerHTML.includes('cover-think'));
 assert.ok(fs.existsSync('assets/certs/.gitkeep'));
 
 T.setWorkspace('arcade');
-assert.ok(els['workspace-stage'].innerHTML.includes('id="estudio"'));
+assert.ok(els['workspace-stage'].innerHTML.includes('data-arcade-play'), 'Arcade should open on Lutris cover');
+assert.ok(els['workspace-stage'].innerHTML.includes('assets/img/the-devs.svg'));
+assert.ok(!els['workspace-stage'].innerHTML.includes('id="estudio"'), 'Game should not mount before Play');
+assert.equal(storage.has('twili-estudio'), false, 'Visiting Arcade must not create a save');
+assert.ok(!T.ACHIEVEMENTS.some((a) => a.id === 'bug-slayer'), 'bug-slayer must be removed');
+assert.ok(T.ACHIEVEMENTS.some((a) => a.id === 'the-devs'), 'the-devs achievement must exist');
+assert.ok(fs.existsSync('assets/img/the-devs.svg') && fs.statSync('assets/img/the-devs.svg').size < 15360, 'Cover SVG must exist and be under 15 KB');
 
 T.setWorkspace('desktop');
 assert.ok(!els['workspace-stage'].innerHTML.includes('Cambiar Wallpaper'));
@@ -277,7 +283,9 @@ assert.equal(els['lang-code'].textContent, 'EN');
 assert.equal(els['island-title'].textContent, '01 · Profile');
 assert.ok(els['workspace-stage'].innerHTML.includes('AVAILABLE'));
 T.setWorkspace('arcade');
-assert.ok(els['workspace-stage'].innerHTML.includes('Studio life simulator'));
+assert.ok(els['workspace-stage'].innerHTML.includes('Lutris — Games'));
+assert.ok(els['workspace-stage'].innerHTML.includes('The Devs'));
+assert.ok(!T.ACHIEVEMENTS.some((a) => a.id === 'bug-slayer'), 'bug-slayer must be removed in EN');
 
 T.toggleLang();
 assert.equal(T.lang, 'es');
@@ -387,6 +395,34 @@ assert.ok(desktop.includes(`<span class="is-today">${new Date().getDate()}</span
   for (let i = 0; i < 500; i += 1) avanzar(fast, 6);
   assert.equal(JSON.stringify(slow), JSON.stringify(fast), '1x and 3x give the same result');
   for (const k of ['energia', 'hambre', 'vejiga']) assert.ok(slow[k] >= 0 && slow[k] <= 100);
+
+  // Rent: once per midnight, partial rent without debt, 2-step vs 6-step parity, legacy save migration
+  const { validarEstado } = T.estudio;
+  let r = con({ dinero: 50, minutosTotales: 1439 });
+  avanzar(r, 1);
+  assert.equal(r.dinero, 20, 'Midnight charges $30 rent');
+  assert.equal(r.rentasPagadas, 1, 'Full rent increments rentasPagadas');
+  avanzar(r, 1439);
+  assert.equal(r.dinero, 20, 'Rent is not charged again before next midnight');
+  assert.equal(r.rentasPagadas, 1);
+
+  r = con({ dinero: 10, minutosTotales: 1439 });
+  avanzar(r, 1);
+  assert.equal(r.dinero, 0, 'Partial rent takes remaining money without debt');
+  assert.equal(r.rentasPagadas, 0, 'Partial rent does not increment rentasPagadas');
+
+  const vieja = validarEstado({
+    dinero: 42,
+    energia: 70,
+    hambre: 60,
+    vejiga: 50,
+    minutosTotales: 900,
+    accionActual: null,
+    entregaEn: null,
+  });
+  assert.ok(vieja && vieja.dinero === 42 && vieja.rentasPagadas === 0, 'Legacy save keeps money and defaults rentasPagadas to 0');
+  assert.equal(validarEstado({ ...vieja, rentasPagadas: -1 }), null, 'Negative rentasPagadas is invalid');
+  assert.equal(validarEstado({ ...vieja, rentasPagadas: 1.5 }), null, 'Non-integer rentasPagadas is invalid');
 }
 
 console.log('ALL TESTS PASSED');
