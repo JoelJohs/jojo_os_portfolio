@@ -1,52 +1,40 @@
-/* === Tiles (Liquid Crystal sutil en ventanas + Glass más profundo en Neovim) === */
+/* === Tiles: Hyprland windows. No title bars; blur only on Kitty and Zen, like window_rules.lua === */
 .tile {
   container: tile / inline-size;
   display: flex;
   flex-direction: column;
   min-height: 0;
   min-inline-size: 0;
-  border-radius: var(--radius-window);
+  border-radius: var(--radius-tile);
   border: var(--border-width) solid var(--border-inactive);
-  background: var(--tile-crystal);
-  backdrop-filter: var(--blur-crystal);
-  -webkit-backdrop-filter: var(--blur-crystal);
+  background: var(--surface);
   overflow: hidden;
   transition:
     border-color var(--dur-border) var(--ease-standard),
     background var(--dur-color) var(--ease-standard);
 }
-
-.tile:hover,
-.tile:focus-within,
 .tile.is-focused {
   border-color: var(--border-active);
 }
 
-/* Neovim en terminal: único tile con Liquid Glass selectivo */
-.tile-nvim {
-  background: var(--kitty-surface-inactive);
+.tile-zen {
+  background: var(--zen-chrome);
   backdrop-filter: var(--blur-shell);
   -webkit-backdrop-filter: var(--blur-shell);
 }
-.tile-nvim:hover,
-.tile-nvim:focus-within,
-.tile-nvim.is-focused {
-  background: var(--kitty-surface-active);
-}
 
-.tile-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--card-border);
-  flex-shrink: 0;
-}
-
-.tile-title {
+/* Kitty: window_padding_width 10, opacity 0.88 focused / 0.80 unfocused */
+.tile-kitty {
+  padding: 10px;
+  background: var(--kitty-surface-inactive);
+  backdrop-filter: var(--blur-shell);
+  -webkit-backdrop-filter: var(--blur-shell);
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--on-surface-variant);
+  line-height: 1.6;
+}
+.tile-kitty.is-focused {
+  background: var(--kitty-surface-active);
 }
 
 .tile-badge {
@@ -224,10 +212,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 10px;
+  padding: 8px;
   flex-shrink: 0;
-  background: var(--chrome-bar);
-  border-bottom: 1px solid var(--card-border);
 }
 
 .zen-nav,
@@ -246,8 +232,8 @@
   min-width: 0;
   height: var(--control-h);
   padding: 0 3px 0 10px;
-  border-radius: var(--radius-pill);
-  background: var(--input-bg);
+  border-radius: var(--radius-input);
+  background: var(--surface-low);
   border: 1px solid var(--card-border);
   color: var(--on-surface-variant);
   transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
@@ -322,7 +308,9 @@
   position: relative;
   display: flex;
   flex: 1;
+  gap: 8px;
   min-height: 0;
+  padding: 0 8px 8px;
 }
 
 .zen-sidebar {
@@ -331,10 +319,7 @@
   gap: 8px;
   width: 208px;
   flex-shrink: 0;
-  padding: 10px 8px;
   overflow-y: auto;
-  background: var(--chrome-panel);
-  border-right: 1px solid var(--card-border);
   animation: zen-side-enter var(--dur-spatial) var(--ease-decel);
 }
 .zen-sidebar[hidden] {
@@ -357,21 +342,20 @@
   gap: 8px;
   width: 100%;
   padding: 6px 8px;
-  border: 1px solid transparent;
-  border-radius: var(--radius-control);
+  border: 0;
+  border-radius: var(--radius-input);
   background: transparent;
   color: var(--on-surface);
   text-align: left;
   cursor: pointer;
-  transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+  transition: background var(--dur-fast), color var(--dur-fast);
 }
 .zen-tab:hover {
   background: var(--item-hover);
 }
 .zen-tab.is-active {
-  background: var(--tab-active-bg);
-  border-color: var(--card-border);
-  color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
 .zen-tab-favicon {
@@ -405,7 +389,7 @@
   color: var(--on-surface-variant);
 }
 .zen-tab.is-active .zen-tab-url {
-  color: color-mix(in srgb, var(--primary) 70%, var(--on-surface-variant));
+  color: inherit;
 }
 
 .zen-sidebar-foot {
@@ -413,41 +397,37 @@
   flex-direction: column;
   gap: 6px;
   margin-top: auto;
-  padding-top: 8px;
-  border-top: 1px solid var(--card-border);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.66rem;
   color: var(--on-surface-variant);
 }
 
 .zen-new-tab {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   width: 100%;
-  padding: 6px 8px;
-  border: 1px dashed var(--outline-variant);
-  border-radius: var(--radius-control);
+  padding: 8px;
+  border: 0;
+  border-radius: var(--radius-input);
   background: transparent;
   color: var(--on-surface-variant);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
   text-align: left;
   cursor: pointer;
-  transition: border-color var(--dur-fast), color var(--dur-fast), background var(--dur-fast);
+  transition: color var(--dur-fast), background var(--dur-fast);
 }
 .zen-new-tab svg {
   width: 13px;
   height: 13px;
 }
 .zen-new-tab:hover {
-  border-color: var(--primary);
-  color: var(--primary);
+  color: var(--on-surface);
   background: var(--item-hover);
 }
 
 @container tile (inline-size < 560px) {
-  .zen-compact-hide {
+  .zen-toolbar .zen-compact-hide {
     display: none;
   }
 }
@@ -458,6 +438,7 @@
     inset: 0 auto 0 0;
     z-index: 6;
     width: min(232px, 82%);
+    padding: 8px;
     background: color-mix(in srgb, var(--surface) 94%, transparent);
     backdrop-filter: var(--blur-shell);
     -webkit-backdrop-filter: var(--blur-shell);
@@ -468,12 +449,13 @@
 /* === Social Webpage inside Zen Browser (independent light/dark + subtle Liquid Crystal) === */
 .zen-viewport {
   padding: 0;
+  border-radius: var(--radius-tile);
   --page-bg: var(--surface);
   --page-card: var(--surface-low);
   --page-text: var(--on-surface);
   --page-muted: var(--on-surface-variant);
   --page-border: var(--card-border);
-  background: color-mix(in srgb, var(--page-bg) var(--crystal-opacity), transparent);
+  background: var(--page-bg);
   color: var(--page-text);
   transition: background var(--dur-color), color var(--dur-color);
 }
@@ -933,113 +915,89 @@
   }
 }
 
-/* === Neovim Stack Window === */
+/* === Neovim inside Kitty: one font size, square cells, no rounded chrome === */
 .nvim-tabline {
   display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 0 8px;
   flex-shrink: 0;
   background: var(--chrome-bar);
-  border-bottom: 1px solid var(--card-border);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  overflow-x: auto;
-  scrollbar-width: none;
+  overflow: hidden;
 }
-.nvim-tabline::-webkit-scrollbar {
-  display: none;
-}
-
 .nvim-buf {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px 5px;
-  border-bottom: 2px solid transparent;
+  padding: 0 1ch;
   color: var(--on-surface-variant);
   white-space: nowrap;
 }
 .nvim-buf.is-active {
-  color: var(--primary);
-  border-bottom-color: var(--primary);
-  background: var(--tab-active-bg);
-}
-.nvim-buf-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.7;
-}
-.nvim-buf-add {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  margin-left: 2px;
-  color: var(--on-surface-variant);
-  opacity: 0.7;
-}
-.nvim-buf-add svg {
-  width: 13px;
-  height: 13px;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-weight: 600;
 }
 
 .nvim-body {
-  padding: 10px 0 12px;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  line-height: 1.65;
-  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+/* Filler rows below the end of the buffer */
+.nvim-body::after {
+  content: "~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~\a~" / "";
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  white-space: pre;
+  color: var(--outline);
 }
 
 .nvim-code {
   margin: 0;
+  flex-shrink: 0;
   display: grid;
-  grid-template-columns: 34px 1fr;
-  column-gap: 12px;
-  row-gap: 1px;
-  white-space: pre-wrap;
-  word-break: break-word;
+  grid-template-columns: 3ch 1fr;
+  font: inherit;
 }
 .nvim-code > code {
   display: contents;
+  font: inherit;
 }
 
 .nvim-ln {
   color: var(--outline);
   text-align: right;
   user-select: none;
-  padding-right: 2px;
 }
 .nvim-ln.is-cursor {
   color: var(--primary);
 }
 
 .nvim-row {
-  display: block;
   min-width: 0;
-  padding-left: 6px;
-  border-left: 2px solid transparent;
+  min-height: 1lh;
+  padding-left: 1ch;
   white-space: pre-wrap;
   word-break: break-word;
 }
 .nvim-row.is-cursor {
   background: var(--item-hover);
-  border-left-color: var(--primary);
 }
 
-.nvim-cursor {
+/* NORMAL mode: block cursor over the first cell. Kitty blinks every 0.5s */
+.nvim-cursor,
+.term-cursor {
   display: inline-block;
-  width: 2px;
-  height: 1.05em;
-  margin-left: 1px;
-  vertical-align: -2px;
+  height: 1lh;
+  vertical-align: top;
   background: var(--primary);
-  animation: nvim-caret 1.1s steps(1) infinite;
+  animation: caret-blink 1s steps(1) infinite;
 }
-@keyframes nvim-caret {
+.nvim-cursor {
+  width: 1ch;
+  margin-right: -1ch;
+  opacity: 0.6;
+}
+.term-cursor {
+  width: 2px;
+}
+@keyframes caret-blink {
   50% { opacity: 0; }
 }
 
@@ -1050,227 +1008,143 @@
 
 /* === WIP Placeholder (WS 04 Game) === */
 .wip-box {
-  height: 100%;
   min-height: 180px;
-  display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
   gap: 8px;
   padding: 24px;
-  border-radius: var(--radius-card);
-  border: 1px dashed var(--outline-variant);
-  background: var(--surface-low);
 }
 
 .nvim-statusline {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 5px 12px;
-  border-top: 1px solid var(--card-border);
-  background: var(--chrome-bar);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--on-surface-variant);
+  gap: 1ch;
   flex-shrink: 0;
   overflow: hidden;
+  background: var(--chrome-bar);
+  color: var(--on-surface-variant);
+  white-space: nowrap;
 }
-
 .nvim-mode {
-  padding: 1px 7px;
-  border-radius: 5px;
+  padding: 0 1ch;
   background: var(--primary);
   color: var(--on-primary);
-  font-weight: 600;
+  font-weight: 700;
   flex-shrink: 0;
-}
-
-.nvim-branch,
-.nvim-file,
-.nvim-pos {
-  white-space: nowrap;
 }
 .nvim-branch {
   color: var(--secondary);
 }
-.nvim-file {
-  color: var(--on-surface);
-}
+.nvim-file,
 .nvim-pos {
   color: var(--on-surface);
-  opacity: 0.8;
 }
-
 .nvim-meta {
   margin-left: auto;
-  white-space: nowrap;
+}
+.nvim-meta:last-child {
+  padding-right: 1ch;
 }
 
-/* === Yazi TUI Links Window (Stack Bottom) === */
+/* === Yazi inside Kitty: cwd line, three columns split by │, status line === */
 .yazi-body {
   padding: 0;
-  font-family: var(--font-mono);
   overflow: hidden;
 }
-
 .yazi-tui {
   display: grid;
-  grid-template-columns: minmax(78px, 0.72fr) minmax(0, 1.4fr) minmax(0, 1.18fr);
+  grid-template-columns: minmax(8ch, 0.6fr) minmax(0, 1.4fr) minmax(0, 1.3fr);
+  grid-template-rows: auto minmax(0, 1fr);
   height: 100%;
-  min-height: 0;
 }
-
+.yazi-cwd {
+  grid-column: 1 / -1;
+  color: var(--primary);
+  font-weight: 700;
+}
 .yazi-pane {
   display: flex;
   flex-direction: column;
-  gap: 2px;
   min-width: 0;
   min-height: 0;
-  padding: 8px 9px;
   overflow: hidden;
-  border-right: 1px solid var(--card-border);
+  border-right: 1px solid var(--outline);
 }
 .yazi-pane:last-child {
   border-right: 0;
+  padding: 0 1ch;
+  overflow-y: auto;
 }
-
-.yazi-pane-head {
-  margin-bottom: 3px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--card-border);
-  font-size: 0.64rem;
-  letter-spacing: 0.03em;
-  color: var(--on-surface-variant);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.yazi-parent {
-  background: color-mix(in srgb, var(--surface-lowest) 30%, transparent);
-}
-
 .yazi-parent-item {
-  padding: 2px 5px;
-  border-radius: 4px;
-  font-size: 0.7rem;
-  color: var(--on-surface-variant);
+  padding: 0 1ch;
+  color: var(--secondary);
+  font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .yazi-parent-item.is-active {
-  color: var(--primary);
-  background: var(--tab-active-bg);
+  background: var(--surface-high);
 }
-
 .yazi-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
 }
-
 .yazi-row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
   width: 100%;
-  min-block-size: 27px;
-  padding: 4px 7px;
-  border: 1px solid transparent;
-  border-radius: 5px;
+  min-block-size: 24px;
+  align-items: center;
+  padding: 0 1ch;
+  border: 0;
   background: transparent;
   color: var(--on-surface);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font: inherit;
   text-decoration: none;
   text-align: left;
   cursor: pointer;
-  transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
-}
-.yazi-row:hover,
-.yazi-row:focus-visible {
-  background: var(--item-hover);
-  border-color: var(--card-border);
 }
 .yazi-row.is-selected {
-  background: var(--tab-active-bg);
-  border-color: color-mix(in srgb, var(--primary) 38%, transparent);
+  background: var(--surface-high);
   color: var(--primary);
+  font-weight: 700;
 }
-.yazi-row.is-selected .yazi-meta {
-  color: var(--primary);
-  opacity: 0.9;
+.yazi-row:focus-visible {
+  outline-offset: -2px;
 }
-
 .yazi-name {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 1ch;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
-.yazi-name svg {
+.yazi-name svg,
+.yazi-preview-head svg {
   width: 13px;
   height: 13px;
   flex-shrink: 0;
 }
-
-.yazi-meta {
-  font-size: 0.66rem;
-  color: var(--on-surface-variant);
-  white-space: nowrap;
-  flex-shrink: 0;
+.yazi-name span,
+.yazi-preview-head span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-
-.yazi-current .yazi-meta {
+.yazi-meta {
   display: none;
 }
-
-.yazi-preview {
-  gap: 6px;
-  overflow-y: auto;
-}
-
 .yazi-preview-head {
   display: flex;
   align-items: center;
-  gap: 7px;
-  min-width: 0;
-  font-size: 0.72rem;
-  color: var(--on-surface);
-}
-.yazi-preview-head svg {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
+  gap: 1ch;
   color: var(--primary);
-}
-.yazi-preview-head span {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.yazi-preview-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
 }
 .yazi-preview-meta span {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 0.64rem;
+  gap: 1ch;
 }
 .yazi-preview-meta b {
   font-weight: 400;
@@ -1278,26 +1152,13 @@
 }
 .yazi-preview-meta em {
   font-style: normal;
-  color: var(--on-surface);
-  text-align: right;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 .yazi-preview-note {
-  margin: 0;
-  padding-top: 6px;
-  border-top: 1px solid var(--card-border);
-  font-size: 0.62rem;
-  line-height: 1.5;
+  margin: 1lh 0 0;
   color: var(--on-surface-variant);
-}
-
-.yazi-hints {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 @container tile (inline-size < 460px) {
@@ -1308,7 +1169,6 @@
     display: none;
   }
 }
-
 @container tile (inline-size < 340px) {
   .yazi-tui {
     grid-template-columns: minmax(0, 1fr);
@@ -1316,9 +1176,33 @@
   .yazi-preview {
     display: none;
   }
-  .yazi-hints {
-    display: none;
-  }
+}
+
+/* === Fish + Starship inside Kitty (achievements) === */
+.term-body {
+  padding: 0;
+}
+.term-prompt {
+  display: flex;
+  gap: 1ch;
+  margin-top: 1lh;
+}
+.term-prompt:first-child {
+  margin-top: 0;
+}
+.term-prompt > * {
+  padding: 0 1.5ch;
+  border-radius: var(--radius-pill);
+  background: var(--surface-high);
+  font-weight: 700;
+}
+.term-prompt b {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.term-out {
+  margin: 0 0 1lh;
+  color: var(--on-surface-variant);
 }
 
 /* === Twili Wallpaper Picker Modal (Skewed Strips) === */
@@ -1457,25 +1341,46 @@
 .twili-float {
   width: min(600px, calc(100dvw - 24px));
   padding: 0;
-  border-radius: var(--radius-window);
-  border: 1px solid var(--border-active);
+  border-radius: var(--radius-tile);
+  border: var(--border-width) solid var(--border-active);
   background: var(--surface);
   color: var(--on-surface);
-  box-shadow: 0 18px 40px color-mix(in srgb, var(--scrim) 45%, transparent);
+  box-shadow: var(--shadow-float);
   overflow: hidden;
 }
 .twili-float[open] {
   display: flex;
   flex-direction: column;
   max-height: min(82dvh, 640px);
+  animation: window-popin 420ms var(--ease-decel);
+}
+/* Hyprland windowsIn: popin 80% */
+@keyframes window-popin {
+  from { opacity: 0; transform: scale(0.8); }
 }
 .twili-float:focus {
   outline: none;
 }
-.float-head-right {
-  display: inline-flex;
+/* Libadwaita-style header: centered title, round close button on the right */
+.float-head {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  padding: 8px;
+  flex-shrink: 0;
+}
+.float-title {
+  grid-column: 2;
+  overflow: hidden;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.float-head .icon-btn {
+  background: var(--surface-high);
 }
 .float-body {
   padding: 20px;
@@ -1485,28 +1390,43 @@
 /* === Obsidian Vault Layout (WS 02 Master, scales to many projects) === */
 .obs-shell {
   display: grid;
-  grid-template-columns: 196px 1fr;
+  grid-template-columns: 40px 196px 1fr;
   flex: 1;
   min-height: 0;
+}
+
+.obs-ribbon,
+.obs-sidebar-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--on-surface-variant);
+}
+.obs-ribbon {
+  flex-direction: column;
+  padding-top: 12px;
+  background: var(--surface-low);
+  border-right: 1px solid var(--card-border);
+}
+.obs-ribbon svg,
+.obs-sidebar-head svg,
+.obs-new-tab svg {
+  width: 16px;
+  height: 16px;
 }
 
 .obs-sidebar {
   display: flex;
   flex-direction: column;
-  background: var(--chrome-panel);
+  background: var(--surface-low);
   border-right: 1px solid var(--card-border);
   min-height: 0;
 }
 
 .obs-sidebar-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--card-border);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--on-surface-variant);
+  height: 40px;
+  padding: 0 14px;
+  flex-shrink: 0;
 }
 
 .obs-tree {
@@ -1559,6 +1479,7 @@
 }
 
 .obs-main {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -1568,66 +1489,68 @@
 .obs-tabbar {
   display: flex;
   align-items: center;
-  padding: 6px 10px 0;
-  background: var(--chrome-bar);
+  gap: 8px;
+  height: 40px;
+  padding: 6px 8px 0;
+  background: var(--surface-low);
   border-bottom: 1px solid var(--card-border);
   flex-shrink: 0;
+  color: var(--on-surface-variant);
 }
 
 .obs-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 8px 8px 0 0;
-  background: var(--tab-active-bg);
+  align-self: stretch;
+  min-width: 150px;
+  padding: 7px 12px;
+  margin-bottom: -1px;
   border: 1px solid var(--card-border);
   border-bottom: 0;
-  font-size: 0.78rem;
-  color: var(--primary);
-  margin-bottom: -1px;
+  border-radius: 8px 8px 0 0;
+  background: var(--surface);
+  font-size: 0.8rem;
+  color: var(--on-surface);
 }
 
 .obs-breadcrumb {
-  padding: 8px 20px;
+  padding: 10px 20px;
   text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   color: var(--on-surface-variant);
-  border-bottom: 1px solid color-mix(in srgb, var(--card-border) 50%, transparent);
   flex-shrink: 0;
 }
 
 .obs-doc {
   max-width: 66ch;
   margin: 0 auto;
-  padding: 4px 8px 16px;
+  padding: 4px 8px 32px;
 }
 
 .obs-statusbar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
   display: flex;
-  justify-content: flex-end;
   gap: 14px;
-  padding: 5px 14px;
-  border-top: 1px solid var(--card-border);
-  background: var(--chrome-bar);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
+  padding: 4px 12px;
+  border: 1px solid var(--card-border);
+  border-width: 1px 0 0 1px;
+  border-radius: 8px 0 0 0;
+  background: var(--surface-low);
+  font-size: 0.72rem;
   color: var(--on-surface-variant);
-  flex-shrink: 0;
 }
 
+.obs-props-title {
+  margin: 18px 0 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
 .obs-props {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: minmax(80px, auto) 1fr;
   gap: 6px 14px;
-  padding: 12px 14px;
-  margin: 12px 0 18px;
-  border-radius: var(--radius-input);
-  background: var(--surface-low);
-  border: 1px solid var(--card-border);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
+  margin: 0 0 18px;
+  font-size: 0.82rem;
 }
 .obs-prop-key {
   color: var(--on-surface-variant);
@@ -1657,6 +1580,10 @@
 @container tile (inline-size < 560px) {
   .obs-shell {
     grid-template-columns: 1fr;
+  }
+  .obs-ribbon,
+  .obs-sidebar-head {
+    display: none;
   }
   .obs-sidebar {
     border-right: 0;
@@ -1699,26 +1626,25 @@
   border-bottom: 1px solid var(--card-border);
 }
 
-.app-bar-label {
-  display: inline-flex;
+/* GTK headerbar (Foliate, Lutris): centered title, taller, no border */
+.app-headerbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  min-height: 47px;
+}
+.app-headerbar > :last-child {
+  justify-self: end;
+}
+.app-headerbar-title {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 7px;
-  min-width: 0;
-  color: var(--on-surface-variant);
-  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.25;
+}
+.app-headerbar-title span {
   font-size: 0.7rem;
-  white-space: nowrap;
-}
-.app-bar-label svg {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-  color: var(--primary);
-}
-
-.app-bar-spacer {
-  flex: 1;
-  min-width: 0;
+  color: var(--on-surface-variant);
 }
 
 .app-group {
@@ -1775,11 +1701,8 @@
   min-width: 0;
   height: var(--control-h);
   padding: 0 4px;
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-control);
-  background: var(--input-bg);
   color: var(--on-surface-variant);
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   overflow: hidden;
 }
 .app-crumb-home {
@@ -1811,7 +1734,6 @@
   background: transparent;
   color: var(--on-surface-variant);
   font: inherit;
-  font-size: 0.74rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1900,6 +1822,12 @@ button.app-crumb:hover {
   background: var(--chrome-panel);
   border-right: 1px solid var(--card-border);
 }
+.app-side-title {
+  padding: 2px 8px 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
 .app-place {
   display: flex;
   align-items: center;
@@ -1949,8 +1877,7 @@ button.app-crumb:hover {
   border-top: 1px solid var(--card-border);
   background: var(--chrome-bar);
   color: var(--on-surface-variant);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.74rem;
 }
 
 /* --- Archivos (Dolphin) --- */
@@ -2482,6 +2409,9 @@ button.app-crumb:hover {
     border-right: 0;
     border-bottom: 1px solid var(--card-border);
   }
+  .app-side-title {
+    display: none;
+  }
   .app-place {
     width: auto;
     white-space: nowrap;
@@ -2542,31 +2472,23 @@ button.app-crumb:hover {
 }
 
 /* === Achievements === */
-.click-card-title {
-  font-weight: 600;
-  font-size: 0.98rem;
-}
-.click-card-sub {
-  font-size: 0.84rem;
-  color: var(--on-surface-variant);
-  line-height: 1.45;
-}
 .ach-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 .ach-item {
-  padding: 10px 12px;
-  border-radius: var(--radius-input);
-  border: 1px solid var(--card-border);
-  background: var(--surface-low);
-  opacity: 0.55;
+  display: flex;
+  gap: 1ch;
+  margin-bottom: 0.5lh;
+  color: var(--on-surface-variant);
 }
-.ach-item.is-unlocked {
-  opacity: 1;
-  border-color: var(--primary);
-  background: var(--tab-active-bg);
+.ach-item > span {
+  flex: 0 0 3ch;
+}
+.ach-item.is-unlocked > span,
+.ach-item.is-unlocked b {
+  color: var(--primary);
 }
 
 /* === Desktop Workspace (Transparent + Linux Glass Widgets) === */

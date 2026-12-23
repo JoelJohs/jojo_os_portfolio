@@ -37,7 +37,6 @@
   const APP_ICON = {
     back: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg>',
     forward: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>',
-    up: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3m0 0L4 7m4-4 4 4"/></svg>',
     home: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5 8 2.5l5.5 5v6h-4v-4h-3v4h-4z"/></svg>',
     grid: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.2" y="2.2" width="4.8" height="4.8" rx=".8"/><rect x="9" y="2.2" width="4.8" height="4.8" rx=".8"/><rect x="2.2" y="9" width="4.8" height="4.8" rx=".8"/><rect x="9" y="9" width="4.8" height="4.8" rx=".8"/></svg>',
     details: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 3.5h11M2.5 6.5h11M2.5 9.5h11M2.5 12.5h11"/></svg>',
@@ -362,7 +361,7 @@
       .map(
         (l, i) => `<span class="nvim-ln${i === cursorLine ? ' is-cursor' : ''}">${i + 1}</span><span class="nvim-row${
           i === cursorLine ? ' is-cursor' : ''
-        }">${l}${i === cursorLine ? '<span class="nvim-cursor" aria-hidden="true"></span>' : ''}</span>`
+        }">${i === cursorLine ? '<span class="nvim-cursor" aria-hidden="true"></span>' : ''}${l}</span>`
       )
       .join('')}</code></pre>`;
   }
@@ -487,15 +486,13 @@
 
     return `
       <div class="yazi-tui">
+        <div class="yazi-cwd">~/links</div>
         <aside class="yazi-pane yazi-parent" aria-hidden="true">
-          <span class="yazi-pane-head">~</span>
-          <span class="yazi-parent-item">..</span>
           <span class="yazi-parent-item">projects</span>
           <span class="yazi-parent-item">assets</span>
           <span class="yazi-parent-item is-active">links</span>
         </aside>
         <div class="yazi-pane yazi-current">
-          <div class="yazi-pane-head">~/links</div>
           <ul class="yazi-list" role="list">${items.map(row).join('')}</ul>
         </div>
         <aside class="yazi-pane yazi-preview" data-yazi-preview aria-live="polite">
@@ -514,11 +511,6 @@
     return `
       <div class="workspace-grid">
         <section class="tile tile-master tile-zen is-focused" data-tile="master" aria-label="${t('Zen Browser — Perfil', 'Zen Browser — Profile')}">
-          <div class="tile-head">
-            <span class="tile-title">zen — twili.dev/@joeljohs</span>
-            <span class="tile-badge">WS 01 · ZEN</span>
-          </div>
-
           <div class="zen-toolbar" role="toolbar" aria-label="${t('Barra de navegación de Zen Browser', 'Zen Browser navigation bar')}">
             <div class="zen-nav">
               <button type="button" class="app-btn" data-zen-sidebar-toggle aria-expanded="${String(
@@ -546,7 +538,7 @@
               <button type="button" class="zen-avatar-btn zen-compact-hide" data-open-avatar aria-label="${t('Ampliar foto de perfil', 'Expand profile photo')}"><img src="${esc(
                 Twili.PROFILE.avatar
               )}" alt="" width="22" height="22"></button>
-              <button type="button" class="app-btn" aria-label="${t('Menú de Zen', 'Zen menu')}" title="${t('Menú de Zen', 'Zen menu')}" data-demo-toast="Zen 1.11 · Firefox 134">${APP_ICON.menu}</button>
+              <button type="button" class="app-btn" aria-label="${t('Menú de Zen', 'Zen menu')}" title="${t('Menú de Zen', 'Zen menu')}" data-demo-toast="Zen 1.27.1b">${APP_ICON.menu}</button>
             </div>
           </div>
 
@@ -573,37 +565,27 @@
         </section>
 
         <div class="stack-col">
-          <section class="tile tile-nvim" data-tile="nvim" aria-label="${t('Stack técnico en Neovim', 'Tech stack in Neovim')}">
-            <div class="tile-head">
-              <span class="tile-title">nvim — ~/twili/stack.ts</span>
-              <span class="tile-badge">GLASS · NVIM</span>
-            </div>
+          <section class="tile tile-kitty" data-tile="nvim" aria-label="${t('Stack técnico en Neovim', 'Tech stack in Neovim')}">
             <div class="nvim-tabline" aria-hidden="true">
-              <span class="nvim-buf is-active">stack.ts <span class="nvim-buf-dot"></span></span>
+              <span class="nvim-buf is-active">stack.ts ●</span>
               <span class="nvim-buf">README.md</span>
-              <span class="nvim-buf-add">${APP_ICON.plus}</span>
             </div>
             <div class="tile-body nvim-body">${renderNeovimStack()}</div>
             <div class="nvim-statusline" aria-hidden="true">
               <span class="nvim-mode">NORMAL</span>
               <span class="nvim-branch"> main</span>
               <span class="nvim-file">stack.ts</span>
-              <span class="nvim-pos">8:24</span>
+              <span class="nvim-pos">9:1</span>
               <span class="nvim-meta">utf-8 · ts</span>
             </div>
           </section>
 
-          <aside class="tile tile-yazi" data-tile="summary" aria-label="${t('Yazi — CV y enlaces rápidos', 'Yazi — CV and quick links')}" data-yazi-current="cv">
-            <div class="tile-head">
-              <span class="tile-title">yazi — ~/links</span>
-              <span class="tile-badge">TUI</span>
-            </div>
+          <aside class="tile tile-kitty" data-tile="summary" aria-label="${t('Yazi — CV y enlaces rápidos', 'Yazi — CV and quick links')}" data-yazi-current="cv">
             <div class="tile-body yazi-body">${renderYaziLinks()}</div>
-            <div class="nvim-statusline yazi-status" aria-hidden="true">
-              <span class="nvim-mode">YAZI</span>
-              <span class="nvim-file">~/links</span>
-              <span class="yazi-hints">${t('Tab mover · ⏎ abrir', 'Tab move · ⏎ open')}</span>
-              <span class="nvim-meta"><span data-yazi-pos>1</span>/5</span>
+            <div class="nvim-statusline" aria-hidden="true">
+              <span class="nvim-mode">NOR</span>
+              <span class="nvim-meta">-rw-r--r--</span>
+              <span class="nvim-mode"><span data-yazi-pos>1</span>/5</span>
             </div>
           </aside>
         </div>
@@ -629,6 +611,7 @@
     return `
       <h1 class="hero-name">${esc(p.title)}</h1>
       <p class="hero-role">${esc(p.tagline)}</p>
+      <h2 class="obs-props-title">${t('Propiedades', 'Properties')}</h2>
       <div class="obs-props">
         <span class="obs-prop-key">${t('estado', 'status')}</span><span class="obs-prop-val">${esc(p.status)}</span>
         <span class="obs-prop-key">stack</span><span class="obs-prop-val">${esc(p.stack.join(' · '))}</span>
@@ -655,9 +638,10 @@
       <div class="workspace-grid">
         <section class="tile is-focused" data-tile="obsidian" aria-label="${t('Obsidian — Proyectos terminados', 'Obsidian — Completed projects')}">
           <div class="obs-shell">
+            <div class="obs-ribbon" aria-hidden="true">${APP_ICON.panel}${APP_ICON.search}${APP_ICON.grid}${APP_ICON.book}</div>
             <aside class="obs-sidebar" aria-label="${t('Explorador de archivos de Obsidian', 'Obsidian file explorer')}">
-              <div class="obs-sidebar-head">
-                ${ICON.file}<span>${t('Explorador', 'Explorer')}</span>
+              <div class="obs-sidebar-head" aria-hidden="true">
+                ${ICON.file}${APP_ICON.search}${APP_ICON.star}
               </div>
               <div class="obs-tree" aria-label="${t('Notas de proyectos', 'Project notes')}">
                 <div class="obs-folder">▾ ${t('proyectos', 'projects')}</div>
@@ -673,9 +657,10 @@
 
             <div class="obs-main">
               <div class="obs-tabbar">
-                <span class="obs-tab" id="obs-tab-name">${esc(p.title)}.md</span>
+                <span class="obs-tab" id="obs-tab-name">${esc(p.title)}</span>
+                <span class="obs-new-tab" aria-hidden="true">${APP_ICON.plus}</span>
               </div>
-              <div class="obs-breadcrumb" id="obs-breadcrumb">home / jojo / ${t('proyectos', 'projects')} / ${esc(p.title)}</div>
+              <div class="obs-breadcrumb" id="obs-breadcrumb">${t('proyectos', 'projects')} / ${esc(p.title)}</div>
               <div class="tile-body">
                 <div class="obs-doc" id="obs-note">${renderObsidianNote(p)}</div>
               </div>
@@ -687,15 +672,10 @@
           </div>
         </section>
 
-        <section class="tile tile-nvim" data-tile="wip" aria-label="${t('Neovim — Proyectos en desarrollo', 'Neovim — Work in progress')}">
-          <div class="tile-head">
-            <span class="tile-title">nvim — ~/wip/README.md</span>
-            <span class="tile-badge">GLASS · WIP</span>
-          </div>
+        <section class="tile tile-kitty" data-tile="wip" aria-label="${t('Neovim — Proyectos en desarrollo', 'Neovim — Work in progress')}">
           <div class="nvim-tabline" aria-hidden="true">
-            <span class="nvim-buf is-active">README.md <span class="nvim-buf-dot"></span></span>
+            <span class="nvim-buf is-active">README.md ●</span>
             <span class="nvim-buf">stack.ts</span>
-            <span class="nvim-buf-add">${APP_ICON.plus}</span>
           </div>
           <div class="tile-body nvim-body">${renderNeovimWip()}</div>
           <div class="nvim-statusline" aria-hidden="true">
@@ -709,6 +689,15 @@
       </div>
     `;
   }
+
+  const appPlace = (app, label, icon, active = false) => `
+      <button type="button" class="app-place${active ? ' is-active' : ''}" ${
+        active
+          ? 'aria-current="page"'
+          : `data-demo-toast="${app}: ${esc(label)} ${t('no disponible aquí', 'not available here')}"`
+      }>
+        ${icon}<span>${esc(label)}</span>
+      </button>`;
 
   function renderWsLibrary() {
     const { BOOKS, CERTIFICATIONS, PROFILE } = Twili;
@@ -757,28 +746,17 @@
         : `<button type="button" class="dolphin-file" data-inspect-cert="${esc(f.certId)}" ${filter} title="${t('Abrir', 'Open')} ${esc(f.name)}">${content}</button>`;
     };
 
-    const place = (label, icon, active = false) => `
-      <button type="button" class="app-place${active ? ' is-active' : ''}" ${
-        active
-          ? 'aria-current="page"'
-          : `data-demo-toast="Dolphin: ${esc(label)} ${t('no disponible aquí', 'not available here')}"`
-      }>
-        ${icon}<span>${esc(label)}</span>
-      </button>`;
-
     return `
       <div class="workspace-grid library-grid">
         <section class="tile tile-app dolphin-app is-focused" data-tile="certs" aria-label="${t('Dolphin — Certificados', 'Dolphin — Certificates')}">
-          <div class="tile-head">
-            <span class="tile-title">dolphin — ~/${t('certificados', 'certificates')}</span>
-            <span class="tile-badge" data-dolphin-count>${files.length} ${files.length === 1 ? t('elemento', 'item') : t('elementos', 'items')}</span>
-          </div>
-
           <div class="app-bar" role="toolbar" aria-label="${t('Barra de herramientas de Dolphin', 'Dolphin toolbar')}">
             <div class="app-group">
               <button type="button" class="app-btn" aria-label="${t('Atrás', 'Back')}" title="${t('Atrás', 'Back')}" disabled>${APP_ICON.back}</button>
               <button type="button" class="app-btn" aria-label="${t('Adelante', 'Forward')}" title="${t('Adelante', 'Forward')}" disabled>${APP_ICON.forward}</button>
-              <button type="button" class="app-btn" aria-label="${t('Subir un nivel', 'Up one level')}" title="${t('Subir un nivel', 'Up one level')}" data-demo-toast="${t('Dolphin: ya estás en ~/certificados', 'Dolphin: already in ~/certificates')}">${APP_ICON.up}</button>
+            </div>
+            <div class="app-group">
+              <button type="button" class="app-btn" data-dolphin-view="icons" aria-pressed="true" aria-label="${t('Vista de iconos', 'Icon view')}" title="${t('Vista de iconos', 'Icon view')}">${APP_ICON.grid}</button>
+              <button type="button" class="app-btn" data-dolphin-view="details" aria-pressed="false" aria-label="${t('Vista de detalles', 'Details view')}" title="${t('Vista de detalles', 'Details view')}">${APP_ICON.details}</button>
             </div>
 
             <nav class="app-crumbs" aria-label="${t('Ruta actual', 'Current path')}">
@@ -795,17 +773,17 @@
             </label>
 
             <div class="app-group">
-              <button type="button" class="app-btn" data-dolphin-view="icons" aria-pressed="true" aria-label="${t('Vista de iconos', 'Icon view')}" title="${t('Vista de iconos', 'Icon view')}">${APP_ICON.grid}</button>
-              <button type="button" class="app-btn" data-dolphin-view="details" aria-pressed="false" aria-label="${t('Vista de detalles', 'Details view')}" title="${t('Vista de detalles', 'Details view')}">${APP_ICON.details}</button>
               <button type="button" class="app-btn" data-dolphin-search-toggle aria-pressed="false" aria-label="${t('Buscar archivos', 'Search files')}" title="${t('Buscar archivos', 'Search files')}">${APP_ICON.search}</button>
+              <button type="button" class="app-btn" aria-label="${t('Menú de Dolphin', 'Dolphin menu')}" title="${t('Menú de Dolphin', 'Dolphin menu')}" data-demo-toast="Dolphin 26.12.0">${APP_ICON.menu}</button>
             </div>
           </div>
 
           <div class="app-main">
             <nav class="app-side" aria-label="${t('Lugares de Dolphin', 'Dolphin places')}">
-              ${place(t('Carpeta personal', 'Home'), APP_ICON.home)}
-              ${place(t('Certificados', 'Certificates'), APP_ICON.star, true)}
-              ${place(t('Papelera', 'Trash'), APP_ICON.trash)}
+              <span class="app-side-title">${t('Lugares', 'Places')}</span>
+              ${appPlace('Dolphin', t('Carpeta personal', 'Home'), APP_ICON.home)}
+              ${appPlace('Dolphin', t('Certificados', 'Certificates'), APP_ICON.star, true)}
+              ${appPlace('Dolphin', t('Papelera', 'Trash'), APP_ICON.trash)}
             </nav>
 
             <div class="app-content">
@@ -821,21 +799,16 @@
 
           <div class="app-foot">
             <span data-dolphin-status data-total-size="${esc(totalSize)}" aria-live="polite">${filesLabel} · ${esc(totalSize)}</span>
-            <span>${t('Ordenado por nombre', 'Sorted by name')}</span>
           </div>
         </section>
 
         <aside class="tile tile-app foliate-app" data-tile="books" aria-label="${t('Foliate — Biblioteca', 'Foliate — Library')}">
-          <div class="tile-head">
-            <span class="tile-title">foliate — ${t('biblioteca', 'library')}</span>
-            <span class="tile-badge" data-foliate-count>${BOOKS.length} ${t('libros', 'books')}</span>
-          </div>
-
-          <div class="app-bar" role="toolbar" aria-label="${t('Barra de herramientas de Foliate', 'Foliate toolbar')}">
-            <span class="app-bar-label">${APP_ICON.book} ${t('Biblioteca', 'Library')}</span>
-            <span class="app-bar-spacer"></span>
+          <div class="app-bar app-headerbar" role="toolbar" aria-label="${t('Barra de herramientas de Foliate', 'Foliate toolbar')}">
             <div class="app-group">
               <button type="button" class="app-btn" data-foliate-search-toggle aria-pressed="false" aria-label="${t('Buscar en la biblioteca', 'Search library')}" title="${t('Buscar', 'Search')}">${APP_ICON.search}</button>
+            </div>
+            <div class="app-headerbar-title"><strong>${t('Biblioteca', 'Library')}</strong><span data-foliate-count>${BOOKS.length} ${t('libros', 'books')}</span></div>
+            <div class="app-group">
               <button type="button" class="app-btn" data-foliate-view="grid" aria-pressed="true" aria-label="${t('Vista de cuadrícula', 'Grid view')}" title="${t('Vista de cuadrícula', 'Grid view')}">${APP_ICON.grid}</button>
               <button type="button" class="app-btn" data-foliate-view="list" aria-pressed="false" aria-label="${t('Vista de lista', 'List view')}" title="${t('Vista de lista', 'List view')}">${APP_ICON.details}</button>
             </div>
@@ -869,10 +842,6 @@
             <div class="foliate-empty" hidden>${t('Sin resultados.', 'No results.')}</div>
           </div>
 
-          <div class="app-foot">
-            <span>EPUB · ${BOOKS.length} ${t('elementos', 'items')}</span>
-            <span>${t('Ordenado por recientes', 'Sorted by recent')}</span>
-          </div>
         </aside>
       </div>
     `;
@@ -885,12 +854,19 @@
     return `
       <div class="workspace-grid">
         <section class="tile is-focused" data-tile="rpg" aria-label="${t('Lutris — Bajo construcción', 'Lutris — Under construction')}">
-          <div class="tile-head">
-            <span class="tile-title">lutris — arcade</span>
-            <span class="tile-badge">WS 04 · WIP</span>
+          <div class="app-bar app-headerbar" aria-hidden="true">
+            <div class="app-group"><span class="app-btn">${APP_ICON.plus}</span><span class="app-btn">${APP_ICON.search}</span></div>
+            <div class="app-headerbar-title"><strong>Lutris</strong></div>
+            <div class="app-group"><span class="app-btn">${APP_ICON.grid}</span><span class="app-btn">${APP_ICON.menu}</span></div>
           </div>
-          <div class="tile-body">
-            <div class="wip-box">
+          <div class="app-main">
+            <nav class="app-side" aria-label="${t('Biblioteca de Lutris', 'Lutris library')}">
+              <span class="app-side-title">${t('Biblioteca', 'Library')}</span>
+              ${appPlace('Lutris', t('Juegos', 'Games'), APP_ICON.grid, true)}
+              ${appPlace('Lutris', t('Recientes', 'Recent'), APP_ICON.reload)}
+              ${appPlace('Lutris', t('Favoritos', 'Favorites'), APP_ICON.star)}
+            </nav>
+            <div class="app-content wip-box">
               <h1 class="hero-name" style="font-size:1.25rem">${t('Bajo construcción', 'Under construction')}</h1>
               <p class="hero-summary" style="margin:0;max-width:42ch">
                 ${t(
@@ -902,22 +878,23 @@
           </div>
         </section>
 
-        <aside class="tile" data-tile="achievements" aria-label="${t('Logros desbloqueados', 'Unlocked achievements')}">
-          <div class="tile-head">
-            <span class="tile-title">~/twili/${t('logros', 'achievements')}</span>
-            <span class="tile-badge">${unlocked.size}/${ACHIEVEMENTS.length}</span>
-          </div>
-          <div class="tile-body">
-            <div class="ach-list">
+        <aside class="tile tile-kitty" data-tile="achievements" aria-label="${t('Logros desbloqueados', 'Unlocked achievements')}">
+          <div class="tile-body term-body">
+            <div class="term-prompt" aria-hidden="true"><b>jojo</b><span>~/twili</span></div>
+            <div aria-hidden="true"><span class="tok-key">❯</span> twili ${t('logros', 'achievements')}</div>
+            <p class="term-out">${unlocked.size}/${ACHIEVEMENTS.length} ${t('desbloqueados', 'unlocked')}</p>
+            <ul class="ach-list" role="list">
               ${ACHIEVEMENTS.map((a) => {
                 const ok = unlocked.has(a.id);
                 return `
-                  <div class="ach-item ${ok ? 'is-unlocked' : ''}">
-                    <div class="click-card-title">${ok ? '🏆' : '🔒'} ${esc(a.title)}</div>
-                    <div class="click-card-sub">${esc(a.desc)}</div>
-                  </div>`;
+                  <li class="ach-item ${ok ? 'is-unlocked' : ''}">
+                    <span aria-hidden="true">${ok ? '[✓]' : '[ ]'}</span>
+                    <div><b>${esc(a.title)}</b><span class="sr-only"> (${ok ? t('desbloqueado', 'unlocked') : t('bloqueado', 'locked')})</span><br>${esc(a.desc)}</div>
+                  </li>`;
               }).join('')}
-            </div>
+            </ul>
+            <div class="term-prompt" aria-hidden="true"><b>jojo</b><span>~/twili</span></div>
+            <div aria-hidden="true"><span class="tok-key">❯</span> <span class="term-cursor"></span></div>
           </div>
         </aside>
       </div>
@@ -1007,8 +984,6 @@
       item.hidden = !match;
       if (match) shown += 1;
     }
-    const count = app.querySelector('[data-dolphin-count]');
-    if (count) count.textContent = `${shown} ${shown === 1 ? t('elemento', 'item') : t('elementos', 'items')}`;
     const status = app.querySelector('[data-dolphin-status]');
     const totalSize = status?.dataset.totalSize || '';
     const allLabel = `${items.length} ${items.length === 1 ? t('archivo', 'file') : t('archivos', 'files')}`;
@@ -1169,8 +1144,8 @@
         const tabEl = document.getElementById('obs-tab-name');
         const bcEl = document.getElementById('obs-breadcrumb');
         const stEl = document.getElementById('obs-status');
-        if (tabEl) tabEl.textContent = `${p.title}.md`;
-        if (bcEl) bcEl.textContent = `home / jojo / ${t('proyectos', 'projects')} / ${p.title}`;
+        if (tabEl) tabEl.textContent = p.title;
+        if (bcEl) bcEl.textContent = `${t('proyectos', 'projects')} / ${p.title}`;
         if (stEl) stEl.innerHTML = `<span>${p.links.length} ${t('enlaces', 'links')}</span><span>${wordCount(p)} ${t('palabras', 'words')}</span>`;
         stage.querySelectorAll('.obs-file').forEach((b) => {
           if (b.dataset.obsProject === activeProjectId) b.setAttribute('aria-current', 'true');
@@ -1257,6 +1232,8 @@
     });
 
     stage.addEventListener('mouseover', (e) => {
+      const tile = e.target.closest('.tile');
+      if (tile) focusTile(tile);
       const row = e.target.closest('.yazi-row');
       if (row) updateYaziPreview(row);
     });

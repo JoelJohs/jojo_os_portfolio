@@ -172,6 +172,12 @@ assert.ok(els['launcher-list'].children.length >= 10);
 assert.equal(els['launcher-list'].children[0].attrs.role, 'presentation');
 assert.ok(els['notif-list'].children.length >= 4);
 
+// Hyprland draws no title bars on tiled windows
+for (const ws of T.WORKSPACES) {
+  T.setWorkspace(ws.id);
+  assert.ok(!els['workspace-stage'].innerHTML.includes('tile-head'));
+}
+
 // 5. Key UI assertions across workspaces
 T.setWorkspace('home');
 assert.ok(els['workspace-stage'].innerHTML.includes('data-toggle-page-theme'));
@@ -188,11 +194,11 @@ T.setWorkspace('projects');
 assert.equal(T.PROJECTS.length, 2);
 assert.ok(els['workspace-stage'].innerHTML.includes('Obsidian Vault'));
 assert.ok(els['workspace-stage'].innerHTML.includes('https://youtu.be/n2SL2EVgVLw'));
-assert.ok(els['workspace-stage'].innerHTML.includes('nvim — ~/wip/README.md'));
+assert.ok(els['workspace-stage'].innerHTML.includes('Neovim — Proyectos en desarrollo'));
 
 T.setWorkspace('library');
-assert.ok(els['workspace-stage'].innerHTML.includes('dolphin — ~/certificados'));
-assert.ok(els['workspace-stage'].innerHTML.includes('foliate — biblioteca'));
+assert.ok(els['workspace-stage'].innerHTML.includes('Dolphin — Certificados'));
+assert.ok(els['workspace-stage'].innerHTML.includes('Foliate — Biblioteca'));
 assert.ok(els['workspace-stage'].innerHTML.includes('Think Like a Programmer'));
 assert.ok(els['workspace-stage'].innerHTML.includes('Dive Into Design Patterns'));
 assert.ok(els['workspace-stage'].innerHTML.includes('app-bar'));

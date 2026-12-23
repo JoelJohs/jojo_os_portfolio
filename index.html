@@ -22,7 +22,8 @@
   </script>
   <title>Joel Hernández — Twili Portfolio</title>
   <meta name="description" content="Portafolio de Joel Josafat Hernández Saucedo, desarrollador backend y full-stack. Interfaz inspirada en Twili y Hyprland.">
-  <link rel="icon" href="assets/favicon.ico">
+  <link rel="icon" href="assets/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://joeljohs.github.io/jojo_os_portfolio/">
   <meta property="og:title" content="Joel Hernández — Backend &amp; Full-Stack Developer">
@@ -109,10 +110,6 @@
   <main class="workspace-stage" id="workspace-stage">
     <div class="workspace-grid">
       <section class="tile tile-master tile-zen is-focused" data-tile="master" aria-label="Zen Browser — Perfil">
-        <div class="tile-head">
-          <span class="tile-title">zen — twili.dev/@joeljohs</span>
-          <span class="tile-badge">WS 01 · ZEN</span>
-        </div>
         <div class="zen-toolbar">
           <div class="zen-nav"></div>
           <div class="zen-urlbar"><span class="zen-urlbar-text">twili.dev/@joeljohs</span></div>
@@ -123,11 +120,7 @@
         </div>
       </section>
       <div class="stack-col">
-        <section class="tile tile-nvim" data-tile="nvim" aria-label="Stack técnico en Neovim">
-          <div class="tile-head">
-            <span class="tile-title">nvim — ~/twili/stack.ts</span>
-            <span class="tile-badge">GLASS · NVIM</span>
-          </div>
+        <section class="tile tile-kitty" data-tile="nvim" aria-label="Stack técnico en Neovim">
           <div class="nvim-tabline" aria-hidden="true">
             <span class="nvim-buf is-active">stack.ts</span>
           </div>
@@ -138,16 +131,10 @@
             <span class="nvim-meta">utf-8 · ts</span>
           </div>
         </section>
-        <aside class="tile tile-yazi" data-tile="summary" aria-label="Yazi — CV y enlaces rápidos">
-          <div class="tile-head">
-            <span class="tile-title">yazi — ~/links</span>
-            <span class="tile-badge">TUI</span>
-          </div>
+        <aside class="tile tile-kitty" data-tile="summary" aria-label="Yazi — CV y enlaces rápidos">
           <div class="tile-body yazi-body"></div>
           <div class="nvim-statusline" aria-hidden="true">
-            <span class="nvim-mode">YAZI</span>
-            <span class="nvim-file">~/links</span>
-            <span class="nvim-meta">5 items</span>
+            <span class="nvim-mode">NOR</span>
           </div>
         </aside>
       </div>
@@ -195,12 +182,9 @@
 
   <!-- Native Modal Dialog: Hyprland Floating Window (Inspector for projects, books, certs) -->
   <dialog id="float-dialog" class="twili-float" closedby="any" aria-labelledby="float-title" tabindex="-1">
-    <div class="tile-head">
-      <span class="tile-title" id="float-path">~/float</span>
-      <div class="float-head-right">
-        <span class="tile-badge">FLOAT</span>
-        <button type="button" class="icon-btn" commandfor="float-dialog" command="close" aria-label="Cerrar ventana flotante">✕</button>
-      </div>
+    <div class="float-head">
+      <span class="float-title" id="float-path">~/float</span>
+      <button type="button" class="icon-btn" commandfor="float-dialog" command="close" aria-label="Cerrar ventana flotante">✕</button>
     </div>
     <div class="float-body" id="float-body"></div>
   </dialog>
