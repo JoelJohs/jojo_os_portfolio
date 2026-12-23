@@ -69,15 +69,19 @@
         },
         twili: {
           status: 'v1.0 · Terminado',
-          tagline: 'Entorno de escritorio Linux sobre Arch y Hyprland',
+          tagline: 'Entorno de escritorio para Arch Linux y Hyprland, con shell en QML y CLI en Rust',
           description:
-            'Shell de escritorio hecho sobre Arch Linux y Hyprland. Trae barra superior en tres bloques, paletas generadas con Matugen según el fondo, selector de wallpapers y panel de notificaciones.',
+            'Entorno de escritorio completo para Arch Linux y Hyprland, repartido en tres repositorios: la interfaz en Quickshell (QML), un CLI en Rust que lo instala, actualiza y diagnostica, y la configuración de Hyprland en Lua. Código abierto bajo GPL-3.0.',
           highlights: [
-            'Marco de 6 px alrededor de la pantalla con esquinas redondeadas y animaciones suaves.',
-            'Paleta de colores generada con Matugen al cambiar de wallpaper.',
-            'Pensado para usarse con teclado junto a Zen Browser, Neovim y Yazi.',
+            'Shell: barra, Dynamic Island, launcher, dashboard, notificaciones, pantalla de bloqueo y tema SDDM.',
+            'CLI: instala y sincroniza desde Git, revisa el sistema con twili doctor y tiene pruebas automáticas con cargo test.',
+            'Temas: Matugen saca la paleta del wallpaper y el CLI la aplica a Hyprland, Kitty, GTK, Qt y SDDM.',
           ],
-          links: [{ label: 'GitHub (pronto público)', url: 'https://github.com/JoelJohs' }],
+          links: [
+            { label: 'Shell (QML)', url: 'https://github.com/JoelJohs/twili' },
+            { label: 'CLI (Rust)', url: 'https://github.com/JoelJohs/twili-cli' },
+            { label: 'Dotfiles (Lua)', url: 'https://github.com/JoelJohs/twili-dots' },
+          ],
         },
       },
       wip: [
@@ -194,15 +198,19 @@
         },
         twili: {
           status: 'v1.0 · Completed',
-          tagline: 'Linux desktop environment on Arch and Hyprland',
+          tagline: 'Desktop environment for Arch Linux and Hyprland, with a QML shell and a Rust CLI',
           description:
-            'Desktop shell built on Arch Linux and Hyprland. Features a three-block topbar, Matugen palettes generated from the wallpaper, a wallpaper picker, and a notifications panel.',
+            'Complete desktop environment for Arch Linux and Hyprland, split into three repositories: the Quickshell (QML) interface, a Rust CLI that installs, updates, and diagnoses it, and the Hyprland configuration in Lua. Open source under GPL-3.0.',
           highlights: [
-            '6 px perimeter frame with rounded inner corners and smooth animations.',
-            'Color palette generated dynamically with Matugen on wallpaper change.',
-            'Keyboard-first workflow alongside Zen Browser, Neovim, and Yazi.',
+            'Shell: bar, Dynamic Island, launcher, dashboard, notifications, lock screen, and SDDM theme.',
+            'CLI: installs and syncs from Git, checks the system with twili doctor, and has automated tests with cargo test.',
+            'Theming: Matugen extracts the palette from the wallpaper and the CLI applies it to Hyprland, Kitty, GTK, Qt, and SDDM.',
           ],
-          links: [{ label: 'GitHub (soon public)', url: 'https://github.com/JoelJohs' }],
+          links: [
+            { label: 'Shell (QML)', url: 'https://github.com/JoelJohs/twili' },
+            { label: 'CLI (Rust)', url: 'https://github.com/JoelJohs/twili-cli' },
+            { label: 'Dotfiles (Lua)', url: 'https://github.com/JoelJohs/twili-dots' },
+          ],
         },
       },
       wip: [
@@ -295,7 +303,7 @@
       title: 'Twili v1.0',
       image: null,
       videoUrl: null,
-      stack: ['Arch Linux', 'Hyprland', 'Wayland', 'Matugen', 'Shell'],
+      stack: ['Quickshell', 'QML', 'Rust', 'Lua', 'Hyprland', 'Arch Linux', 'Matugen'],
     },
   ];
 

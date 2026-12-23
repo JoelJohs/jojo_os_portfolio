@@ -1,6 +1,6 @@
 # Twili Portfolio (v2)
 
-Portafolio personal de **Joel Josafat Hernández Saucedo** en HTML, CSS y JavaScript puro (sin bundler ni dependencias), inspirado en **Twili** (dotfiles propios de Arch Linux / Hyprland).
+Portafolio personal de **Joel Josafat Hernández Saucedo** en HTML, CSS y JavaScript puro (sin bundler ni dependencias), inspirado en [**Twili**](https://github.com/JoelJohs/twili) (entorno de escritorio propio para Arch Linux / Hyprland).
 
 > La versión anterior (`JojoOS v1`) está respaldada en la rama `legacy`.
 

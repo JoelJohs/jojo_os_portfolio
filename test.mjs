@@ -193,6 +193,7 @@ assert.ok(els['workspace-stage'].innerHTML.includes('yazi-preview'));
 
 T.setWorkspace('projects');
 assert.equal(T.PROJECTS.length, 2);
+for (const p of T.PROJECTS) for (const l of p.links) assert.match(l.url, /^https:\/\/github\.com\/JoelJohs\/[\w-]+$/, `Link must point to a repo: ${l.label}`);
 assert.ok(els['workspace-stage'].innerHTML.includes('Obsidian Vault'));
 assert.ok(els['workspace-stage'].innerHTML.includes('https://youtu.be/n2SL2EVgVLw'));
 assert.ok(els['workspace-stage'].innerHTML.includes('Neovim — Proyectos en desarrollo'));
