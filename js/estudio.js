@@ -421,21 +421,22 @@
   }
 
   function infoAccionMenu(id) {
+    const B = BALANCE;
     switch (id) {
       case 'trabajar':
-        return t('Trabajar (+$12, 60 min)', 'Work (+$12, 60 min)');
+        return t(`Trabajar (+$${B.TRABAJAR_PAGO}, ${B.TRABAJAR_DURACION} min)`, `Work (+$${B.TRABAJAR_PAGO}, ${B.TRABAJAR_DURACION} min)`);
       case 'cocinar':
-        return t('Cocinar (-$8, 60 min)', 'Cook (-$8, 60 min)');
+        return t(`Cocinar (-$${B.COCINAR_COSTO}, ${B.COCINAR_DURACION} min)`, `Cook (-$${B.COCINAR_COSTO}, ${B.COCINAR_DURACION} min)`);
       case 'sopa':
-        return t('Hacer sopa (gratis, 20 min)', 'Make soup (free, 20 min)');
+        return t(`Hacer sopa (gratis, ${B.SOPA_DURACION} min)`, `Make soup (free, ${B.SOPA_DURACION} min)`);
       case 'delivery':
-        return t('Pedir delivery (-$25, 30 min)', 'Order delivery (-$25, 30 min)');
+        return t(`Pedir delivery (-$${B.DELIVERY_COSTO}, ${B.DELIVERY_ESPERA} min)`, `Order delivery (-$${B.DELIVERY_COSTO}, ${B.DELIVERY_ESPERA} min)`);
       case 'dormir':
         return t('Dormir (hasta 100%)', 'Sleep (until 100%)');
       case 'despertar':
         return t('Despertar', 'Wake up');
       case 'bano':
-        return t('Ir al baño (15 min)', 'Use bathroom (15 min)');
+        return t(`Ir al baño (${B.BANO_DURACION} min)`, `Use bathroom (${B.BANO_DURACION} min)`);
       default:
         return id;
     }
@@ -467,10 +468,10 @@
     }
     if (id === 'sopa') {
       if (estado.dinero >= BALANCE.SOPA_MAX_DINERO) {
-        return t('Solo con menos de $8', 'Only under $8');
+        return t(`Solo con menos de $${BALANCE.SOPA_MAX_DINERO}`, `Only under $${BALANCE.SOPA_MAX_DINERO}`);
       }
       if (estado.hambre > BALANCE.SOPA_MAX_HAMBRE) {
-        return t('Solo con hambre ≤ 20%', 'Only at ≤ 20% hunger');
+        return t(`Solo con hambre ≤ ${BALANCE.SOPA_MAX_HAMBRE}%`, `Only at ≤ ${BALANCE.SOPA_MAX_HAMBRE}% hunger`);
       }
     }
     return t('No disponible', 'Unavailable');
@@ -826,6 +827,8 @@
     const hora = Math.floor(minDia / 60);
     const esNoche = hora >= 20 || hora < 6;
     ui.room.classList.toggle('noche', esNoche);
+    // El aviso de renta dura hasta el amanecer, para que el del día siguiente se note
+    if (!esNoche) ui.rentaAvisoEl.textContent = '';
 
     const accionId = estado.accionActual ? estado.accionActual.id : 'idle';
     ui.room.classList.toggle('est-trabajando', accionId === 'trabajar');
@@ -1035,7 +1038,7 @@
         avanzar(inst.estado, BALANCE.MINUTOS_POR_TICK_1X * inst.velocidad * factorSueno);
         if (Math.floor(inst.estado.minutosTotales / 1440) > diaAntes) {
           if (inst.estado.rentasPagadas > rentasAntes) {
-            inst.ui.rentaAvisoEl.textContent = t('Renta pagada (-$30)', 'Rent paid (-$30)');
+            inst.ui.rentaAvisoEl.textContent = t(`Renta pagada (-$${BALANCE.RENTA_DIARIA})`, `Rent paid (-$${BALANCE.RENTA_DIARIA})`);
             if (inst.alPagarRenta) inst.alPagarRenta();
           } else {
             inst.ui.rentaAvisoEl.textContent = t(
