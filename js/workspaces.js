@@ -951,7 +951,7 @@
     const unlocked = getUnlockedFn();
     return `
       <div class="workspace-grid">
-        <section class="tile is-focused" data-tile="rpg" aria-label="${t('Lutris — Bajo construcción', 'Lutris — Under construction')}">
+        <section class="tile is-focused" data-tile="rpg" aria-label="${t('Lutris — Juego', 'Lutris — Game')}">
           <div class="app-bar app-headerbar" aria-hidden="true">
             <div class="app-group"><span class="app-btn">${APP_ICON.plus}</span><span class="app-btn">${APP_ICON.search}</span></div>
             <div class="app-headerbar-title"><strong>Lutris</strong></div>
@@ -964,14 +964,9 @@
               ${appPlace('Lutris', t('Recientes', 'Recent'), APP_ICON.reload)}
               ${appPlace('Lutris', t('Favoritos', 'Favorites'), APP_ICON.star)}
             </nav>
-            <div class="app-content wip-box">
-              <h1 class="hero-name" style="font-size:1.25rem">${t('Bajo construcción', 'Under construction')}</h1>
-              <p class="hero-summary" style="margin:0;max-width:42ch">
-                ${t(
-                  'Estoy armando un juego corto para esta sección. Mientras tanto, los demás workspaces y los logros ya funcionan.',
-                  'I am building a short game for this section. Meanwhile, the other workspaces and achievements already work.'
-                )}
-              </p>
+            <div class="app-content">
+              <h1 class="sr-only">${t('Simulador de estudio', 'Studio life simulator')}</h1>
+              <div id="estudio"></div>
             </div>
           </div>
         </section>
@@ -1089,11 +1084,15 @@
     currentWs = ws.id;
     visitedWs.add(ws.id);
 
+    Twili.estudio.desmontar();
     const stage = document.getElementById('workspace-stage');
     if (ws.id === 'home') stage.innerHTML = renderWsHome();
     else if (ws.id === 'projects') stage.innerHTML = renderWsProjects();
     else if (ws.id === 'library') stage.innerHTML = renderWsLibrary();
-    else if (ws.id === 'arcade') stage.innerHTML = renderWsArcade();
+    else if (ws.id === 'arcade') {
+      stage.innerHTML = renderWsArcade();
+      Twili.estudio.montar(document.getElementById('estudio'));
+    }
     else if (ws.id === 'desktop') stage.innerHTML = renderWsDesktop();
 
     document.getElementById('island-title').textContent = `${ws.num} · ${ws.label}`;

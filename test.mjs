@@ -137,7 +137,7 @@ const ctx = vm.createContext({
 });
 ctx.globalThis = ctx;
 
-for (const file of ['js/data.js', 'js/github.js', 'js/theme.js', 'js/workspaces.js', 'js/launcher.js', 'js/main.js']) {
+for (const file of ['js/data.js', 'js/github.js', 'js/theme.js', 'js/estudio.js', 'js/workspaces.js', 'js/launcher.js', 'js/main.js']) {
   vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file });
 }
 
@@ -212,7 +212,7 @@ assert.ok(els['workspace-stage'].innerHTML.includes('cover-think'));
 assert.ok(fs.existsSync('assets/certs/.gitkeep'));
 
 T.setWorkspace('arcade');
-assert.ok(els['workspace-stage'].innerHTML.includes('Bajo construcción'));
+assert.ok(els['workspace-stage'].innerHTML.includes('id="estudio"'));
 
 T.setWorkspace('desktop');
 assert.ok(!els['workspace-stage'].innerHTML.includes('Cambiar Wallpaper'));
@@ -277,7 +277,7 @@ assert.equal(els['lang-code'].textContent, 'EN');
 assert.equal(els['island-title'].textContent, '01 · Profile');
 assert.ok(els['workspace-stage'].innerHTML.includes('AVAILABLE'));
 T.setWorkspace('arcade');
-assert.ok(els['workspace-stage'].innerHTML.includes('Under construction'));
+assert.ok(els['workspace-stage'].innerHTML.includes('Studio life simulator'));
 
 T.toggleLang();
 assert.equal(T.lang, 'es');
@@ -349,5 +349,44 @@ const desktop = els['workspace-stage'].innerHTML;
 assert.ok(desktop.includes('gh-heatmap'));
 assert.equal(desktop.match(/class="is-today"/g)?.length, 1, 'Calendar marks today exactly once');
 assert.ok(desktop.includes(`<span class="is-today">${new Date().getDate()}</span>`));
+
+// 12. Studio game rules (pure logic)
+{
+  const { nuevoEstado, avanzar, iniciarAccion } = T.estudio;
+  const near = (a, b, msg) => assert.ok(Math.abs(a - b) < 0.01, `${msg}: ${a} != ${b}`);
+  const con = (cambios) => Object.assign(nuevoEstado(), cambios);
+
+  let g = nuevoEstado();
+  assert.ok(iniciarAccion(g, 'trabajar') && !iniciarAccion(g, 'bano'), 'One action at a time');
+  assert.ok(iniciarAccion(g, 'delivery') && !iniciarAccion(g, 'delivery'), 'Delivery runs in parallel, once');
+  avanzar(g, 60);
+  near(g.dinero, 37, 'Pay minus delivery');
+  near(g.energia, 70, 'Work energy');
+  near(g.vejiga, 73, 'Work bladder');
+  assert.equal(g.accionActual, null);
+
+  g = con({ energia: 10 });
+  iniciarAccion(g, 'trabajar');
+  near(avanzar(g, 60).dinero, 56, 'Tired work pays half');
+
+  g = con({ dinero: 7, hambre: 0 });
+  assert.ok(!iniciarAccion(g, 'cocinar') && !iniciarAccion(g, 'delivery'), 'Cannot spend money it lacks');
+  assert.ok(iniciarAccion(g, 'sopa'), 'Broke and hungry is never a dead end');
+  assert.ok(avanzar(g, 20).hambre >= 19.9);
+
+  g = con({ energia: 0.01, vejiga: 0.01 });
+  assert.equal(avanzar(g, 1).accionActual.id, 'desmayo');
+  g = JSON.parse(JSON.stringify(g)); // Reload in the middle of it
+  avanzar(g, 60);
+  assert.ok(g.accionActual.id === 'limpiar' && g.energia === 20 && g.vejiga === 100, 'Faint first, then clean up');
+  assert.ok(!iniciarAccion(g, 'trabajar'));
+
+  const slow = con({});
+  const fast = con({});
+  for (let i = 0; i < 1500; i += 1) avanzar(slow, 2);
+  for (let i = 0; i < 500; i += 1) avanzar(fast, 6);
+  assert.equal(JSON.stringify(slow), JSON.stringify(fast), '1x and 3x give the same result');
+  for (const k of ['energia', 'hambre', 'vejiga']) assert.ok(slow[k] >= 0 && slow[k] <= 100);
+}
 
 console.log('ALL TESTS PASSED');

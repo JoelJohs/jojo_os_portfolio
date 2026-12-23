@@ -88,7 +88,7 @@
         },
         {
           name: 'Arcade / Microjuego WS 04',
-          tag: 'PLAN',
+          tag: 'WIP',
           desc: 'Juego corto de navegador conectado al sistema de logros.',
         },
       ],
@@ -213,7 +213,7 @@
         },
         {
           name: 'Arcade / Minigame WS 04',
-          tag: 'PLAN',
+          tag: 'WIP',
           desc: 'Short browser game wired into the achievements system.',
         },
       ],

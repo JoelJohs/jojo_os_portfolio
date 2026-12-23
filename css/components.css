@@ -1147,16 +1147,6 @@
 .tok-str { color: var(--secondary); }
 .tok-com { color: var(--on-surface-variant); font-style: italic; }
 
-/* === WIP Placeholder (WS 04 Game) === */
-.wip-box {
-  min-height: 180px;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 8px;
-  padding: 24px;
-}
-
 .nvim-statusline {
   display: flex;
   gap: 1ch;
