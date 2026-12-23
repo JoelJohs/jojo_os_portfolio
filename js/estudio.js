@@ -501,11 +501,84 @@
     return 'est-level-ok';
   }
 
+  // Base probada para el cuarto 2.5D de The Devs.
+  // Ejes en cuadros: x = hacia abajo-derecha, y = hacia abajo-izquierda, z = altura.
+  const iso = (x, y, z = 0) => [(x - y) * 20, (x + y) * 10 - z * 22];
+  const cara = (puntos, color, luz = 1) =>
+    `<polygon points="${puntos.map((p) => iso(...p).join()).join(' ')}" fill="${color}"${luz < 1 ? ` style="filter:brightness(${luz})"` : ''}/>`;
+
+  // Caja con 3 caras visibles: arriba (clara), izquierda (media) y derecha (oscura)
+  const caja = (x, y, z, w, d, h, color) =>
+    cara([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], color, 0.82) +
+    cara([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], color, 0.64) +
+    cara([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], color);
+  // Rectángulos pegados a cada pared del fondo
+  const enParedX = (y, z, d, h, color) => cara([[0, y, z], [0, y + d, z], [0, y + d, z + h], [0, y, z + h]], color);
+  const enParedY = (x, z, w, h, color) => cara([[x, 0, z], [x + w, 0, z], [x + w, 0, z + h], [x, 0, z + h]], color);
+
+  const ANCHO = 13, FONDO = 9, ALTO = 5;
+  const piso = () => {
+    let s = caja(0, 0, -0.4, ANCHO, FONDO, 0.4, '#8b6344');
+    for (let x = 0; x < ANCHO; x += 1) for (let y = 0; y < FONDO; y += 1)
+      if ((x + y) % 2) s += cara([[x, y], [x + 1, y], [x + 1, y + 1], [x, y + 1]], '#9a7050');
+    return s;
+  };
+  const paredes = () =>
+    enParedX(0, 0, FONDO, ALTO, '#b4c4dc') + enParedY(0, 0, ANCHO, ALTO, '#cbd7e8') +
+    enParedX(0, 0, FONDO, 0.3, '#7d8ea8') + enParedY(0, 0, ANCHO, 0.3, '#8fa0ba') +
+    enParedX(3.2, 1.9, 3.2, 2.3, '#445572') + `<g class="est-cielo">${enParedX(3.4, 2.1, 2.8, 1.9, '#7cc4fa')}</g>` +
+    enParedX(3.5, 2.1, 0.8, 0.9, '#5b7296') + enParedX(4.4, 2.1, 0.7, 1.3, '#4a6085') + enParedX(5.2, 2.1, 0.8, 0.7, '#647ba1');
+
+  // Un grupo por zona, en orden de fondo a frente: lo que va delante se dibuja después
+  const MUEBLES = {
+    cocina:
+      caja(0.2, 0, 0, 1.4, 1.4, 3.6, '#dbe4ee') + cara([[0.4, 1.4, 2.3], [1.4, 1.4, 2.3], [1.4, 1.4, 2.4], [0.4, 1.4, 2.4]], '#64748b') +
+      caja(1.7, 0, 0, 3, 1.3, 1.5, '#64748b') + caja(1.7, 0, 1.5, 3, 1.4, 0.15, '#f1f5f9') +
+      caja(3.2, 0.3, 1.65, 0.8, 0.7, 0.45, '#ef4444') + enParedY(1.9, 3.1, 2.7, 1.2, '#94a3b8'),
+    laptop:
+      caja(5.8, 0.2, 0, 0.25, 1.4, 1.4, '#4a3020') + caja(8.4, 0.2, 0, 0.25, 1.4, 1.4, '#4a3020') +
+      caja(5.6, 0.1, 1.4, 3.2, 1.6, 0.18, '#7c5238') +
+      caja(6.5, 0.6, 1.58, 1.3, 0.8, 0.08, '#334155') + caja(6.5, 0.5, 1.6, 1.3, 0.1, 1, '#1e293b') +
+      `<g class="est-pantalla">${cara([[6.6, 0.6, 1.72], [7.7, 0.6, 1.72], [7.7, 0.6, 2.5], [6.6, 0.6, 2.5]], '#7dd3fc')}</g>` +
+      caja(8.1, 0.7, 1.58, 0.3, 0.3, 0.35, '#f8fafc'),
+    bano:
+      caja(9.7, 0, 0, 0.2, 2.6, 1.9, '#a9b9d0') + enParedY(10.2, 2.4, 2, 1.7, '#93c5fd') +
+      caja(10.7, 0, 0, 1.2, 0.6, 1.9, '#e2e8f0') + caja(10.8, 0.6, 0, 1, 1.2, 0.95, '#f8fafc') +
+      cara([[11, 0.8, 0.96], [11.6, 0.8, 0.96], [11.6, 1.6, 0.96], [11, 1.6, 0.96]], '#7dd3fc'),
+    cama:
+      caja(0, 3, 0, 0.3, 3.2, 1.9, '#573826') + caja(0.3, 3, 0, 4, 3.2, 0.5, '#6b4731') +
+      caja(0.3, 3.1, 0.5, 3.9, 3, 0.45, '#f1f5f9') + caja(1.7, 3, 0.55, 2.6, 3.2, 0.5, '#2563eb') +
+      caja(0.5, 3.6, 0.95, 0.9, 2, 0.25, '#ffffff'),
+    telefono:
+      caja(0.1, 7.2, 0, 1.3, 1.3, 1.2, '#7c5238') + caja(0.4, 7.5, 1.2, 0.7, 0.7, 0.2, '#0f172a') + caja(0.4, 7.6, 1.4, 0.7, 0.25, 0.2, '#38bdf8'),
+  };
+  const ALFOMBRA = cara([[5.5, 3.6], [10, 3.6], [10, 7], [5.5, 7]], '#b45309') + cara([[5.8, 3.9], [9.7, 3.9], [9.7, 6.7], [5.8, 6.7]], '#d97706');
+
+  // Personaje con los pies en (0,0) del grupo; se mueve con transform: translate(iso(x, y))
+  const PERSONA = `<ellipse cx="0" cy="0" rx="13" ry="6" fill="#000" opacity=".25"/>
+  <path d="M-7-16h6v16h-6zM1-16h6v16h-6z" fill="#1e293b"/><path d="M-9-36H9v21H-9z" fill="#2563eb"/>
+  <path d="M-13-35h4v15h-4zM9-35h4v15H9z" fill="#1d4ed8"/><path d="M-7-51H7v15H-7z" fill="#f5cfa0"/><path d="M-8-55H8v7H-8z" fill="#1e1b2e"/>`;
+  const LUGARES = { idle: [7.5, 5.2], trabajar: [7.2, 2.4], cocinar: [3.4, 2.2], sopa: [3.4, 2.2], bano: [11.3, 2.6], limpiar: [6, 6], desmayo: [7.5, 5.2], dormir: [3.4, 4.7, 1.1] };
+
+  const escena = (accion = 'idle') => `<svg viewBox="-190 -120 460 355" shape-rendering="crispEdges" aria-hidden="true">
+  ${piso()}${paredes()}${ALFOMBRA}${Object.entries(MUEBLES).map(([id, m]) => `<g data-mueble="${id}">${m}</g>`).join('')}
+  <g class="est-persona" style="transform:translate(${iso(...LUGARES[accion]).map((n) => `${n}px`).join()})"><g class="est-pose-${accion}">${PERSONA}</g></g></svg>`;
+
+  // Área clicable de cada mueble en % del SVG: [left, top, width, height]
+  const ZONAS_PCT = {"cocina":[36.1,12.1,25.7,38.6],"laptop":[58.3,37.4,20.9,25.3],"bano":[72.2,37.1,22.2,35],"cama":[14.3,30.5,32.6,32.9],"telefono":[4.8,46.4,11.3,15.3]};
+
   // --- Estado de montaje e interfaz ---
 
   let instancia = null;
   // Se conserva en memoria: al cambiar idioma o sección no se pierde la pausa, ni la partida si localStorage está bloqueado
   let ultima = null;
+
+  // Otra pestaña guardó: se adopta su partida, para no pisarla con la de esta
+  globalThis.addEventListener?.('storage', (ev) => {
+    if (ev.key !== STORAGE_KEY) return;
+    for (const inst of [instancia, ultima]) if (inst) inst.estado = cargarEstado();
+    if (instancia) actualizarInterfaz(instancia);
+  });
 
   function crearElemento(tag, clase, texto) {
     const el = document.createElement(tag);
@@ -520,66 +593,46 @@
     const root = crearElemento('section', 'est-root');
     root.setAttribute('aria-label', t('The Devs — Simulador de estudio', 'The Devs — Studio life simulator'));
 
-    // --- Cuarto visto de frente (pixel art en CSS) ---
+    // --- Cuarto isométrico 2.5D ---
     const room = crearElemento('div', 'est-room');
-    const wall = crearElemento('div', 'est-wall');
-    const win = crearElemento('div', 'est-window');
-    win.setAttribute('aria-hidden', 'true');
-    const sky = crearElemento('div', 'est-window-sky');
-    const moon = crearElemento('div', 'est-window-moon');
-    const city = crearElemento('div', 'est-window-city');
-    sky.append(moon, city);
-    win.append(sky);
-    wall.append(win);
+    const escenaEl = crearElemento('div', 'est-escena');
+    escenaEl.innerHTML = escena();
 
-    const floor = crearElemento('div', 'est-floor');
-    const nightVeil = crearElemento('div', 'est-night-veil');
-    nightVeil.setAttribute('aria-hidden', 'true');
+    const personaEl = escenaEl.querySelector('.est-persona');
+    const poseEl = personaEl ? personaEl.firstElementChild : null;
 
-    // Personaje en CSS
-    const charEl = crearElemento('div', 'est-char est-pos-idle');
-    charEl.setAttribute('aria-hidden', 'true');
-    const charHead = crearElemento('div', 'est-char-head');
-    const charBody = crearElemento('div', 'est-char-body');
-    const charLegs = crearElemento('div', 'est-char-legs');
-    charEl.append(charHead, charBody, charLegs);
-
-    // 5 zonas interactivas (<button> reales)
+    // 5 zonas interactivas (<button> reales): cocina antes de cama y laptop; laptop antes de bano
     const zonasDef = [
-      { id: 'cocina', nombre: t('Cocina', 'Kitchen'), art: 'est-art-cocina' },
-      { id: 'laptop', nombre: t('Laptop', 'Laptop'), art: 'est-art-laptop' },
-      { id: 'telefono', nombre: t('Teléfono', 'Phone'), art: 'est-art-telefono' },
-      { id: 'cama', nombre: t('Cama', 'Bed'), art: 'est-art-cama' },
-      { id: 'bano', nombre: t('Baño', 'Bathroom'), art: 'est-art-bano' },
+      { id: 'cocina', nombre: t('Cocina', 'Kitchen') },
+      { id: 'cama', nombre: t('Cama', 'Bed') },
+      { id: 'laptop', nombre: t('Laptop', 'Laptop') },
+      { id: 'bano', nombre: t('Baño', 'Bathroom') },
+      { id: 'telefono', nombre: t('Teléfono', 'Phone') },
     ];
 
     const botonesZona = {};
-    const zonesLayer = crearElemento('div', 'est-zones');
     for (let i = 0; i < zonasDef.length; i += 1) {
       const def = zonasDef[i];
+      const [left, top, width, height] = ZONAS_PCT[def.id];
       const btn = crearElemento('button', `est-zone est-zone-${def.id}`);
       btn.type = 'button';
       btn.dataset.zona = def.id;
       btn.setAttribute('aria-label', def.nombre);
-      btn.setAttribute('aria-haspopup', 'menu');
       btn.setAttribute('aria-expanded', 'false');
-
-      const art = crearElemento('span', `est-zone-art ${def.art}`);
-      art.setAttribute('aria-hidden', 'true');
-      if (def.id === 'laptop') {
-        const screen = crearElemento('span', 'est-laptop-screen');
-        art.append(screen);
-      }
+      btn.style.left = `${left}%`;
+      btn.style.top = `${top}%`;
+      btn.style.width = `${width}%`;
+      btn.style.height = `${height}%`;
 
       const tag = crearElemento('span', 'est-zone-tag', def.nombre);
-      btn.append(art, tag);
+      tag.setAttribute('aria-hidden', 'true');
+      btn.append(tag);
       botonesZona[def.id] = btn;
-      zonesLayer.append(btn);
+      escenaEl.append(btn);
     }
 
     // Menú contextual de zona (se crea una sola vez, sin innerHTML por tick)
     const menuEl = crearElemento('div', 'est-menu');
-    menuEl.setAttribute('role', 'menu');
     menuEl.hidden = true;
     const menuTitle = crearElemento('div', 'est-menu-title');
     menuEl.append(menuTitle);
@@ -588,7 +641,6 @@
     for (let i = 0; i < 2; i += 1) {
       const itemBtn = crearElemento('button', 'est-menu-item');
       itemBtn.type = 'button';
-      itemBtn.setAttribute('role', 'menuitem');
       const labelSpan = crearElemento('span', 'est-menu-label');
       const reasonSpan = crearElemento('span', 'est-menu-reason');
       itemBtn.append(labelSpan, reasonSpan);
@@ -596,7 +648,7 @@
       menuItems.push({ btn: itemBtn, labelSpan, reasonSpan });
     }
 
-    room.append(wall, floor, zonesLayer, charEl, nightVeil, menuEl);
+    room.append(escenaEl, menuEl);
 
     // --- HUD azul biselado ---
     const hud = crearElemento('div', 'est-hud');
@@ -666,7 +718,8 @@
     return {
       root,
       room,
-      charEl,
+      personaEl,
+      poseEl,
       botonesZona,
       menuEl,
       menuTitle,
@@ -687,7 +740,47 @@
     };
   }
 
-  function actualizarMenuZona(inst) {
+  function posicionarMenuZona(inst) {
+    const { zonaAbierta, ui } = inst;
+    const zonaBtn = zonaAbierta ? ui.botonesZona[zonaAbierta] : null;
+    if (!zonaBtn || !ui.room.getBoundingClientRect || !zonaBtn.getBoundingClientRect) return;
+
+    const roomRect = ui.room.getBoundingClientRect();
+    const zoneRect = zonaBtn.getBoundingClientRect();
+    const menuRect = ui.menuEl.getBoundingClientRect();
+    if (!roomRect.width || !roomRect.height) return;
+
+    const pad = 8;
+    const gap = 8;
+    const w = menuRect.width;
+    const h = menuRect.height;
+
+    const rightX = zoneRect.right - roomRect.left + gap;
+    const leftX = zoneRect.left - roomRect.left - w - gap;
+    const centerX = zoneRect.left - roomRect.left + (zoneRect.width - w) / 2;
+
+    let left;
+    let top = zoneRect.top - roomRect.top;
+
+    if (rightX + w <= roomRect.width - pad) {
+      left = rightX;
+    } else if (leftX >= pad) {
+      left = leftX;
+    } else {
+      left = centerX;
+      const aboveY = zoneRect.top - roomRect.top - h - gap;
+      const belowY = zoneRect.bottom - roomRect.top + gap;
+      if (aboveY >= pad) top = aboveY;
+      else if (belowY + h <= roomRect.height - pad) top = belowY;
+    }
+
+    const maxLeft = Math.max(pad, roomRect.width - w - pad);
+    const maxTop = Math.max(pad, roomRect.height - h - pad);
+    ui.menuEl.style.left = `${Math.min(Math.max(pad, left), maxLeft)}px`;
+    ui.menuEl.style.top = `${Math.min(Math.max(pad, top), maxTop)}px`;
+  }
+
+  function actualizarMenuZona(inst, reposicionar) {
     const { estado, zonaAbierta, ui } = inst;
     const zonas = Object.keys(ui.botonesZona);
     for (let i = 0; i < zonas.length; i += 1) {
@@ -723,6 +816,7 @@
 
     ui.menuEl.dataset.anchor = zonaAbierta;
     ui.menuEl.hidden = false;
+    if (reposicionar) posicionarMenuZona(inst);
   }
 
   function actualizarInterfaz(inst) {
@@ -733,8 +827,17 @@
     const esNoche = hora >= 20 || hora < 6;
     ui.room.classList.toggle('noche', esNoche);
 
-    const posId = estado.accionActual ? estado.accionActual.id : 'idle';
-    ui.charEl.className = `est-char est-pos-${posId}`;
+    const accionId = estado.accionActual ? estado.accionActual.id : 'idle';
+    ui.room.classList.toggle('est-trabajando', accionId === 'trabajar');
+
+    if (ui.personaEl) {
+      const lugar = LUGARES[accionId] || LUGARES.idle;
+      const [px, py] = iso(...lugar);
+      ui.personaEl.style.transform = `translate(${px}px, ${py}px)`;
+    }
+    if (ui.poseEl) {
+      ui.poseEl.setAttribute('class', `est-pose-${accionId}`);
+    }
 
     ui.relojEl.textContent = formatearTiempo(estado.minutosTotales);
     ui.dineroEl.textContent = `${t('Dinero', 'Money')}: ${formatearDinero(estado.dinero)}`;
@@ -864,9 +967,9 @@
           return;
         }
         inst.zonaAbierta = zonaId;
-        actualizarMenuZona(inst);
+        actualizarMenuZona(inst, true);
         const primero = ui.menuItems.find((m) => !m.btn.hidden);
-        if (primero) primero.btn.focus();
+        if (primero && !primero.btn.disabled) primero.btn.focus();
       });
     }
 
@@ -912,7 +1015,7 @@
       if (ui.menuEl.contains(ev.target)) return;
       const btnZona = ev.target.closest ? ev.target.closest('.est-zone') : null;
       if (btnZona && ui.root.contains(btnZona)) return;
-      cerrarMenu(true);
+      cerrarMenu(false); // El foco se queda en lo que se acaba de pulsar
     };
     document.addEventListener('click', inst.onDocClick);
 
