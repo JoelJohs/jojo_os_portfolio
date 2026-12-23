@@ -30,5 +30,7 @@ node test.mjs
 
 ## Cómo actualizar contenido
 - **Bio, experiencia, stack, proyectos, libros, certificaciones y wallpapers:** `js/data.js`
+- **Publicaciones (pestaña Posts):** agrega un bloque a `Twili.POSTS` en `js/data.js`, con sus fotos en `assets/posts/`.
+- **Actividad de GitHub:** `js/github.js` se genera solo cada lunes con GitHub Actions. A mano: `node scripts/update-github.mjs`.
 - **Paletas Matugen:** `css/themes.css`
 - **Assets:** `assets/docs/` (CV), `assets/img/` (avatar), `assets/wallpapers/` (`.webp`, con miniatura de 400px de alto en `thumbs/`), `assets/fonts/`

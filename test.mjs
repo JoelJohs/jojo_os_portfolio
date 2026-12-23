@@ -133,10 +133,11 @@ const ctx = vm.createContext({
   String,
   Number,
   JSON,
+  URL,
 });
 ctx.globalThis = ctx;
 
-for (const file of ['js/data.js', 'js/theme.js', 'js/workspaces.js', 'js/launcher.js', 'js/main.js']) {
+for (const file of ['js/data.js', 'js/github.js', 'js/theme.js', 'js/workspaces.js', 'js/launcher.js', 'js/main.js']) {
   vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file });
 }
 
@@ -322,5 +323,28 @@ assert.deepEqual(schemes, ['light', 'light dark', 'light'], 'Theme toggle must w
 
 assert.equal(T.PROFILE.cvSize, `${Math.round(fs.statSync(T.PROFILE.cv).size / 1024)} KB`, 'Update cvSize and cvDate in data.js');
 for (const w of T.WALLPAPERS) assert.ok(fs.existsSync(w.thumb), `Missing thumb: ${w.thumb}`);
+
+// 11. Social feed: posts data, order, escaping, photos, and the generated GitHub file
+for (const p of T.POSTS) {
+  assert.ok(!Number.isNaN(Date.parse(p.date)) && p.text.es, `Post needs a valid date and text.es: ${p.date}`);
+  assert.ok(!p.url || p.url.startsWith('https://'), `Post url must be https: ${p.url}`);
+  assert.ok((p.images ?? []).length <= 4, `Post allows up to 4 photos: ${p.date}`);
+  for (const img of p.images ?? []) assert.ok(fs.existsSync(img.src) && img.alt?.es, `Photo needs a real file and alt.es: ${img.src}`);
+}
+const realPosts = T.POSTS;
+T.POSTS = [
+  { date: '2026-01-01', text: { es: 'post viejo' } },
+  { date: '2026-02-01', text: { es: 'post <b>nuevo</b>' }, url: 'https://www.linkedin.com/x', images: [{ src: 'a.webp', alt: { es: 'foto' } }] },
+];
+T.setWorkspace('home');
+const feed = els['workspace-stage'].innerHTML;
+assert.ok(feed.indexOf('post &lt;b&gt;nuevo') > 0 && feed.indexOf('post &lt;b&gt;nuevo') < feed.indexOf('post viejo'), 'Newest first, escaped');
+assert.ok(feed.includes('Ver en linkedin.com') && feed.includes('data-open-photo="a.webp"'));
+T.POSTS = realPosts;
+
+assert.match(T.GITHUB.levels, /^[0-4]{360,378}$/);
+assert.ok(T.GITHUB.contributions >= 0 && T.GITHUB.repos.every((r) => r.url.startsWith('https://github.com/')));
+T.setWorkspace('desktop');
+assert.ok(els['workspace-stage'].innerHTML.includes('gh-heatmap'));
 
 console.log('ALL TESTS PASSED');

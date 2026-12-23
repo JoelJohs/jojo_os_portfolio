@@ -765,7 +765,7 @@
 
 .social-tabs {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   border-bottom: 1px solid var(--page-border);
 }
 .social-tab {
@@ -862,6 +862,152 @@
   font-size: 0.88rem;
   line-height: 1.55;
   max-width: 66ch;
+  white-space: pre-line;
+}
+
+/* 1 photo: 4:3. 2 to 4: two columns; with 3, the first one spans both */
+.post-photos {
+  display: grid;
+  gap: 3px;
+  max-width: 560px;
+  margin-top: 10px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+.post-photos:not([data-count="1"]) {
+  grid-template-columns: 1fr 1fr;
+}
+.post-photos button {
+  padding: 0;
+  border: 0;
+  background: var(--page-card);
+  aspect-ratio: 4 / 3;
+  cursor: zoom-in;
+}
+.post-photos[data-count="3"] button:first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+.post-photos button:focus-visible {
+  outline-offset: -3px;
+}
+.post-photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.post-photo-full {
+  display: block;
+  max-width: 100%;
+  max-height: calc(min(82dvh, 640px) - 90px);
+  margin: 0 auto;
+  border-radius: var(--radius-control);
+}
+
+/* === GitHub activity (Zen tab + desktop widget) === */
+.gh-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin-bottom: 16px;
+}
+.gh-stats strong {
+  display: block;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+.gh-stats span,
+.gh-updated {
+  font-size: 0.8rem;
+  color: var(--page-muted);
+}
+.gh-months,
+.gh-days {
+  display: grid;
+  grid-template-columns: repeat(53, minmax(0, 1fr));
+  gap: 2px;
+}
+.gh-months {
+  height: 1.5em;
+  font-size: 0.66rem;
+  white-space: nowrap;
+  opacity: 0.75;
+}
+.gh-days {
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+}
+.gh-days i {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.gh-days [data-level="1"] { background: color-mix(in srgb, var(--primary) 35%, transparent); }
+.gh-days [data-level="2"] { background: color-mix(in srgb, var(--primary) 55%, transparent); }
+.gh-days [data-level="3"] { background: color-mix(in srgb, var(--primary) 78%, transparent); }
+.gh-days [data-level="4"] { background: var(--primary); }
+
+.gh-title {
+  margin: 24px 0 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.gh-langs,
+.gh-repos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.gh-langs li {
+  display: grid;
+  grid-template-columns: 9em 1fr 2ch;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 0;
+  font-size: 0.82rem;
+}
+.gh-langs i {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+}
+.gh-langs b {
+  text-align: right;
+}
+.gh-repos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 10px;
+}
+.gh-repos a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--page-border);
+  border-radius: var(--radius-input);
+  background: var(--page-card);
+  color: var(--page-text);
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+.gh-repos a:hover {
+  border-color: var(--primary);
+}
+.gh-repos strong {
+  color: var(--primary);
+}
+.gh-repos span,
+.gh-repos small {
+  color: var(--page-muted);
+}
+.gh-repos small {
+  margin-top: auto;
+}
+.gh-updated {
+  margin: 16px 0 0;
 }
 
 .post-actions {
@@ -884,6 +1030,7 @@
   font-family: var(--font-ui);
   font-size: 0.76rem;
   font-weight: 500;
+  text-decoration: none;
   cursor: pointer;
   transition: color var(--dur-fast), border-color var(--dur-fast), background var(--dur-fast);
 }

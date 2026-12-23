@@ -211,6 +211,94 @@
     });
   }
 
+  function openPhoto({ src, alt }) {
+    openFloatWindow({
+      path: `loupe — ${src.split('/').pop()}`,
+      bare: true,
+      html: `<h1 id="float-title" class="sr-only">${esc(alt)}</h1><img class="post-photo-full" src="${esc(src)}" alt="${esc(alt)}">`,
+    });
+  }
+
+  const localText = (text) => text[Twili.lang] ?? text.es;
+
+  function postCard({ meta, pinned = false, lead = '', text, images = [], actions = '' }) {
+    return `
+      <article class="post-card">
+        <img class="post-avatar" src="${esc(Twili.PROFILE.avatar)}" alt="" width="40" height="40">
+        <div class="post-body">
+          ${pinned ? `<div class="post-pinned-row">${ICON.pin}<span>${t('Publicación fijada', 'Pinned post')}</span></div>` : ''}
+          <div class="post-head">
+            <strong>Joel Hernández</strong>
+            <span>@JoelJohs · ${esc(meta)}</span>
+          </div>
+          ${lead ? `<p class="post-lead">${esc(lead)}</p>` : ''}
+          <p class="post-text">${esc(text)}</p>
+          ${
+            images.length
+              ? `<div class="post-photos" data-count="${images.length}">${images
+                  .map((img) => {
+                    const alt = esc(localText(img.alt));
+                    return `<button type="button" data-open-photo="${esc(img.src)}" aria-label="${t('Ampliar foto', 'Expand photo')}: ${alt}"><img src="${esc(img.src)}" alt="${alt}" loading="lazy"></button>`;
+                  })
+                  .join('')}</div>`
+              : ''
+          }
+          ${actions ? `<div class="post-actions">${actions}</div>` : ''}
+        </div>
+      </article>`;
+  }
+
+  function renderGithubHeatmap() {
+    const { contributions, from, levels } = Twili.GITHUB;
+    const months = [];
+    for (let week = 0; week * 7 < levels.length - 14; week += 1) {
+      const d = new Date(`${from}T12:00:00`);
+      d.setDate(d.getDate() + week * 7);
+      if (d.getDate() <= 7) months.push(`<span style="grid-column:${week + 1} / span 3">${d.toLocaleDateString(t('es-MX', 'en-US'), { month: 'short' })}</span>`);
+    }
+    return `
+      <div class="gh-heatmap" role="img" aria-label="${contributions} ${t('contribuciones en GitHub en el último año', 'GitHub contributions in the last year')}">
+        <div class="gh-months">${months.join('')}</div>
+        <div class="gh-days">${[...levels].map((l) => `<i data-level="${l}"></i>`).join('')}</div>
+      </div>`;
+  }
+
+  function renderGithubFeed() {
+    const { contributions, levels, publicRepos, languages, repos, updated } = Twili.GITHUB;
+    const stat = (value, label) => `<div><strong>${value}</strong><span>${label}</span></div>`;
+    return `
+      <div class="zen-pad gh-feed">
+        <div class="gh-stats">
+          ${stat(contributions, t('contribuciones en el último año', 'contributions in the last year'))}
+          ${stat(levels.replaceAll('0', '').length, t('días con actividad', 'active days'))}
+          ${stat(publicRepos, t('repositorios públicos', 'public repositories'))}
+        </div>
+        ${renderGithubHeatmap()}
+
+        <h2 class="gh-title">${t('Lenguaje principal por repositorio', 'Main language by repository')}</h2>
+        <ul class="gh-langs" role="list">
+          ${languages
+            .map(([name, count]) => `<li><span>${esc(name)}</span><i style="width:${(count / languages[0][1]) * 100}%"></i><b>${count}</b></li>`)
+            .join('')}
+        </ul>
+
+        <h2 class="gh-title">${t('Actualizados recientemente', 'Recently updated')}</h2>
+        <ul class="gh-repos" role="list">
+          ${repos
+            .map(
+              (r) => `
+              <li><a href="${esc(r.url)}" target="_blank" rel="noopener">
+                <strong>${esc(r.name)}</strong>
+                <span>${esc(r.description)}</span>
+                <small>${[r.language, r.stars ? `★ ${r.stars}` : '', formatFileDate(r.pushed)].filter(Boolean).map(esc).join(' · ')}</small>
+              </a></li>`
+            )
+            .join('')}
+        </ul>
+        <p class="gh-updated">${t('Datos públicos de GitHub al', 'Public GitHub data as of')} ${formatFileDate(updated)}</p>
+      </div>`;
+  }
+
   function renderProfileFeed() {
     const { PROFILE, EXPERIENCE, PROJECTS } = Twili;
     if (socialFeedTab === 'experience') {
@@ -239,54 +327,40 @@
         </div>`;
     }
 
-    const currentJob = EXPERIENCE[0];
-    const secondJob = EXPERIENCE[1];
+    if (socialFeedTab === 'github') return renderGithubFeed();
+
+    const [currentJob, secondJob] = EXPERIENCE;
     const flagship = PROJECTS[0];
-    return `
-      <article class="post-card">
-        <img class="post-avatar" src="${esc(PROFILE.avatar)}" alt="" width="40" height="40">
-        <div class="post-body">
-          <div class="post-pinned-row">${ICON.pin}<span>${t('Publicación fijada', 'Pinned post')}</span></div>
-          <div class="post-head">
-            <strong>Joel Hernández</strong>
-            <span>@JoelJohs · ${esc(currentJob.period)}</span>
-          </div>
-          <p class="post-lead">${esc(currentJob.role)} ${t('en', 'at')} ${esc(currentJob.company)}</p>
-          <p class="post-text">${esc(currentJob.desc)}</p>
-          <div class="post-actions">
-            <button type="button" class="post-action-btn" data-social-tab="experience">${t('Ver trayectoria completa', 'View full experience')}</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="post-card">
-        <img class="post-avatar" src="${esc(PROFILE.avatar)}" alt="" width="40" height="40">
-        <div class="post-body">
-          <div class="post-head">
-            <strong>Joel Hernández</strong>
-            <span>@JoelJohs · ${esc(secondJob.period)}</span>
-          </div>
-          <p class="post-lead">${esc(secondJob.role)} ${t('en', 'at')} ${esc(secondJob.company)}</p>
-          <p class="post-text">${esc(secondJob.desc)}</p>
-        </div>
-      </article>
-
-      <article class="post-card">
-        <img class="post-avatar" src="${esc(PROFILE.avatar)}" alt="" width="40" height="40">
-        <div class="post-body">
-          <div class="post-head">
-            <strong>Joel Hernández</strong>
-            <span>@JoelJohs · ${t('Proyecto destacado', 'Featured project')}</span>
-          </div>
-          <p class="post-lead">${esc(flagship.title)}</p>
-          <p class="post-text">${esc(flagship.description)}</p>
-          <div class="post-actions">
-            <button type="button" class="post-action-btn" data-inspect-project="${esc(flagship.id)}">${t('Ver detalle', 'View details')} ${ICON.ext}</button>
-            ${flagship.videoUrl ? `<a class="post-action-btn" href="${esc(flagship.videoUrl)}" target="_blank" rel="noopener" style="text-decoration:none">${ICON.play}<span>${t('Ver demo en YouTube', 'Watch demo on YouTube')}</span></a>` : ''}
-          </div>
-        </div>
-      </article>
-    `;
+    const jobLead = (job) => `${job.role} ${t('en', 'at')} ${job.company}`;
+    const posts = [...Twili.POSTS].sort((a, b) => b.date.localeCompare(a.date));
+    return [
+      postCard({
+        pinned: true,
+        meta: currentJob.period,
+        lead: jobLead(currentJob),
+        text: currentJob.desc,
+        actions: `<button type="button" class="post-action-btn" data-social-tab="experience">${t('Ver trayectoria completa', 'View full experience')}</button>`,
+      }),
+      ...posts.map((p) =>
+        postCard({
+          meta: formatFileDate(p.date),
+          text: localText(p.text),
+          images: p.images,
+          actions: p.url
+            ? `<a class="post-action-btn" href="${esc(p.url)}" target="_blank" rel="noopener">${t('Ver en', 'View on')} ${esc(new URL(p.url).hostname.replace(/^www\./, ''))} ${ICON.ext}</a>`
+            : '',
+        })
+      ),
+      postCard({ meta: secondJob.period, lead: jobLead(secondJob), text: secondJob.desc }),
+      postCard({
+        meta: t('Proyecto destacado', 'Featured project'),
+        lead: flagship.title,
+        text: flagship.description,
+        actions: `
+          <button type="button" class="post-action-btn" data-inspect-project="${esc(flagship.id)}">${t('Ver detalle', 'View details')} ${ICON.ext}</button>
+          ${flagship.videoUrl ? `<a class="post-action-btn" href="${esc(flagship.videoUrl)}" target="_blank" rel="noopener">${ICON.play}<span>${t('Ver demo en YouTube', 'Watch demo on YouTube')}</span></a>` : ''}`,
+      }),
+    ].join('');
   }
 
   function renderZenProfile() {
@@ -359,6 +433,7 @@
         <div class="social-tabs" aria-label="${t('Secciones del perfil', 'Profile sections')}">
           <button type="button" class="social-tab" data-social-tab="posts" aria-pressed="${String(socialFeedTab === 'posts')}">${t('Posts', 'Posts')}</button>
           <button type="button" class="social-tab" data-social-tab="experience" aria-pressed="${String(socialFeedTab === 'experience')}">${t('Trayectoria', 'Experience')}</button>
+          <button type="button" class="social-tab" data-social-tab="github" aria-pressed="${String(socialFeedTab === 'github')}">GitHub</button>
         </div>
 
         <div class="profile-feed">${renderProfileFeed()}</div>
@@ -925,7 +1000,7 @@
   }
 
   function renderWsDesktop() {
-    const { PROFILE, PROJECTS } = Twili;
+    const { PROFILE, GITHUB } = Twili;
     const now = new Date();
     const hh = String(now.getHours()).padStart(2, '0');
     const mm = String(now.getMinutes()).padStart(2, '0');
@@ -941,8 +1016,9 @@
 
         <section class="glass-widget">
           <p class="bento-label">GitHub · @${esc(PROFILE.githubStats.user)}</p>
-          <p class="bento-value" style="margin-bottom:6px">${esc(PROFILE.githubStats.focus)}</p>
-          <p class="bento-sub">${esc(PROFILE.githubStats.repos)} · ${PROJECTS.length} ${t('destacados', 'featured')}</p>
+          <p class="bento-value" style="margin-bottom:10px">${GITHUB.contributions} ${t('contribuciones en el último año', 'contributions in the last year')}</p>
+          ${renderGithubHeatmap()}
+          <p class="bento-sub">${GITHUB.publicRepos} ${t('repositorios públicos', 'public repositories')} · ${GITHUB.languages.slice(0, 3).map(([name]) => esc(name)).join(', ')}</p>
           <div class="btn-row" style="margin-top:12px">
             <a class="btn" href="${esc(PROFILE.github)}" target="_blank" rel="noopener">${t('Abrir GitHub', 'Open GitHub')} ↗</a>
           </div>
@@ -1090,6 +1166,9 @@
     }
 
     if (e.target.closest('[data-open-avatar]')) return openAvatarLightbox();
+
+    const photo = e.target.closest('[data-open-photo]');
+    if (photo) return openPhoto({ src: photo.dataset.openPhoto, alt: photo.querySelector('img').alt });
 
     const dolphinView = e.target.closest('[data-dolphin-view]');
     if (dolphinView) {

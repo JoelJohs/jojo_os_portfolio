@@ -42,8 +42,6 @@
         },
         githubStats: {
           user: 'JoelJohs',
-          focus: 'Backend · Node.js · Django · SQL',
-          repos: '20+ repositorios públicos',
           os: 'Arch Linux · Hyprland (Twili)',
         },
       },
@@ -170,8 +168,6 @@
         },
         githubStats: {
           user: 'JoelJohs',
-          focus: 'Backend · Node.js · Django · SQL',
-          repos: '20+ public repositories',
           os: 'Arch Linux · Hyprland (Twili)',
         },
       },
@@ -304,6 +300,16 @@
       stack: ['Arch Linux', 'Hyprland', 'Wayland', 'Matugen', 'Shell'],
     },
   ];
+
+  // Publicaciones de la pestaña Posts; se ordenan solas por fecha. Fotos (1 a 4) en assets/posts/.
+  // `en`, `images` y `url` (enlace al post original en LinkedIn, X, Instagram...) son opcionales:
+  // {
+  //   date: '2026-12-31',
+  //   text: { es: 'Primera línea.\nSegunda línea.', en: 'First line.\nSecond line.' },
+  //   images: [{ src: 'assets/posts/foto.webp', alt: { es: 'Qué se ve en la foto', en: 'What the photo shows' } }],
+  //   url: 'https://www.linkedin.com/posts/...',
+  // },
+  Twili.POSTS = [];
 
   const BOOKS_BASE = [
     { id: 'think-like-a-programmer', title: 'Think Like a Programmer', author: 'V. Anton Spraul', progress: 64 },
