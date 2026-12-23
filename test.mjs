@@ -195,7 +195,8 @@ T.setWorkspace('projects');
 assert.equal(T.PROJECTS.length, 2);
 for (const p of T.PROJECTS) for (const l of p.links) assert.match(l.url, /^https:\/\/github\.com\/JoelJohs\/[\w-]+$/, `Link must point to a repo: ${l.label}`);
 assert.ok(els['workspace-stage'].innerHTML.includes('Obsidian Vault'));
-assert.ok(els['workspace-stage'].innerHTML.includes('https://youtu.be/n2SL2EVgVLw'));
+assert.equal(T.PROJECTS[0].id, 'twili', 'Twili goes first');
+assert.ok(els['workspace-stage'].innerHTML.includes('https://github.com/JoelJohs/twili-cli'), 'Twili note opens by default');
 assert.ok(els['workspace-stage'].innerHTML.includes('Neovim — Proyectos en desarrollo'));
 
 T.setWorkspace('library');

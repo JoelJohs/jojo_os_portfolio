@@ -88,12 +88,12 @@
         {
           name: 'Twili Portfolio v2',
           tag: 'WIP',
-          desc: 'Este portafolio, hecho en HTML, CSS y JS sin frameworks.',
+          desc: 'Este portafolio, en HTML, CSS y JS sin frameworks. Ya tiene escritorio con widgets, publicaciones, actividad de GitHub y certificaciones.',
         },
         {
-          name: 'Arcade / Microjuego WS 04',
-          tag: 'WIP',
-          desc: 'Juego corto de navegador conectado al sistema de logros.',
+          name: 'The Devs',
+          tag: 'JUGABLE',
+          desc: 'Simulador de vida de un dev en un cuarto isométrico: trabaja, come, descansa y paga la renta. Ya se juega en el workspace 04.',
         },
       ],
       experience: [
@@ -217,12 +217,12 @@
         {
           name: 'Twili Portfolio v2',
           tag: 'WIP',
-          desc: 'This portfolio, built with vanilla HTML, CSS, and JS without frameworks.',
+          desc: 'This portfolio, in HTML, CSS, and JS without frameworks. It now has a widget desktop, posts, GitHub activity, and certifications.',
         },
         {
-          name: 'Arcade / Minigame WS 04',
-          tag: 'WIP',
-          desc: 'Short browser game wired into the achievements system.',
+          name: 'The Devs',
+          tag: 'PLAYABLE',
+          desc: 'Dev life sim in an isometric room: work, eat, rest, and pay the rent. Already playable in workspace 04.',
         },
       ],
       experience: [
@@ -292,18 +292,18 @@
 
   const PROJECTS_BASE = [
     {
-      id: 'finguardian',
-      title: 'FinGuardian',
-      image: null,
-      videoUrl: 'https://youtu.be/n2SL2EVgVLw',
-      stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'JWT'],
-    },
-    {
       id: 'twili',
       title: 'Twili v1.0',
       image: null,
       videoUrl: null,
       stack: ['Quickshell', 'QML', 'Rust', 'Lua', 'Hyprland', 'Arch Linux', 'Matugen'],
+    },
+    {
+      id: 'finguardian',
+      title: 'FinGuardian',
+      image: null,
+      videoUrl: 'https://youtu.be/n2SL2EVgVLw',
+      stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'JWT'],
     },
   ];
 

@@ -4,7 +4,7 @@
 
   let currentWs = 'home';
   let socialFeedTab = 'posts';
-  let activeProjectId = 'finguardian';
+  let activeProjectId = 'twili';
   let zenPageTheme = 'dark';
   let zenSidebarOpen = false;
   let jugando = false;
