@@ -228,10 +228,13 @@ assert.ok(componentsCss.includes('container: tile / inline-size'));
 assert.ok(componentsCss.includes('@container tile'));
 assert.ok(!componentsCss.includes('100vw'), 'Modals should use 100dvw instead of 100vw');
 
-// 7. Audit fixes: empty certifications, dynamic Dolphin size, Alt+num guard, inspectBook, launcher filter, lazy wallpapers
-assert.equal(T.CERTIFICATIONS.length, 0);
+// 7. Audit fixes: certifications have a way to be opened, dynamic Dolphin size, Alt+num guard, inspectBook, launcher filter, lazy wallpapers
+for (const c of T.CERTIFICATIONS) {
+  assert.ok(c.type === 'url' ? c.url.startsWith('https://') : fs.existsSync(c.file), `Certificate cannot be opened: ${c.id}`);
+  assert.ok(c.notes, `Missing notes: ${c.id}`);
+}
 T.setWorkspace('library');
-assert.ok(els['workspace-stage'].innerHTML.includes('1 archivo · 50 KB'));
+assert.ok(els['workspace-stage'].innerHTML.includes(`${T.CERTIFICATIONS.length + 1} archivos · 50 KB`));
 
 assert.equal(els['wall-strips'].innerHTML, '', 'Wallpaper strips should load lazily when dialog opens');
 

@@ -144,6 +144,12 @@
           notes: 'Catálogo de code smells y pasos concretos para limpiar código viejo sin cambiar lo que hace.',
         },
       },
+      certs: {
+        'fcc-responsive-web-design': { notes: 'Certificación de 300 horas sobre HTML, CSS y diseño web adaptable a distintos tamaños de pantalla.' },
+        'google-ai-essentials': { notes: 'Curso de Google sobre el uso de herramientas de IA generativa en el trabajo.' },
+        'google-introduction-to-ai': { notes: 'Curso de Google sobre qué es la IA, cómo se entrena, sus límites y por qué necesita supervisión humana.' },
+        'linkedin-aws-servicios-principales': { notes: 'Curso sobre los servicios principales de AWS: cómputo, almacenamiento, bases de datos y redes de distribución de contenido.' },
+      },
       achievements: [
         { id: 'ws-explorer', title: 'Hyprland Hopper', desc: 'Visita tres workspaces distintos.' },
         { id: 'matugen-fan', title: 'Ricer de Corazón', desc: 'Aplica un fondo Matugen desde el selector.' },
@@ -266,6 +272,12 @@
           notes: 'Catalog of code smells and concrete steps to clean up legacy code without changing its behavior.',
         },
       },
+      certs: {
+        'fcc-responsive-web-design': { notes: '300-hour certification covering HTML, CSS, and web design that adapts to different screen sizes.' },
+        'google-ai-essentials': { notes: 'Google course on using generative AI tools at work.' },
+        'google-introduction-to-ai': { notes: 'Google course on what AI is, how it is trained, its limits, and why it needs human oversight.' },
+        'linkedin-aws-servicios-principales': { notes: 'Course on core AWS services: compute, storage, databases, and content delivery networks (taught in Spanish).' },
+      },
       achievements: [
         { id: 'ws-explorer', title: 'Hyprland Hopper', desc: 'Visit three different workspaces.' },
         { id: 'matugen-fan', title: 'Ricer at Heart', desc: 'Apply a Matugen wallpaper from the picker.' },
@@ -308,8 +320,45 @@
     { group: 'AI Tools', items: ['Codex', 'Claude', 'Antigravity', 'OpenCode', 'Hermes Agent'] },
   ];
 
-  // shortcut: agrega certificados aqui cuando subas los archivos reales a assets/certs/
-  Twili.CERTIFICATIONS = [];
+  // type 'pdf' | 'png': file en assets/certs/. type 'url': certificado que solo existe como pagina web
+  const CERTS_BASE = [
+    {
+      id: 'fcc-responsive-web-design',
+      title: 'Responsive Web Design V8',
+      issuer: 'freeCodeCamp',
+      date: '2023-12-21',
+      type: 'url',
+      filename: 'freeCodeCamp_Responsive_Web_Design.url',
+      url: 'https://www.freecodecamp.org/certification/joeljohs/responsive-web-design',
+    },
+    {
+      id: 'google-ai-essentials',
+      title: 'Google AI Essentials',
+      issuer: 'Google · Coursera',
+      date: '2025-12-03',
+      type: 'url',
+      filename: 'Google_AI_Essentials.url',
+      url: 'https://www.coursera.org/account/accomplishments/verify/9ZUSV5LROIDY',
+    },
+    {
+      id: 'google-introduction-to-ai',
+      title: 'Introduction to AI',
+      issuer: 'Google · Coursera',
+      date: '2025-10-28',
+      type: 'url',
+      filename: 'Google_Introduction_to_AI.url',
+      url: 'https://www.coursera.org/account/accomplishments/verify/E8TAQKZ6VETN',
+    },
+    {
+      id: 'linkedin-aws-servicios-principales',
+      title: 'Introducción a AWS: Servicios principales',
+      issuer: 'LinkedIn Learning',
+      date: '2026-01-10',
+      type: 'url',
+      filename: 'LinkedIn_AWS_Servicios_Principales.url',
+      url: 'https://www.linkedin.com/learning/certificates/22aa1134a27ffbcca85871eb35431178df9ac86903f2487615960f4ebdde850b',
+    },
+  ];
 
   Twili.WALLPAPERS = [
     { id: 'wall-frieren-fanart', name: 'Frieren Sky', image: 'assets/wallpapers/frieren-fanart.webp', thumb: 'assets/wallpapers/thumbs/frieren-fanart.webp' },
@@ -328,6 +377,7 @@
     Twili.WIP_PROJECTS = loc.wip;
     Twili.EXPERIENCE = loc.experience;
     Twili.BOOKS = BOOKS_BASE.map((b) => ({ ...b, ...loc.books[b.id] }));
+    Twili.CERTIFICATIONS = CERTS_BASE.map((c) => ({ ...c, ...loc.certs[c.id] }));
     Twili.ACHIEVEMENTS = loc.achievements;
   }
 

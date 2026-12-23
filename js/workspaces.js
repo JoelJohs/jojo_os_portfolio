@@ -94,6 +94,14 @@
     </svg>`;
   }
 
+  function dolphinLinkIcon() {
+    return `<svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M12 3h17l9 9v31.2a1.8 1.8 0 0 1-1.8 1.8H12a1.8 1.8 0 0 1-1.8-1.8V4.8A1.8 1.8 0 0 1 12 3Z" fill="#f5f6f7" stroke="#c6cbd0"/>
+      <path d="M29 3v9h9" fill="#dfe3e6" stroke="#c6cbd0"/>
+      <g fill="none" stroke="#3b8fc4" stroke-width="1.8"><circle cx="24" cy="27" r="9"/><path d="M15 27h18M24 18c5.4 5 5.4 13 0 18-5.4-5-5.4-13 0-18Z"/></g>
+    </svg>`;
+  }
+
   function dolphinImageIcon() {
     return `<svg viewBox="0 0 48 48" aria-hidden="true">
       <path d="M12 3h17l9 9v31.2a1.8 1.8 0 0 1-1.8 1.8H12a1.8 1.8 0 0 1-1.8-1.8V4.8A1.8 1.8 0 0 1 12 3Z" fill="#f5f6f7" stroke="#c6cbd0"/>
@@ -173,21 +181,23 @@
   function inspectCert(id) {
     const c = Twili.CERTIFICATIONS.find((item) => item.id === id);
     if (!c) return;
-    const viewer = c.type === 'pdf' ? 'zathura' : 'loupe';
+    const viewer = { pdf: 'zathura', url: 'zen' }[c.type] ?? 'loupe';
     const mediaHtml = c.file
       ? c.type === 'pdf'
         ? `<div class="btn-row" style="margin:12px 0"><a class="btn btn-primary" href="${esc(c.file)}" target="_blank" rel="noopener">${t('Abrir PDF', 'Open PDF')} (${esc(c.filename)}) ${ICON.ext}</a></div>`
         : `<img class="project-cover" src="${esc(c.file)}" alt="${t('Certificado', 'Certificate')} ${esc(c.title)}">`
+      : c.type === 'url'
+      ? ''
       : `<div class="cert-placeholder">${t('Archivo aún no subido', 'File not uploaded yet')} (assets/certs/${esc(c.filename)}). ${t('Puedes ver la credencial en LinkedIn.', 'You can view the credential on LinkedIn.')}</div>`;
 
     openFloatWindow({
       path: `${viewer} — ${c.filename}`,
       title: c.title,
       html: `
-        <p class="hero-role">${esc(c.issuer)} · ${esc(c.date)}</p>
+        <p class="hero-role">${esc(c.issuer)} · ${esc(formatFileDate(c.date))}</p>
         ${mediaHtml}
         <p class="hero-summary">${esc(c.notes)}</p>
-        ${c.url ? `<div class="btn-row"><a class="btn btn-primary" href="${esc(c.url)}" target="_blank" rel="noopener">${t('Ver en LinkedIn', 'View on LinkedIn')} ${ICON.ext}</a></div>` : ''}
+        ${c.url ? `<div class="btn-row"><a class="btn btn-primary" href="${esc(c.url)}" target="_blank" rel="noopener">${t('Ver certificado', 'View certificate')} ${ICON.ext}</a></div>` : ''}
       `,
     });
   }
@@ -707,7 +717,7 @@
         name: c.filename,
         size: c.size || '—',
         modified: formatFileDate(c.modified || c.date),
-        type: c.type === 'pdf' ? t('Documento PDF', 'PDF Document') : t('Imagen PNG', 'PNG Image'),
+        type: { pdf: t('Documento PDF', 'PDF Document'), url: t('Enlace web', 'Web link') }[c.type] ?? t('Imagen PNG', 'PNG Image'),
         kind: c.type,
         certId: c.id,
       })),
@@ -733,7 +743,7 @@
     const filesLabel = `${files.length} ${files.length === 1 ? t('archivo', 'file') : t('archivos', 'files')}`;
 
     const fileRow = (f) => {
-      const icon = f.kind === 'pdf' ? dolphinPdfIcon() : dolphinImageIcon();
+      const icon = ({ pdf: dolphinPdfIcon, url: dolphinLinkIcon }[f.kind] ?? dolphinImageIcon)();
       const content = `
         <span class="dolphin-file-icon">${icon}</span>
         <span class="dolphin-file-name">${esc(f.name)}</span>
