@@ -92,12 +92,6 @@
   font-weight: 600;
 }
 
-.bento-sub {
-  margin: 4px 0 0;
-  font-size: 0.82rem;
-  color: var(--on-surface-variant);
-}
-
 .btn-row {
   display: flex;
   flex-wrap: wrap;
@@ -2648,17 +2642,24 @@ button.app-crumb:hover {
 
 /* === Desktop Workspace (Transparent + Linux Glass Widgets) === */
 .desktop-stage {
-  height: 100%;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  align-content: start;
-  gap: 14px;
+  position: relative;
+  max-width: 1120px;
+  max-height: 100%;
+  margin: 0 auto;
   padding: 16px;
+  overflow-y: auto;
+  display: grid;
+  grid-template:
+    'profile clock fetch' auto
+    'calendar clock fetch' 1fr
+    'calendar github fetch' auto / 240px 1fr 270px;
+  gap: var(--gap-in);
   animation: ws-enter var(--dur-spatial) var(--ease-decel);
 }
 
 .glass-widget {
-  padding: 18px 20px;
+  min-width: 0;
+  padding: 16px;
   border-radius: var(--radius-window);
   border: 1px solid var(--crystal-border);
   background: var(--island-surface);
@@ -2666,17 +2667,167 @@ button.app-crumb:hover {
   -webkit-backdrop-filter: var(--blur-shell);
   box-shadow: var(--shadow-float);
 }
-.widget-clock {
-  font-family: var(--font-mono);
-  font-size: clamp(2rem, 1.2rem + 3vw, 3rem);
+
+.widget-profile {
+  grid-area: profile;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.widget-profile img {
+  flex: none;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  object-fit: cover;
+}
+.widget-profile strong,
+.widget-profile span {
+  display: block;
+}
+.widget-profile span {
+  font-size: 0.78rem;
+  color: var(--on-surface-variant);
+}
+
+.widget-calendar {
+  grid-area: calendar;
+}
+.cal-month {
+  margin: 0 0 10px;
+  font-size: 0.76rem;
   font-weight: 700;
-  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
   color: var(--primary);
 }
-.widget-date {
-  margin-top: 6px;
-  font-size: 0.88rem;
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  font-size: 0.76rem;
+  text-align: center;
+  line-height: 38px;
+}
+.cal-grid b {
   color: var(--on-surface-variant);
+}
+.cal-grid .is-out {
+  opacity: 0.4;
+}
+.cal-grid .is-today {
+  border-radius: var(--radius-control);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+}
+
+/* Stacked digits, minutes shifted right, like DigitalClockCard.qml */
+.widget-clock {
+  grid-area: clock;
+  display: grid;
+  place-content: center;
+  font-size: clamp(5rem, 9vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+}
+.widget-clock span:last-child {
+  margin-left: 0.55em;
+  color: var(--primary);
+}
+
+.widget-github {
+  grid-area: github;
+}
+.widget-github .gh-heatmap {
+  margin: 10px 0 12px;
+}
+
+.widget-fetch {
+  grid-area: fetch;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+.widget-fetch p {
+  margin: 0;
+}
+.widget-fetch pre {
+  width: max-content;
+  margin: 24px auto;
+  font: inherit;
+  line-height: 1.25;
+  color: var(--primary);
+}
+.widget-fetch dl {
+  margin: 0;
+}
+.widget-fetch dl div {
+  display: grid;
+  grid-template-columns: 7ch 1fr;
+  line-height: 2.1;
+}
+.widget-fetch dt {
+  font-weight: 600;
+  color: var(--primary);
+}
+.widget-fetch dd {
+  margin: 0;
+}
+.fetch-palette {
+  display: flex;
+  gap: 8px;
+  margin-top: 22px;
+}
+.fetch-palette i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.cava {
+  position: fixed;
+  inset: auto calc(var(--chassis-border) + 10px) var(--chassis-border);
+  height: 34dvh;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cava i {
+  flex: 1;
+  border-radius: var(--radius-pill) var(--radius-pill) 0 0;
+  background: linear-gradient(color-mix(in srgb, var(--primary) 50%, transparent), var(--primary));
+  opacity: 0.8;
+  transform: translateY(45%);
+  animation: cava-bar 1s ease-in-out infinite alternate;
+}
+@keyframes cava-bar {
+  from { transform: translateY(85%); }
+  to { transform: translateY(10%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cava i { animation: none; }
+}
+
+@media (max-width: 1000px) {
+  .desktop-stage {
+    max-height: none;
+    padding: 0;
+    grid-template:
+      'clock clock' auto
+      'profile fetch' auto
+      'calendar fetch' 1fr
+      'github github' auto / 1fr 1fr;
+  }
+  .widget-clock {
+    padding-block: 28px;
+  }
+}
+@media (max-width: 620px) {
+  .desktop-stage {
+    grid-template: 'clock' 'profile' 'github' 'calendar' 'fetch' / minmax(0, 1fr);
+  }
 }
 
 /* === Native Modal Dialog: Twili Launcher === */

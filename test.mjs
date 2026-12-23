@@ -345,6 +345,9 @@ T.POSTS = realPosts;
 assert.match(T.GITHUB.levels, /^[0-4]{360,378}$/);
 assert.ok(T.GITHUB.contributions >= 0 && T.GITHUB.repos.every((r) => r.url.startsWith('https://github.com/')));
 T.setWorkspace('desktop');
-assert.ok(els['workspace-stage'].innerHTML.includes('gh-heatmap'));
+const desktop = els['workspace-stage'].innerHTML;
+assert.ok(desktop.includes('gh-heatmap'));
+assert.equal(desktop.match(/class="is-today"/g)?.length, 1, 'Calendar marks today exactly once');
+assert.ok(desktop.includes(`<span class="is-today">${new Date().getDate()}</span>`));
 
 console.log('ALL TESTS PASSED');

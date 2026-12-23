@@ -42,7 +42,6 @@
         },
         githubStats: {
           user: 'JoelJohs',
-          os: 'Arch Linux · Hyprland (Twili)',
         },
       },
       workspaces: [
@@ -168,7 +167,6 @@
         },
         githubStats: {
           user: 'JoelJohs',
-          os: 'Arch Linux · Hyprland (Twili)',
         },
       },
       workspaces: [

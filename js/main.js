@@ -190,7 +190,10 @@
       el.textContent = timeStr;
       el.dateTime = now.toISOString();
       const desktopClock = document.getElementById('desktop-clock');
-      if (desktopClock) desktopClock.textContent = timeStr;
+      if (desktopClock) {
+        desktopClock.firstElementChild.textContent = hh;
+        desktopClock.lastElementChild.textContent = mm;
+      }
     };
     tick();
     setInterval(tick, 15000);

@@ -999,35 +999,84 @@
     `;
   }
 
+  const ARCH_LOGO = String.raw`
+      /\
+     /  \
+    /\   \
+   /      \
+  /   ,,   \
+ /   |  |  -\
+/_-''    ''-_\ `.slice(1);
+
+  // Same look as the Twili CAVA layer, but the movement is only decorative: no audio is read
+  const cavaBars = Array.from({ length: 64 }, (_, i) => {
+    const height = 30 + 45 * Math.abs(Math.sin(i * 0.21)) + 25 * Math.abs(Math.sin(i * 1.7));
+    return `<i style="height:${height.toFixed(0)}%;animation-duration:${900 + ((i * i * 37) % 700)}ms;animation-delay:-${(i * i * 113) % 1600}ms"></i>`;
+  }).join('');
+
+  function renderCalendar(now) {
+    const locale = t('es-MX', 'en-US');
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const offset = new Date(year, month, 1).getDay();
+    const cells = Math.ceil((offset + new Date(year, month + 1, 0).getDate()) / 7) * 7;
+    const days = Array.from({ length: cells }, (_, i) => {
+      const day = new Date(year, month, i - offset + 1);
+      const cls = day.getMonth() !== month ? 'is-out' : day.getDate() === now.getDate() ? 'is-today' : '';
+      return `<span class="${cls}">${day.getDate()}</span>`;
+    });
+    return `
+      <p class="cal-month">${esc(now.toLocaleDateString(locale, { month: 'long', year: 'numeric' }))}</p>
+      <div class="cal-grid" role="img" aria-label="${esc(now.toLocaleDateString(locale, { dateStyle: 'full' }))}">
+        ${[...t('DLMMJVS', 'SMTWTFS')].map((d) => `<b>${d}</b>`).join('')}${days.join('')}
+      </div>`;
+  }
+
+  // Same cards as the Twili dashboard: profile, calendar, stacked clock and CAVA
   function renderWsDesktop() {
     const { PROFILE, GITHUB } = Twili;
     const now = new Date();
     const hh = String(now.getHours()).padStart(2, '0');
     const mm = String(now.getMinutes()).padStart(2, '0');
-    const dateStr = now.toLocaleDateString(t('es-MX', 'en-US'), { weekday: 'long', day: 'numeric', month: 'long' });
+    const fetchRows = [
+      ['os', 'Arch Linux'],
+      ['wm', 'Hyprland'],
+      ['dots', 'Twili'],
+      ['panel', 'Quickshell'],
+      ['term', 'kitty'],
+      ['shell', 'fish'],
+    ];
 
     return `
+      <div class="cava" aria-hidden="true">${cavaBars}</div>
       <div class="desktop-stage">
-        <section class="glass-widget">
-          <p class="bento-label">${t('Reloj', 'Clock')}</p>
-          <div class="widget-clock" id="desktop-clock">${hh}:${mm}</div>
-          <div class="widget-date">${esc(dateStr)}</div>
-        </section>
-
-        <section class="glass-widget">
-          <p class="bento-label">GitHub · @${esc(PROFILE.githubStats.user)}</p>
-          <p class="bento-value" style="margin-bottom:10px">${GITHUB.contributions} ${t('contribuciones en el último año', 'contributions in the last year')}</p>
-          ${renderGithubHeatmap()}
-          <p class="bento-sub">${GITHUB.publicRepos} ${t('repositorios públicos', 'public repositories')} · ${GITHUB.languages.slice(0, 3).map(([name]) => esc(name)).join(', ')}</p>
-          <div class="btn-row" style="margin-top:12px">
-            <a class="btn" href="${esc(PROFILE.github)}" target="_blank" rel="noopener">${t('Abrir GitHub', 'Open GitHub')} ↗</a>
+        <section class="glass-widget widget-profile">
+          <img src="${esc(PROFILE.avatar)}" alt="" width="56" height="56">
+          <div>
+            <strong>Joel Hernández</strong>
+            <span>jojo@twili</span>
+            <span>${esc(PROFILE.location)}</span>
           </div>
         </section>
 
-        <section class="glass-widget">
-          <p class="bento-label">${t('Sistema · Twili', 'System · Twili')}</p>
-          <p class="bento-value" style="margin-bottom:6px">${esc(PROFILE.githubStats.os)}</p>
-          <p class="bento-sub">${esc(PROFILE.location)}</p>
+        <section class="glass-widget widget-calendar">${renderCalendar(now)}</section>
+
+        <section class="glass-widget widget-clock" id="desktop-clock">
+          <span>${hh}</span><i class="sr-only">:</i><span>${mm}</span>
+        </section>
+
+        <section class="glass-widget widget-github">
+          <p class="bento-label">GitHub · @${esc(PROFILE.githubStats.user)}</p>
+          <p class="bento-value">${GITHUB.contributions} ${t('contribuciones en el último año', 'contributions in the last year')}</p>
+          ${renderGithubHeatmap()}
+          <a class="btn" href="${esc(PROFILE.github)}" target="_blank" rel="noopener">${t('Abrir GitHub', 'Open GitHub')} ↗</a>
+        </section>
+
+        <section class="glass-widget widget-fetch">
+          <p aria-hidden="true"><span class="tok-key">❯</span> fetch</p>
+          <pre aria-hidden="true">${ARCH_LOGO}</pre>
+          <dl>${fetchRows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+          <div class="fetch-palette" aria-hidden="true">${['primary', 'secondary', 'tertiary', 'on-surface', 'on-surface-variant', 'outline'].map((c) => `<i style="background:var(--${c})"></i>`).join('')}</div>
         </section>
       </div>
     `;
