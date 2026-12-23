@@ -231,6 +231,8 @@ assert.ok(!componentsCss.includes('100vw'), 'Modals should use 100dvw instead of
 // 7. Audit fixes: certifications have a way to be opened, dynamic Dolphin size, Alt+num guard, inspectBook, launcher filter, lazy wallpapers
 for (const c of T.CERTIFICATIONS) {
   assert.ok(c.type === 'url' ? c.url.startsWith('https://') : fs.existsSync(c.file), `Certificate cannot be opened: ${c.id}`);
+  // An unknown group would silently drop the file from Dolphin
+  assert.ok(['cert', 'course'].includes(c.group), `Unknown group: ${c.id}`);
   assert.ok(c.notes, `Missing notes: ${c.id}`);
 }
 T.setWorkspace('library');

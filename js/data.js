@@ -321,9 +321,11 @@
   ];
 
   // type 'pdf' | 'png': file en assets/certs/. type 'url': certificado que solo existe como pagina web
+  // group 'cert' (certificacion) | 'course' (constancia de curso)
   const CERTS_BASE = [
     {
       id: 'fcc-responsive-web-design',
+      group: 'cert',
       title: 'Responsive Web Design V8',
       issuer: 'freeCodeCamp',
       date: '2023-12-21',
@@ -333,6 +335,7 @@
     },
     {
       id: 'google-ai-essentials',
+      group: 'course',
       title: 'Google AI Essentials',
       issuer: 'Google · Coursera',
       date: '2025-12-03',
@@ -342,6 +345,7 @@
     },
     {
       id: 'google-introduction-to-ai',
+      group: 'course',
       title: 'Introduction to AI',
       issuer: 'Google · Coursera',
       date: '2025-10-28',
@@ -351,6 +355,7 @@
     },
     {
       id: 'linkedin-aws-servicios-principales',
+      group: 'course',
       title: 'Introducción a AWS: Servicios principales',
       issuer: 'LinkedIn Learning',
       date: '2026-01-10',

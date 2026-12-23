@@ -720,6 +720,7 @@
         type: { pdf: t('Documento PDF', 'PDF Document'), url: t('Enlace web', 'Web link') }[c.type] ?? t('Imagen PNG', 'PNG Image'),
         kind: c.type,
         certId: c.id,
+        group: c.group,
       })),
       {
         name: 'CV_Joel_Hernandez.pdf',
@@ -727,6 +728,7 @@
         modified: formatFileDate(PROFILE.cvDate),
         type: t('Documento PDF', 'PDF Document'),
         kind: 'pdf',
+        group: 'doc',
         href: PROFILE.cv,
       },
     ].sort((a, b) => a.name.localeCompare(b.name));
@@ -742,6 +744,12 @@
     const totalSize = formatTotalSize(files);
     const filesLabel = `${files.length} ${files.length === 1 ? t('archivo', 'file') : t('archivos', 'files')}`;
 
+    const groups = [
+      ['cert', t('Certificaciones', 'Certifications')],
+      ['course', t('Cursos', 'Courses')],
+      ['doc', t('Documentos', 'Documents')],
+    ];
+
     const fileRow = (f) => {
       const icon = ({ pdf: dolphinPdfIcon, url: dolphinLinkIcon }[f.kind] ?? dolphinImageIcon)();
       const content = `
@@ -750,7 +758,7 @@
         <span class="df-size">${esc(f.size)}</span>
         <span class="df-type">${esc(f.type)}</span>
         <span class="df-date">${esc(f.modified)}</span>`;
-      const filter = `data-name="${esc(`${f.name} ${f.type}`.toLowerCase())}"`;
+      const filter = `data-group="${f.group}" data-name="${esc(`${f.name} ${f.type}`.toLowerCase())}"`;
       return f.href
         ? `<a class="dolphin-file" href="${esc(f.href)}" target="_blank" rel="noopener" ${filter} title="${t('Abrir', 'Open')} ${esc(f.name)}">${content}</a>`
         : `<button type="button" class="dolphin-file" data-inspect-cert="${esc(f.certId)}" ${filter} title="${t('Abrir', 'Open')} ${esc(f.name)}">${content}</button>`;
@@ -801,7 +809,12 @@
                 <div class="dolphin-detail-head" aria-hidden="true">
                   <span></span><span>${t('Nombre', 'Name')}</span><span>${t('Tamaño', 'Size')}</span><span>${t('Tipo', 'Type')}</span><span>${t('Modificado', 'Modified')}</span>
                 </div>
-                ${files.map(fileRow).join('')}
+                ${groups
+                  .map(([id, label]) => {
+                    const rows = files.filter((f) => f.group === id);
+                    return rows.length ? `<h2 class="dolphin-group" data-group="${id}">${label}</h2>${rows.map(fileRow).join('')}` : '';
+                  })
+                  .join('')}
               </div>
               <div class="dolphin-empty" hidden>${t('Sin resultados.', 'No results.')}</div>
             </div>
@@ -993,6 +1006,9 @@
       const match = !q || (item.dataset.name ?? '').includes(q);
       item.hidden = !match;
       if (match) shown += 1;
+    }
+    for (const head of app.querySelectorAll('.dolphin-group')) {
+      head.hidden = !items.some((item) => !item.hidden && item.dataset.group === head.dataset.group);
     }
     const status = app.querySelector('[data-dolphin-status]');
     const totalSize = status?.dataset.totalSize || '';

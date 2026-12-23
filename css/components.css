@@ -1891,6 +1891,14 @@ button.app-crumb:hover {
   padding: 10px;
   overflow-y: auto;
 }
+.dolphin-group {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 8px 6px 4px;
+  border-bottom: 1px solid var(--card-border);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
 .dolphin-file {
   display: flex;
   flex-direction: column;
