@@ -23,9 +23,14 @@
   <title>Joel Hernández — Twili Portfolio</title>
   <meta name="description" content="Portafolio de Joel Josafat Hernández Saucedo, desarrollador backend y full-stack. Interfaz inspirada en Twili y Hyprland.">
   <link rel="icon" href="assets/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Orbitron:wght@700;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://joeljohs.github.io/jojo_os_portfolio/">
+  <meta property="og:title" content="Joel Hernández — Backend &amp; Full-Stack Developer">
+  <meta property="og:description" content="Portafolio de Joel Josafat Hernández Saucedo, desarrollador backend y full-stack. Interfaz inspirada en Twili y Hyprland.">
+  <meta property="og:image" content="https://joeljohs.github.io/jojo_os_portfolio/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/themes.css">
   <link rel="stylesheet" href="css/chassis.css">
@@ -101,7 +106,7 @@
   </header>
 
   <!-- Dynamic Workspace Stage (initial WS 01 shell visible before JS mounts) -->
-  <main class="workspace-stage" id="workspace-stage" aria-live="polite">
+  <main class="workspace-stage" id="workspace-stage">
     <div class="workspace-grid">
       <section class="tile tile-master tile-zen is-focused" data-tile="master" aria-label="Zen Browser — Perfil">
         <div class="tile-head">
@@ -155,7 +160,7 @@
       <h1 id="launcher-title" class="launcher-title">Twili Launcher</h1>
       <button type="button" class="launcher-close" commandfor="launcher-dialog" command="close" aria-label="Cerrar launcher">Esc</button>
     </div>
-    <input type="search" id="launcher-input" class="launcher-input" placeholder="Buscar workspace, proyecto, libro, tema..." autofocus aria-label="Filtrar comandos">
+    <input type="search" id="launcher-input" class="launcher-input" placeholder="Buscar workspace, proyecto, libro, tema..." autofocus role="combobox" aria-expanded="true" aria-controls="launcher-list" aria-autocomplete="list" aria-label="Filtrar comandos">
     <ul class="launcher-list" id="launcher-list" role="listbox" aria-label="Comandos disponibles"></ul>
   </dialog>
 
@@ -223,6 +228,7 @@
     </div>
   </dialog>
 
+  <div id="ws-announce" class="sr-only" role="status"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script defer src="js/data.js"></script>

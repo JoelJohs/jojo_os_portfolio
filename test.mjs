@@ -50,6 +50,8 @@ const els = {
   'notif-btn': makeNode('button'),
   'clock': makeNode('time'),
   'toast': makeNode('div'),
+  'ws-announce': makeNode('div'),
+  'theme-toggle': makeNode('button'),
   'lang-toggle': makeNode('button'),
   'lang-code': makeNode('span'),
   'mobile-notice-dialog': makeNode('dialog'),
@@ -67,17 +69,25 @@ const pills = ['home', 'projects', 'library', 'arcade', 'desktop'].map((id) => {
 const storage = new Map([['twili-theme', 'wall-obsolete']]);
 const sessionMap = new Map();
 let mobileMatch = false;
+let storageBlocked = false;
+const schemeMeta = { content: 'light dark' };
 const document = {
   title: '',
   documentElement: { dataset: { theme: 'wall-obsolete' } },
   getElementById: (id) => els[id] || null,
   createElement: (tag) => makeNode(tag),
-  querySelector: (sel) => (sel.startsWith('#') ? els[sel.slice(1)] || null : null),
+  querySelector: (sel) => {
+    if (sel === 'meta[name="color-scheme"]') return schemeMeta;
+    if (sel === '[data-tile="achievements"]') return els['workspace-stage'].innerHTML.includes('data-tile="achievements"') ? els['workspace-stage'] : null;
+    return sel.startsWith('#') ? els[sel.slice(1)] || null : null;
+  },
   querySelectorAll: (sel) => (sel === '.ws-pill' ? pills : []),
   addEventListener() {},
 };
 const windowListeners = {};
+let scrolls = 0;
 const window = {
+  scrollTo() { scrolls += 1; },
   addEventListener(ev, fn) { (windowListeners[ev] ??= []).push(fn); },
   matchMedia: (q) => ({
     matches: q.includes('pointer: coarse') ? mobileMatch : true,
@@ -85,7 +95,10 @@ const window = {
   }),
 };
 const localStorage = {
-  getItem: (k) => (storage.has(k) ? storage.get(k) : null),
+  getItem: (k) => {
+    if (storageBlocked) throw new Error('blocked');
+    return storage.has(k) ? storage.get(k) : null;
+  },
   setItem: (k, v) => storage.set(k, v),
   removeItem: (k) => storage.delete(k),
 };
@@ -276,5 +289,27 @@ assert.equal(els['mobile-notice-title'].textContent, 'Best on desktop');
 assert.equal(els['mobile-notice-close'].textContent, 'Got it');
 T.toggleLang();
 assert.equal(els['mobile-notice-title'].textContent, 'Mejor en escritorio');
+
+// 10. Audit regressions: Arcade recursion, blocked storage toggle, scroll reset, CV size, thumbs
+T.setWorkspace('home');
+T.setWorkspace('arcade'); // 3+ workspaces visited: used to recurse until RangeError
+assert.ok(els['workspace-stage'].innerHTML.includes('data-tile="achievements"'));
+
+scrolls = 0;
+T.refreshCurrentWorkspace();
+assert.equal(scrolls, 0, 'Refreshing must keep the scroll position');
+T.setWorkspace('projects');
+assert.equal(scrolls, 1, 'Changing workspace must scroll to top');
+
+storageBlocked = true;
+const schemes = [1, 2, 3].map(() => {
+  els['theme-toggle']._listeners.click();
+  return schemeMeta.content;
+});
+storageBlocked = false;
+assert.deepEqual(schemes, ['light', 'light dark', 'light'], 'Theme toggle must work without storage');
+
+assert.equal(T.PROFILE.cvSize, `${Math.round(fs.statSync(T.PROFILE.cv).size / 1024)} KB`, 'Update cvSize and cvDate in data.js');
+for (const w of T.WALLPAPERS) assert.ok(fs.existsSync(w.thumb), `Missing thumb: ${w.thumb}`);
 
 console.log('ALL TESTS PASSED');

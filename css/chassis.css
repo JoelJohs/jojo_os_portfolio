@@ -139,7 +139,7 @@ html {
 .bell-btn.has-unread::after {
   content: "";
   position: absolute;
-  top: 4px;
+  top: calc(50% - 8px);
   right: 4px;
   width: 5px;
   height: 5px;

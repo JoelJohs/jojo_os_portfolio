@@ -31,4 +31,4 @@ node test.mjs
 ## Cómo actualizar contenido
 - **Bio, experiencia, stack, proyectos, libros, certificaciones y wallpapers:** `js/data.js`
 - **Paletas Matugen:** `css/themes.css`
-- **Assets:** `assets/docs/` (CV), `assets/img/` (avatar), `assets/wallpapers/` (`.webp`)
+- **Assets:** `assets/docs/` (CV), `assets/img/` (avatar), `assets/wallpapers/` (`.webp`, con miniatura de 400px de alto en `thumbs/`), `assets/fonts/`

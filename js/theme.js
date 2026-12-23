@@ -10,14 +10,6 @@
   const getSystemScheme = () =>
     window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 
-  const storageGet = (key) => {
-    try {
-      return localStorage.getItem(key);
-    } catch {
-      return null;
-    }
-  };
-
   const storageSet = (key, value) => {
     try {
       if (value == null) localStorage.removeItem(key);
@@ -68,21 +60,20 @@
       return;
     }
 
-    const stored = storageGet(SCHEME_KEY);
-    const next = resolveQuickToggle(stored, getSystemScheme());
+    const meta = getMeta();
+    const next = resolveQuickToggle(meta?.content, getSystemScheme());
     delete root.dataset.theme;
     storageSet(THEME_KEY, null);
     storageSet(SCHEME_KEY, next);
 
-    const meta = getMeta();
     if (meta) meta.content = next ?? 'light dark';
     syncThemeUI();
   }
 
   function syncThemeUI() {
     const activeTheme = document.documentElement.dataset.theme;
-    const storedScheme = storageGet(SCHEME_KEY);
-    const current = activeTheme ?? (storedScheme ? `classic-${storedScheme}` : 'system');
+    const scheme = getMeta()?.content;
+    const current = activeTheme ?? (scheme === 'light' || scheme === 'dark' ? `classic-${scheme}` : 'system');
 
     document.querySelectorAll('[data-set-theme]').forEach((el) => {
       el.setAttribute('aria-pressed', String(el.dataset.setTheme === current));
@@ -111,7 +102,7 @@
           id: w.id,
           name: w.name,
           tag: 'MATUGEN',
-          bg: `linear-gradient(to top, rgba(0,0,0,0.65), transparent 55%), url('${w.image}') center / cover`,
+          bg: `linear-gradient(to top, rgba(0,0,0,0.65), transparent 55%), url('${w.thumb}') center / cover`,
         })),
       ];
     };

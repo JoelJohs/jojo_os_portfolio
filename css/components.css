@@ -479,6 +479,8 @@
 }
 .zen-viewport[data-page-theme="dark"] {
   color-scheme: dark;
+  --primary: var(--primary-on-dark);
+  --on-primary: #0f1b30;
   --page-bg: #171a22;
   --page-card: #1e222d;
   --page-hover: rgba(255, 255, 255, 0.035);
@@ -488,6 +490,8 @@
 }
 .zen-viewport[data-page-theme="light"] {
   color-scheme: light;
+  --primary: var(--primary-on-light);
+  --on-primary: #f8fafc;
   --page-bg: #f5f3ee;
   --page-card: #ebe7df;
   --page-hover: rgba(28, 31, 38, 0.04);
@@ -502,6 +506,8 @@
 
 /* === Social Profile Banner (adapted from Joel's banner to Twili tokens) === */
 .profile-banner {
+  --primary: var(--primary-on-dark);
+  --secondary: var(--secondary-on-dark);
   position: relative;
   min-height: 176px;
   padding: 18px 24px 18px 150px;

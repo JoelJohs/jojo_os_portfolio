@@ -24,6 +24,8 @@
     github: 'https://github.com/JoelJohs',
     linkedin: 'https://www.linkedin.com/in/joel-johs',
     cv: 'assets/docs/Joel_Hernandez_Software_Developer.pdf',
+    cvSize: '50 KB',
+    cvDate: '2026-11-30',
     avatar: 'assets/img/yo.webp',
   };
 
@@ -310,12 +312,12 @@
   Twili.CERTIFICATIONS = [];
 
   Twili.WALLPAPERS = [
-    { id: 'wall-frieren-fanart', name: 'Frieren Sky', image: 'assets/wallpapers/frieren-fanart.webp' },
-    { id: 'wall-frieren-flowers', name: 'Frieren', image: 'assets/wallpapers/frieren-flowers.webp' },
-    { id: 'wall-bocchi', name: 'Bocchi', image: 'assets/wallpapers/bocchi.webp' },
-    { id: 'wall-kitasa', name: 'Kitasan', image: 'assets/wallpapers/kitasa-black.webp' },
-    { id: 'wall-oguri', name: 'Oguri Cap', image: 'assets/wallpapers/oguri-cap.webp' },
-    { id: 'wall-cyberpunk', name: 'Cyberpunk', image: 'assets/wallpapers/cyberpunk.webp' },
+    { id: 'wall-frieren-fanart', name: 'Frieren Sky', image: 'assets/wallpapers/frieren-fanart.webp', thumb: 'assets/wallpapers/thumbs/frieren-fanart.webp' },
+    { id: 'wall-frieren-flowers', name: 'Frieren', image: 'assets/wallpapers/frieren-flowers.webp', thumb: 'assets/wallpapers/thumbs/frieren-flowers.webp' },
+    { id: 'wall-bocchi', name: 'Bocchi', image: 'assets/wallpapers/bocchi.webp', thumb: 'assets/wallpapers/thumbs/bocchi.webp' },
+    { id: 'wall-kitasa', name: 'Kitasan', image: 'assets/wallpapers/kitasa-black.webp', thumb: 'assets/wallpapers/thumbs/kitasa-black.webp' },
+    { id: 'wall-oguri', name: 'Oguri Cap', image: 'assets/wallpapers/oguri-cap.webp', thumb: 'assets/wallpapers/thumbs/oguri-cap.webp' },
+    { id: 'wall-cyberpunk', name: 'Cyberpunk', image: 'assets/wallpapers/cyberpunk.webp', thumb: 'assets/wallpapers/thumbs/cyberpunk.webp' },
   ];
 
   function applyDataLang(lang) {

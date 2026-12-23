@@ -141,9 +141,9 @@
   const unlocked = loadAchievements();
 
   function unlockAchievement(id) {
-    if (unlocked.has(id)) return;
+    if (unlocked.has(id)) return false;
     const meta = Twili.ACHIEVEMENTS.find((a) => a.id === id);
-    if (!meta) return;
+    if (!meta) return false;
     unlocked.add(id);
     try {
       localStorage.setItem(ACH_KEY, JSON.stringify([...unlocked]));
@@ -151,6 +151,7 @@
     document.getElementById('notif-btn')?.classList.add('has-unread');
     renderNotifications();
     showToast(`🏆 ${t('Logro', 'Achievement')}: ${meta.title}`);
+    return true;
   }
 
   function legacyCopy(text) {
@@ -332,8 +333,8 @@
   });
   Twili.initWorkspaces({
     unlock: (id) => {
-      unlockAchievement(id);
-      if (document.querySelector('[data-tile="achievements"]')) Twili.refreshCurrentWorkspace();
+      // Refreshing unlocks again, so only refresh for new achievements or it recurses forever
+      if (unlockAchievement(id) && document.querySelector('[data-tile="achievements"]')) Twili.refreshCurrentWorkspace();
     },
     getUnlocked: () => unlocked,
   });

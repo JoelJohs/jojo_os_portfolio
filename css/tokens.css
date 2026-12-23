@@ -1,3 +1,22 @@
+@font-face {
+  font-family: 'Fira Code';
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../assets/fonts/FiraCode.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Orbitron';
+  font-weight: 900;
+  font-display: swap;
+  src: url('../assets/fonts/Orbitron.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../assets/fonts/Outfit.woff2') format('woff2');
+}
+
 :root {
   /* === 1. Geometría (Runtime Twili) === */
   --gap-in: 6px;
@@ -33,6 +52,10 @@
   --border-inactive: color-mix(in srgb, var(--outline-variant) 40%, transparent);
   --tab-active-bg: color-mix(in srgb, var(--primary) 22%, transparent);
   --chrome-bar: color-mix(in srgb, var(--surface-lowest) 55%, transparent);
+  /* Theme accents kept readable on surfaces that ignore the site theme (Zen page, banner) */
+  --primary-on-dark: oklch(from var(--primary) max(l, 0.76) c h);
+  --secondary-on-dark: oklch(from var(--secondary) max(l, 0.76) c h);
+  --primary-on-light: oklch(from var(--primary) min(l, 0.45) c h);
   --chrome-panel: color-mix(in srgb, var(--surface-lowest) 68%, transparent);
 
   /* === 4. Tipografía === */

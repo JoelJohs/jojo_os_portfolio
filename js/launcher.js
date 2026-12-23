@@ -88,6 +88,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'launcher-item';
+        btn.id = `launcher-opt-${idx}`;
         btn.setAttribute('role', 'option');
         btn.setAttribute('aria-selected', String(idx === activeIdx));
         const labelSpan = document.createElement('span');
@@ -103,6 +104,8 @@
         li.appendChild(btn);
         list.appendChild(li);
       });
+      if (filtered.length) input.setAttribute('aria-activedescendant', `launcher-opt-${activeIdx}`);
+      else input.removeAttribute('aria-activedescendant');
     }
 
     input.addEventListener('input', () => {

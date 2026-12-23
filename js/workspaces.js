@@ -357,6 +357,25 @@
     `;
   }
 
+  function renderNvimLines(lines, cursorLine) {
+    return `<pre class="nvim-code"><code>${lines
+      .map(
+        (l, i) => `<span class="nvim-ln${i === cursorLine ? ' is-cursor' : ''}">${i + 1}</span><span class="nvim-row${
+          i === cursorLine ? ' is-cursor' : ''
+        }">${l}${i === cursorLine ? '<span class="nvim-cursor" aria-hidden="true"></span>' : ''}</span>`
+      )
+      .join('')}</code></pre>`;
+  }
+
+  const formatFileDate = (value) => {
+    const d = new Date(`${value}T12:00:00`);
+    return Number.isNaN(d.getTime())
+      ? value
+      : d.toLocaleDateString(t('es-MX', 'en-US'), { day: '2-digit', month: 'short', year: 'numeric' });
+  };
+
+  const wordCount = (p) => (p.description + ' ' + (p.highlights || []).join(' ')).trim().split(/\s+/).length;
+
   function renderNeovimStack() {
     const { PROFILE, STACK } = Twili;
     const lines = [
@@ -369,14 +388,7 @@
       }),
       `} <span class="tok-kw">as const</span>;`,
     ];
-    const cursorLine = lines.length - 1;
-    return `<pre class="nvim-code"><code>${lines
-      .map(
-        (l, i) => `<span class="nvim-ln${i === cursorLine ? ' is-cursor' : ''}">${i + 1}</span><span class="nvim-row${
-          i === cursorLine ? ' is-cursor' : ''
-        }">${l}${i === cursorLine ? '<span class="nvim-cursor" aria-hidden="true"></span>' : ''}</span>`
-      )
-      .join('')}</code></pre>`;
+    return renderNvimLines(lines, lines.length - 1);
   }
 
   function yaziPreviewMarkup(item) {
@@ -398,8 +410,8 @@
         key: 'cv',
         name: 'CV_Joel_Hernandez.pdf',
         kind: 'PDF',
-        size: '50 KB',
-        date: t('30 nov 2026', 'Nov 30, 2026'),
+        size: PROFILE.cvSize,
+        date: formatFileDate(PROFILE.cvDate),
         note: t('Abrir en nueva pestaña', 'Open in new tab'),
         icon: 'file',
         href: PROFILE.cv,
@@ -590,7 +602,7 @@
             <div class="nvim-statusline yazi-status" aria-hidden="true">
               <span class="nvim-mode">YAZI</span>
               <span class="nvim-file">~/links</span>
-              <span class="yazi-hints">${t('q salir · j/k mover · ⏎ abrir', 'q quit · j/k move · ⏎ open')}</span>
+              <span class="yazi-hints">${t('Tab mover · ⏎ abrir', 'Tab move · ⏎ open')}</span>
               <span class="nvim-meta"><span data-yazi-pos>1</span>/5</span>
             </div>
           </aside>
@@ -610,14 +622,7 @@
       lines.push(`<span class="tok-str">- ${esc(w.desc)}</span>`);
       lines.push('');
     }
-    const cursorLine = Math.min(3, lines.length - 1);
-    return `<pre class="nvim-code"><code>${lines
-      .map(
-        (l, i) => `<span class="nvim-ln${i === cursorLine ? ' is-cursor' : ''}">${i + 1}</span><span class="nvim-row${
-          i === cursorLine ? ' is-cursor' : ''
-        }">${l}${i === cursorLine ? '<span class="nvim-cursor" aria-hidden="true"></span>' : ''}</span>`
-      )
-      .join('')}</code></pre>`;
+    return renderNvimLines(lines, 3);
   }
 
   function renderObsidianNote(p) {
@@ -646,7 +651,6 @@
   function renderWsProjects() {
     const { PROJECTS } = Twili;
     const p = PROJECTS.find((item) => item.id === activeProjectId) ?? PROJECTS[0];
-    const wordCount = (p.description + ' ' + (p.highlights || []).join(' ')).trim().split(/\s+/).length;
     return `
       <div class="workspace-grid">
         <section class="tile is-focused" data-tile="obsidian" aria-label="${t('Obsidian — Proyectos terminados', 'Obsidian — Completed projects')}">
@@ -677,7 +681,7 @@
               </div>
               <div class="obs-statusbar" id="obs-status">
                 <span>${p.links.length} ${t('enlaces', 'links')}</span>
-                <span>${wordCount} ${t('palabras', 'words')}</span>
+                <span>${wordCount(p)} ${t('palabras', 'words')}</span>
               </div>
             </div>
           </div>
@@ -709,13 +713,6 @@
   function renderWsLibrary() {
     const { BOOKS, CERTIFICATIONS, PROFILE } = Twili;
 
-    const formatFileDate = (value) => {
-      const d = new Date(`${value}T12:00:00`);
-      return Number.isNaN(d.getTime())
-        ? value
-        : d.toLocaleDateString(t('es-MX', 'en-US'), { day: '2-digit', month: 'short', year: 'numeric' });
-    };
-
     const files = [
       ...CERTIFICATIONS.map((c) => ({
         name: c.filename,
@@ -727,8 +724,8 @@
       })),
       {
         name: 'CV_Joel_Hernandez.pdf',
-        size: '50 KB',
-        modified: formatFileDate('2026-11-30'),
+        size: PROFILE.cvSize,
+        modified: formatFileDate(PROFILE.cvDate),
         type: t('Documento PDF', 'PDF Document'),
         kind: 'pdf',
         href: PROFILE.cv,
@@ -963,6 +960,7 @@
   function setWorkspace(wsId) {
     const ws = Twili.WORKSPACES.find((w) => w.id === wsId);
     if (!ws) return;
+    const changed = ws.id !== currentWs;
     currentWs = ws.id;
     visitedWs.add(ws.id);
 
@@ -981,7 +979,12 @@
     });
 
     if (typeof history !== 'undefined' && typeof location !== 'undefined' && location.hash !== `#${ws.id}`) {
-      history.replaceState(null, '', `#${ws.id}`);
+      history[changed ? 'pushState' : 'replaceState'](null, '', `#${ws.id}`);
+    }
+
+    if (changed) {
+      window.scrollTo(0, 0);
+      document.getElementById('ws-announce').textContent = `${ws.num}: ${ws.label}`;
     }
 
     if (visitedWs.size >= 3) unlockFn('ws-explorer');
@@ -1166,10 +1169,9 @@
         const tabEl = document.getElementById('obs-tab-name');
         const bcEl = document.getElementById('obs-breadcrumb');
         const stEl = document.getElementById('obs-status');
-        const words = (p.description + ' ' + (p.highlights || []).join(' ')).trim().split(/\s+/).length;
         if (tabEl) tabEl.textContent = `${p.title}.md`;
         if (bcEl) bcEl.textContent = `home / jojo / ${t('proyectos', 'projects')} / ${p.title}`;
-        if (stEl) stEl.innerHTML = `<span>${p.links.length} ${t('enlaces', 'links')}</span><span>${words} ${t('palabras', 'words')}</span>`;
+        if (stEl) stEl.innerHTML = `<span>${p.links.length} ${t('enlaces', 'links')}</span><span>${wordCount(p)} ${t('palabras', 'words')}</span>`;
         stage.querySelectorAll('.obs-file').forEach((b) => {
           if (b.dataset.obsProject === activeProjectId) b.setAttribute('aria-current', 'true');
           else b.removeAttribute('aria-current');
